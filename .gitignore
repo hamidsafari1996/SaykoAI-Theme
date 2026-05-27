@@ -4,9 +4,8 @@
 node_modules/
 vendor/
 
-# Lock files (optional: remove package-lock.json line to commit lockfile for reproducible CI)
+# Lock files (keep package-lock.json committed for reproducible CI builds)
 composer.lock
-package-lock.json
 yarn.lock
 pnpm-lock.yaml
 
