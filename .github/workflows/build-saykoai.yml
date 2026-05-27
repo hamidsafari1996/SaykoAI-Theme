@@ -93,6 +93,8 @@ jobs:
           tools: composer
 
       - name: Install Composer dependencies (when composer.json exists)
+        env:
+          COMPOSER_ALLOW_PLUGINS: "true"
         run: |
           if [ -f composer.json ]; then
             composer install --no-interaction --no-progress --prefer-dist
