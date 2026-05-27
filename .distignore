@@ -1,0 +1,155 @@
+# SaykoAI Theme — production / ThemeForest distribution excludes
+# Used by CI (rsync) to build the installable ZIP. Keep readme.txt and LICENSE.
+
+# Dependencies (installed only in development / CI)
+node_modules/
+vendor/
+
+# Version control & automation
+.git/
+.gitattributes
+.gitignore
+.github/
+.distignore
+
+# IDE, editor, and local tooling
+.vscode/
+.idea/
+.cursor/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Package managers (not needed on buyer sites)
+package.json
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+composer.json
+composer.lock
+composer.phar
+
+# Build & bundler configuration
+webpack.config.js
+webpack.mix.js
+babel.config.js
+postcss.config.js
+tailwind.config.js
+jest.config.js
+gulpfile.js
+gulpfile.babel.js
+vite.config.js
+rollup.config.js
+Gruntfile.js
+Gruntfile.coffee
+
+# Linting, formatting, and static analysis
+.eslintrc
+.eslintrc.*
+.stylelintrc
+.stylelintrc.*
+.prettierrc
+.prettierrc.*
+.editorconfig
+.phpcs.xml
+phpcs.xml
+phpcs.xml.dist
+.php_cs
+.php_cs.dist
+.psalm.xml
+psalm.xml
+
+# PHPUnit / test tooling
+phpunit.xml
+phpunit.xml.dist
+.phpunit.result.cache
+
+# Test suites and coverage
+tests/
+Tests/
+test/
+__tests__/
+coverage/
+.nyc_output/
+*.test.js
+*.test.jsx
+*.test.ts
+*.test.tsx
+*.spec.js
+*.spec.jsx
+*.spec.ts
+*.spec.tsx
+
+# React / JS source (compiled output lives in inc/build/)
+inc/src/
+
+# SCSS / Sass / Less / Stylus sources (compiled CSS is shipped)
+assets/scss/
+*.scss
+*.sass
+*.less
+*.stylus
+
+# TypeScript sources (if added later)
+*.ts
+*.tsx
+
+# Source maps
+*.map
+
+# OS and archive junk
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+__MACOSX/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Logs, databases, and temp files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.sql
+*.sqlite
+*.tmp
+*.temp
+
+# Design / mockup sources (not runtime assets)
+*.psd
+*.ai
+*.sketch
+*.fig
+*.xd
+
+# Envato / ThemeForest local tooling
+tf-*.json
+envato-config.json
+
+# Developer-only markdown (WordPress uses readme.txt)
+README.md
+CHANGELOG.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+
+# CI-only paths (should not appear inside theme ZIP)
+clean-saykoai/
+dist-package/

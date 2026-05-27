@@ -1,0 +1,4329 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Project-Id-Version: SaykoAI\n"
+"POT-Creation-Date: 2026-02-04 12:16+0100\n"
+"PO-Revision-Date: 2026-02-04 12:15+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.2\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: style.css\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: 404.php:59
+msgid "Oops! That page can&rsquo;t be found."
+msgstr ""
+
+#: 404.php:61
+msgid ""
+"It looks like nothing was found at this location. Maybe try one of the links "
+"below or a search?"
+msgstr ""
+
+#: 404.php:64
+msgid "Most Used Categories"
+msgstr ""
+
+#. translators: %1$s: smiley
+#: 404.php:69
+#, php-format
+msgid "Try looking in the monthly archives. %1$s"
+msgstr ""
+
+#. translators: 1: title.
+#: comments.php:35
+#, php-format
+msgid "One thought on &ldquo;%1$s&rdquo;"
+msgstr ""
+
+#. translators: 1: comment count number, 2: title.
+#: comments.php:41
+#, php-format
+msgctxt "comments title"
+msgid "%1$s thought on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:68
+msgid "Comments are closed."
+msgstr ""
+
+#: footer.php:28
+msgid "Back to top"
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:50
+msgid "SaykoAI Dashboard"
+msgstr ""
+
+#. Theme Name of the plugin/theme
+#. Author of the plugin/theme
+#: inc/admin/class-saykoai-admin.php:51
+#: inc/admin/class-saykoai-plugin-installer.php:122
+msgid "SaykoAI"
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:65 inc/admin/class-saykoai-admin.php:66
+msgid "Dashboard"
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:113
+#: inc/admin/views/tab-starter-sites.php:412
+msgid "Importing..."
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:114
+#: inc/admin/class-saykoai-plugin-installer.php:176
+#: inc/admin/views/tab-starter-sites.php:319
+#: inc/admin/views/tab-starter-sites.php:413
+#: inc/admin/views/tab-starter-sites.php:439
+#: inc/admin/views/tab-starter-sites.php:629
+msgid "Installing..."
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:115
+#: inc/admin/class-saykoai-plugin-installer.php:177
+#: inc/admin/views/tab-starter-sites.php:414
+msgid "Activating..."
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:116
+#: inc/admin/views/tab-starter-sites.php:415
+msgid "Import complete!"
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:117
+#: inc/admin/views/tab-starter-sites.php:416
+msgid "Import failed. Please try again."
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:118
+#: inc/admin/class-saykoai-plugin-installer.php:179
+#: inc/admin/views/tab-starter-sites.php:417
+msgid "An error occurred. Please try again."
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:128
+msgid "Unauthorized"
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:139
+msgid "Invalid option"
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:161
+msgid "Home"
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:162
+msgid "Starter Sites"
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:163 inc/admin/views/tab-extensions.php:20
+msgid "Extensions"
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:164
+msgid "Useful Plugins"
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:165
+msgid "Changelog"
+msgstr ""
+
+#: inc/admin/class-saykoai-admin.php:198
+msgid ""
+"The most innovative, intuitive and lightning fast WordPress theme. Build "
+"your next web project visually, in no time."
+msgstr ""
+
+#. translators: %s: tab name
+#: inc/admin/class-saykoai-admin.php:254
+#, php-format
+msgid "View file for \"%s\" tab not found."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:115
+msgid "Activate SaykoAI Engine"
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:115
+msgid "Install & Activate SaykoAI Engine"
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:125
+msgid "Thanks for installing SaykoAI, you rock!"
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:127
+msgid "We strongly recommend you to activate the SaykoAI Engine plugin."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:128
+msgid ""
+"This way you will have access to custom extensions, demo templates and many "
+"other awesome features."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:137
+msgid "Why you need SaykoAI Engine?"
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:142
+msgid "Dismiss this notice."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:178
+msgid "Plugin installed and activated successfully!"
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:180
+msgid "Failed to install plugin. Please try again."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:181
+msgid "Failed to activate plugin. Please try again."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:309
+msgid "You do not have permission to install plugins."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:314
+#: inc/admin/class-saykoai-plugin-installer.php:398
+#: inc/admin/class-saykoai-plugin-installer.php:435
+#: inc/customizer/options/general/manage-options.php:42
+#: inc/customizer/options/general/manage-options.php:75
+#: inc/customizer/options/general/manage-options.php:107
+msgid "Security check failed."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:319
+msgid "Plugin is already installed."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:328
+msgid "Plugin found locally."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:365
+msgid ""
+"The SaykoAI Engine plugin is not available for automatic installation. "
+"Please install it manually from the plugins directory."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:378
+msgid "Installation failed."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:384
+msgid "Plugin installed successfully."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:393
+msgid "You do not have permission to activate plugins."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:403
+msgid "Plugin is not installed."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:408
+msgid "Plugin is already activated."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:426
+msgid "Plugin activated successfully."
+msgstr ""
+
+#: inc/admin/class-saykoai-plugin-installer.php:439
+msgid "Notice dismissed."
+msgstr ""
+
+#: inc/admin/views/extensions/sections/section-typography-extensions.php:23
+msgid "Typography Extensions"
+msgstr ""
+
+#: inc/admin/views/extensions/sections/section-typography-extensions.php:24
+msgid ""
+"Enable additional locally hosted fonts to appear in the Customizer "
+"typography options. All fonts are served locally from the theme and do not "
+"make external requests."
+msgstr ""
+
+#: inc/admin/views/extensions/sections/section-typography-extensions.php:40
+msgid ""
+"After enabling this option, please refresh the Customizer to load the "
+"extended font list. Font files must exist under assets/fonts/<font-slug>/."
+msgstr ""
+
+#: inc/admin/views/extensions/sections/section-typography-extensions.php:48
+#: inc/admin/views/tab-home.php:32 inc/admin/views/tab-home.php:50
+#: inc/admin/views/tab-home.php:68 inc/admin/views/tab-home.php:86
+#: inc/admin/views/tab-home.php:104 inc/admin/views/tab-home.php:122
+#: inc/admin/views/tab-home.php:140 inc/admin/views/tab-home.php:158
+msgid "Documentation"
+msgstr ""
+
+#: inc/admin/views/extensions/sections/section-typography-extensions.php:55
+#: inc/admin/views/tab-home.php:36 inc/admin/views/tab-home.php:54
+#: inc/admin/views/tab-home.php:72 inc/admin/views/tab-home.php:90
+#: inc/admin/views/tab-home.php:108 inc/admin/views/tab-home.php:126
+#: inc/admin/views/tab-home.php:144 inc/admin/views/tab-home.php:162
+#: inc/admin/views/tab-starter-sites.php:346
+msgid "Customize"
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-api.php:147
+msgid "Site key is required."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-api.php:260
+msgid "Download URL not found for this file type."
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: inc/admin/views/starter-site/class-starter-api.php:363
+#, php-format
+msgid "API request failed with status code %d."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-api.php:376
+msgid "Failed to decode API response."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-card.php:137
+#: inc/admin/views/tab-starter-sites.php:198
+msgid "Popular"
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-card.php:179
+#: inc/admin/views/tab-starter-sites.php:213
+msgid "Preview"
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-card.php:196
+#: inc/admin/views/tab-starter-sites.php:233
+msgid "Import"
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:231
+#: inc/admin/views/starter-site/class-starter-import.php:296
+#: inc/admin/views/starter-site/class-starter-import.php:1591
+msgid "Security check failed. Please refresh the page and try again."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:235
+#: inc/admin/views/starter-site/class-starter-import.php:1471
+#: inc/admin/views/starter-site/class-starter-import.php:1501
+#: inc/admin/views/starter-site/class-starter-import.php:1527
+#: inc/admin/views/starter-site/class-starter-import.php:1553
+#: inc/admin/views/starter-site/class-starter-import.php:1572
+#: inc/admin/views/starter-site/class-starter-import.php:1595
+#: inc/customizer/options/general/manage-options.php:38
+#: inc/customizer/options/general/manage-options.php:71
+#: inc/customizer/options/general/manage-options.php:103
+msgid "Permission denied."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:244
+#: inc/admin/views/starter-site/class-starter-import.php:1507
+#: inc/admin/views/starter-site/class-starter-import.php:1533
+#: inc/admin/views/starter-site/class-starter-import.php:1601
+msgid "Invalid site key."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:283
+msgid "Import started."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:300
+msgid "Permission denied. You need manage_options capability."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:306
+msgid ""
+"Permission denied. You need install_plugins capability to install plugins."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:312
+#: inc/admin/views/starter-site/class-starter-import.php:405
+msgid "Invalid step."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:320
+msgid "Import session expired. Please start again."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:364
+msgid "Step completed."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:391
+msgid "Content import skipped."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:397
+msgid "Options import skipped."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:420
+msgid "No plugins to install."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:470
+#, php-format
+msgid "XML file not found for site: %s. Please ensure the content file exists."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:500
+msgid "No options file found. Skipping options import."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:545
+msgid "Import completed successfully."
+msgstr ""
+
+#. translators: %1$s: plugin slug, %2$s: error message
+#: inc/admin/views/starter-site/class-starter-import.php:600
+#, php-format
+msgid "Failed to get plugin information for %1$s: %2$s"
+msgstr ""
+
+#. translators: %s: plugin slug
+#: inc/admin/views/starter-site/class-starter-import.php:612
+#, php-format
+msgid "No download link found for plugin %s"
+msgstr ""
+
+#. translators: %1$s: plugin slug, %2$s: error message
+#: inc/admin/views/starter-site/class-starter-import.php:628
+#, php-format
+msgid "Failed to install plugin %1$s: %2$s"
+msgstr ""
+
+#. translators: %s: plugin slug
+#: inc/admin/views/starter-site/class-starter-import.php:640
+#, php-format
+msgid "Plugin installation failed for %s. Please check file permissions."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:710
+#: inc/admin/views/starter-site/class-starter-import.php:1175
+msgid "Failed to read XML file."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:718
+#: inc/admin/views/starter-site/class-starter-import.php:1184
+msgid "Invalid XML format."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:725
+msgid "No content items found in XML file."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:767
+#, php-format
+msgid ""
+"Skipped %d additional attachments to prevent timeout. Images will use "
+"original URLs."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:867
+msgid "Content imported successfully."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:870
+#, php-format
+msgid "Note: %d attachment(s) could not be imported."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:902
+msgid "No attachment URL found."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:996
+#: inc/admin/views/starter-site/class-starter-import.php:1207
+msgid "Failed to read options file."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:1008
+msgid "Invalid JSON format in options file."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:1014
+msgid "Invalid theme modifications data."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:1070
+msgid "Failed to update theme options."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:1103
+msgid "Widgets import not yet implemented."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:1170
+msgid "XML file not found or not readable."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:1202
+msgid "Options file not found or not readable."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:1218
+msgid "Invalid JSON format."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:1477
+msgid "Invalid plugin slug."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:1488
+msgid "Plugin installed and activated successfully."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:1607
+msgid "This demo is not currently installed."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-import.php:1633
+msgid "Demo removed successfully."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-modal.php:130
+#: inc/admin/views/starter-site/class-starter-modal.php:305
+#: inc/admin/views/tab-starter-sites.php:265
+#: inc/admin/views/tab-starter-sites.php:443
+#: inc/admin/views/tab-starter-sites.php:781
+msgid "Import Content"
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-modal.php:134
+#: inc/admin/views/starter-site/class-starter-modal.php:310
+msgid "Close"
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-modal.php:167
+#: inc/admin/views/tab-starter-sites.php:268
+msgid ""
+"This will import posts, pages, comments, navigation menus, custom fields, "
+"terms and custom posts."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-modal.php:171
+#: inc/admin/views/tab-starter-sites.php:271
+#: inc/admin/views/tab-starter-sites.php:671
+msgid "Options"
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-modal.php:172
+#: inc/admin/views/tab-starter-sites.php:275
+#: inc/admin/views/tab-starter-sites.php:669
+msgid "Content"
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-modal.php:181
+#: inc/admin/views/starter-site/class-starter-modal.php:212
+#: inc/admin/views/starter-site/class-starter-modal.php:308
+#: inc/admin/views/tab-starter-sites.php:286
+#: inc/admin/views/tab-starter-sites.php:302
+msgid "Back"
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-modal.php:185
+#: inc/admin/views/starter-site/class-starter-modal.php:307
+#: inc/admin/views/tab-starter-sites.php:293
+msgid "Next"
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-modal.php:202
+#: inc/admin/views/tab-starter-sites.php:299
+msgid ""
+"The following plugins are required for this starter site in order to work "
+"properly."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-modal.php:216
+#: inc/admin/views/starter-site/class-starter-modal.php:309
+#: inc/admin/views/tab-starter-sites.php:309
+#: inc/admin/views/tab-useful-plugins.php:93
+msgid "Install"
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-modal.php:252
+#: inc/admin/views/tab-starter-sites.php:281
+msgid "Clean Install"
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-modal.php:264
+msgid "No plugins required for this starter site."
+msgstr ""
+
+#: inc/admin/views/starter-site/class-starter-modal.php:306
+#: inc/admin/views/tab-starter-sites.php:773
+msgid "Install & Activate Plugins"
+msgstr ""
+
+#: inc/admin/views/tab-changelog.php:19
+msgid ""
+"Live Search shows featured images on posts that do not have a featured image"
+msgstr ""
+
+#: inc/admin/views/tab-changelog.php:20
+msgid ""
+"Single product gallery thumbnails require a double tap the first time the "
+"page is loaded on mobile"
+msgstr ""
+
+#: inc/admin/views/tab-changelog.php:28
+msgid "Search module - better logic for subtype in Rest API"
+msgstr ""
+
+#: inc/admin/views/tab-changelog.php:36
+msgid "Better integration with latest version of Simply Static plugin"
+msgstr ""
+
+#: inc/admin/views/tab-changelog.php:37
+msgid ""
+"Footer logo - make sure tagline doesn't go outside of bounds if it's too long"
+msgstr ""
+
+#: inc/admin/views/tab-changelog.php:38
+msgid "Header elements - add icon visibility option"
+msgstr ""
+
+#: inc/admin/views/tab-changelog.php:39
+msgid "Make sure custom taxonomies can be selected for Related Posts criteria"
+msgstr ""
+
+#: inc/admin/views/tab-changelog.php:40
+msgid ""
+"Make sure customizer reset functionality works properly in visibility option"
+msgstr ""
+
+#: inc/admin/views/tab-changelog.php:41
+msgid ""
+"Paragraph background - change :is() pseudo selector to :where() for a lower "
+"specificity"
+msgstr ""
+
+#: inc/admin/views/tab-changelog.php:42
+msgid "Update WooCommerce tabs.php template to the latest version"
+msgstr ""
+
+#: inc/admin/views/tab-changelog.php:43
+msgid ""
+"WooCommerce cart and checkout blocks - make sure select fields are correctly "
+"styled"
+msgstr ""
+
+#: inc/admin/views/tab-changelog.php:46
+msgid ""
+"Make sure color picker swatch doesn't go out of bounds when located in "
+"popovers"
+msgstr ""
+
+#: inc/admin/views/tab-extensions.php:25
+msgid "Custom Fonts"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:20
+msgid "Customizer Shortcuts"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:25
+msgid "Color Options"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:27
+msgid ""
+"Manage the colour palette, as well as setting colours for different elements "
+"of the website."
+msgstr ""
+
+#: inc/admin/views/tab-home.php:43
+msgid "Typography Options"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:45 inc/admin/views/tab-home.php:117
+msgid "Set the footer type, number of columns, spacing and colors."
+msgstr ""
+
+#: inc/admin/views/tab-home.php:61
+msgid "Header Options"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:63
+msgid ""
+"Configure the header to your liking with an easy to use drag and drop "
+"builder."
+msgstr ""
+
+#: inc/admin/views/tab-home.php:79
+msgid "Footer Options"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:81
+msgid ""
+"Arrange your footer in a way that actually makes sense with our drag and "
+"drop builder."
+msgstr ""
+
+#: inc/admin/views/tab-home.php:97
+msgid "Blog Options"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:99
+msgid ""
+"Adjust your blog roll options in a single place and make it stand out in the "
+"crowd."
+msgstr ""
+
+#: inc/admin/views/tab-home.php:115
+msgid "Posts Options"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:133
+msgid "Page Options"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:135
+msgid "Set the page container width, spacing, sidebar and more."
+msgstr ""
+
+#: inc/admin/views/tab-home.php:151
+msgid "Sidebar Options"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:153
+msgid ""
+"Change the sidebar behaviour and style with a nice set of options that come "
+"in handy."
+msgstr ""
+
+#: inc/admin/views/tab-home.php:173
+msgid "Need help or advice?"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:182
+msgid "Video Tutorials"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:184
+msgid ""
+"Learn how to do just about anything within SaykoAI by following our byte-"
+"sized video tutorials."
+msgstr ""
+
+#: inc/admin/views/tab-home.php:187
+msgid "Watch Tutorials"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:200
+msgid "Knowledge Base"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:202
+msgid ""
+"Dive in deeper with our documentation and learn advanced tips and tricks "
+"about SaykoAI and its components."
+msgstr ""
+
+#: inc/admin/views/tab-home.php:205
+msgid "View Documentation"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:218
+msgid "Support"
+msgstr ""
+
+#: inc/admin/views/tab-home.php:220
+msgid ""
+"If your questions that have not been answered by our documentation or video "
+"tutorials, just drop us a line."
+msgstr ""
+
+#: inc/admin/views/tab-home.php:223
+msgid "Submit a Ticket"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:84
+msgid "Business Pro"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:85
+msgid "Perfect for corporate websites and professional services."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:93
+msgid "Creative Portfolio"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:94
+msgid "Showcase your creative work with this stunning portfolio design."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:102
+msgid "Personal Blog"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:103
+msgid "Clean and minimal blog design for writers and content creators."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:111
+msgid "Online Store"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:112
+msgid "Complete e-commerce solution with WooCommerce integration."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:120
+msgid "Digital Agency"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:121
+msgid "Modern design for digital agencies and marketing companies."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:129
+msgid "Restaurant"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:130
+msgid "Elegant design for restaurants, cafes, and food businesses."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:143
+msgid "Modula - Image Gallery"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:148
+msgid "Stackable - Gutenberg Blocks"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:153
+#: inc/admin/views/tab-useful-plugins.php:64
+msgid "WPForms - Contact Form"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:223
+msgid "Modify"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:320
+#: inc/admin/views/tab-starter-sites.php:440
+msgid "Please wait while we set up your starter site."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:336
+msgid "Successfully Installed!"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:337
+msgid "Your starter site has been imported successfully."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:355
+msgid "View Homepage"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:368
+msgid "Modify Demo"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:372
+msgid "This demo is already installed. What would you like to do?"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:378
+#: inc/admin/views/tab-starter-sites.php:828
+#: inc/admin/views/tab-starter-sites.php:833
+msgid "Remove"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:384
+msgid "Reinstall"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:398
+msgid "Import Started"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:399
+msgid "Your demo site is being imported. This may take a few minutes..."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:646
+msgid "Installation Complete"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:660
+msgid "Installation Complete!"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:660
+msgid "Your starter site is ready!"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:670
+msgid "Plugins"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:672
+msgid "Finishing"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:680
+msgid "Please wait while we process this step..."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:697
+#: inc/admin/views/tab-starter-sites.php:729
+msgid "Installation Failed"
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:806
+msgid ""
+"Are you sure you want to remove this demo? This will delete all imported "
+"content."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:811
+msgid "Removing..."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:827
+msgid "Failed to remove demo."
+msgstr ""
+
+#: inc/admin/views/tab-starter-sites.php:832
+msgid "An error occurred while removing the demo."
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:16
+msgid "Stackable – Gutenberg Blocks"
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:17
+msgid ""
+"A Library of Page Builder Gutenberg Blocks which will reimagine the way you "
+"use the WordPress Block Editor."
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:22
+msgid "JetEngine"
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:23
+msgid ""
+"JetEngine is a dynamic content plugin that lets you build a complex websites "
+"fast and cost-effectively."
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:28
+msgid "Greenshift"
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:29
+msgid ""
+"Greenshift helps you create complex pages and animations without code skills "
+"and directly inside core editor."
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:34
+msgid "Modula – Customizable Gallery Plugin"
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:35
+msgid ""
+"Build stunning lightbox galleries, masonry grids, custom grids with no more "
+"than a few clicks right from the WordPress dashboard."
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:40
+msgid "TranslatePress"
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:41
+msgid ""
+"A better way to translate your WordPress site and go multilingual, directly "
+"from the front-end using a visual translation interface.s."
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:46
+msgid "Brizy Page Builder"
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:47
+msgid ""
+"A new and innovative way of building WordPress pages visually. No designer "
+"or developer skills required. The only tools you'll need to master are "
+"clicks and drags."
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:52
+msgid "Elementor Page Builder"
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:53
+msgid ""
+"The most advanced frontend drag & drop page builder. Create high-end, pixel "
+"perfect websites at record speeds. Any theme, any page, any design."
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:58
+msgid "HubSpot"
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:59
+msgid ""
+"Capture, organize and engage web visitors with free forms, live chat, CRM "
+"(contact management), email marketing, and analytics."
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:65
+msgid ""
+"Drag & Drop online form builder that helps you create beautiful contact "
+"forms with just a few clicks."
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:85
+msgid "Deactivate"
+msgstr ""
+
+#: inc/admin/views/tab-useful-plugins.php:89
+msgid "Download"
+msgstr ""
+
+#: inc/block-support.php:30
+msgid "Sample Pattern"
+msgstr ""
+
+#: inc/block-support.php:31
+msgid "A sample block pattern for SaykoAI theme."
+msgstr ""
+
+#: inc/block-support.php:43
+msgid "Highlight"
+msgstr ""
+
+#: inc/classes/class-saykoai-font-manager.php:506
+msgid "System Fonts"
+msgstr ""
+
+#: inc/classes/class-saykoai-font-manager.php:507
+msgid "Google Fonts"
+msgstr ""
+
+#: inc/customizer/controls/manage-options.php:26
+#: inc/customizer/options/general/manage-options.php:17
+msgid "Manage Options"
+msgstr ""
+
+#: inc/customizer/controls/manage-options.php:27
+msgid "Export, import, or reset your theme customizer options."
+msgstr ""
+
+#: inc/customizer/controls/manage-options.php:31
+msgid "Export Options"
+msgstr ""
+
+#: inc/customizer/controls/manage-options.php:32
+msgid "Easily export the theme customizer settings."
+msgstr ""
+
+#: inc/customizer/controls/manage-options.php:34
+msgid "Export Customizations"
+msgstr ""
+
+#: inc/customizer/controls/manage-options.php:39
+msgid "Import Options"
+msgstr ""
+
+#: inc/customizer/controls/manage-options.php:40
+msgid "Easily import the theme customizer settings."
+msgstr ""
+
+#: inc/customizer/controls/manage-options.php:42
+msgid "Click or drop to upload a file…"
+msgstr ""
+
+#: inc/customizer/controls/manage-options.php:47
+msgid "Import Customizations"
+msgstr ""
+
+#: inc/customizer/controls/manage-options.php:53
+#: inc/customizer/controls/manage-options.php:56
+msgid "Reset Options"
+msgstr ""
+
+#: inc/customizer/controls/manage-options.php:54
+msgid ""
+"Click this button if you want to reset all settings to their default values."
+msgstr ""
+
+#: inc/customizer/controls/openai-models-checkbox.php:50
+msgid "No models added"
+msgstr ""
+
+#: inc/customizer/controls/openai-models-checkbox.php:67
+#: inc/customizer/controls/openai-models-checkbox.php:78
+msgid "Add New Model"
+msgstr ""
+
+#: inc/customizer/controls/openai-models-checkbox.php:84
+msgid "Model ID"
+msgstr ""
+
+#: inc/customizer/controls/openai-models-checkbox.php:86
+msgid "e.g., gpt-4-custom"
+msgstr ""
+
+#: inc/customizer/controls/openai-models-checkbox.php:92
+msgid "Title"
+msgstr ""
+
+#: inc/customizer/controls/openai-models-checkbox.php:94
+msgid "e.g., GPT-4 Custom"
+msgstr ""
+
+#: inc/customizer/controls/openai-models-checkbox.php:100
+msgid "Input Tokens"
+msgstr ""
+
+#: inc/customizer/controls/openai-models-checkbox.php:117
+msgid "Output Tokens"
+msgstr ""
+
+#: inc/customizer/controls/openai-models-checkbox.php:134
+msgid "Cancel"
+msgstr ""
+
+#: inc/customizer/controls/openai-models-checkbox.php:137
+msgid "Add Model"
+msgstr ""
+
+#: inc/customizer/controls/select-box.php:80
+msgid "— Select an option —"
+msgstr ""
+
+#: inc/customizer/controls/toggle-button-group.php:59
+#: inc/customizer/options/general/header.php:285
+#: inc/customizer/options/general/scroll-to-top.php:273
+#: inc/customizer/options/general/sidebar.php:144
+msgid "Visible"
+msgstr ""
+
+#: inc/customizer/controls/toggle-button-group.php:64
+#: inc/customizer/options/general/header.php:290
+#: inc/customizer/options/general/scroll-to-top.php:278
+#: inc/customizer/options/general/sidebar.php:149
+msgid "Hidden"
+msgstr ""
+
+#: inc/customizer/customizer.php:119
+msgid "General Options"
+msgstr ""
+
+#: inc/customizer/customizer.php:143
+msgid "Post Type"
+msgstr ""
+
+#: inc/customizer/customizer.php:158
+#: inc/customizer/options/woocommerce/woocommerce.php:36
+msgid "WooCommerce"
+msgstr ""
+
+#: inc/customizer/customizer.php:168
+msgid "LLM"
+msgstr ""
+
+#: inc/customizer/customizer.php:193
+msgid "PMPro"
+msgstr ""
+
+#: inc/customizer/customizer.php:217
+msgid "Core"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:49
+msgid "PMPro Blocks"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:55
+#: inc/customizer/options/PMPro/general.php:68
+#: inc/customizer/options/PMPro/membership-login-page.php:69
+#: inc/customizer/options/general/breadcrumbs.php:37
+#: inc/customizer/options/general/buttons.php:37
+#: inc/customizer/options/general/general.php:33
+#: inc/customizer/options/general/header.php:59
+#: inc/customizer/options/general/scroll-to-top.php:54
+#: inc/customizer/options/general/sidebar.php:35
+#: inc/customizer/options/llm/single-chat.php:74
+#: inc/customizer/options/post-types/author.php:38
+#: inc/customizer/options/post-types/categories.php:36
+#: inc/customizer/options/post-types/pages.php:36
+#: inc/customizer/options/post-types/search.php:38
+#: inc/customizer/options/post-types/single-post.php:48
+#: inc/customizer/options/woocommerce/woocommerce.php:28
+msgid "General"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:76
+#: inc/customizer/options/PMPro/tables.php:154
+#: inc/customizer/options/general/buttons.php:151
+msgid "Background Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:77
+msgid "Set the background color or gradient for PMPro blocks."
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:104
+#: inc/customizer/options/PMPro/membership-login-page.php:297
+#: inc/customizer/options/PMPro/tables.php:175
+#: inc/customizer/options/general/buttons.php:178
+#: inc/customizer/options/post-types/author.php:442
+#: inc/customizer/options/post-types/categories.php:438
+#: inc/customizer/options/post-types/search.php:137
+msgid "Border Style"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:105
+msgid "Choose the border style for PMPro blocks."
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:108
+#: inc/customizer/options/PMPro/membership-login-page.php:301
+#: inc/customizer/options/PMPro/membership-login-page.php:709
+#: inc/customizer/options/PMPro/membership-login-page.php:947
+#: inc/customizer/options/PMPro/tables.php:179
+#: inc/customizer/options/general/buttons.php:182
+#: inc/customizer/options/general/sidebar.php:267
+#: inc/customizer/options/post-types/author.php:446
+#: inc/customizer/options/post-types/author.php:629
+#: inc/customizer/options/post-types/categories.php:442
+#: inc/customizer/options/post-types/categories.php:625
+#: inc/customizer/options/post-types/search.php:137
+#: inc/customizer/options/post-types/search.php:153
+msgid "None"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:109
+#: inc/customizer/options/PMPro/membership-login-page.php:302
+#: inc/customizer/options/PMPro/membership-login-page.php:710
+#: inc/customizer/options/PMPro/membership-login-page.php:948
+#: inc/customizer/options/PMPro/tables.php:180
+#: inc/customizer/options/general/buttons.php:183
+#: inc/customizer/options/general/sidebar.php:268
+#: inc/customizer/options/post-types/author.php:447
+#: inc/customizer/options/post-types/author.php:630
+#: inc/customizer/options/post-types/categories.php:443
+#: inc/customizer/options/post-types/categories.php:626
+#: inc/customizer/options/post-types/search.php:137
+#: inc/customizer/options/post-types/search.php:153
+msgid "Solid"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:110
+#: inc/customizer/options/PMPro/membership-login-page.php:303
+#: inc/customizer/options/PMPro/membership-login-page.php:711
+#: inc/customizer/options/PMPro/membership-login-page.php:949
+#: inc/customizer/options/PMPro/tables.php:181
+#: inc/customizer/options/general/buttons.php:184
+#: inc/customizer/options/general/sidebar.php:269
+#: inc/customizer/options/post-types/author.php:448
+#: inc/customizer/options/post-types/author.php:631
+#: inc/customizer/options/post-types/categories.php:444
+#: inc/customizer/options/post-types/categories.php:627
+#: inc/customizer/options/post-types/search.php:137
+#: inc/customizer/options/post-types/search.php:153
+msgid "Dashed"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:111
+#: inc/customizer/options/PMPro/membership-login-page.php:304
+#: inc/customizer/options/PMPro/membership-login-page.php:712
+#: inc/customizer/options/PMPro/membership-login-page.php:950
+#: inc/customizer/options/PMPro/tables.php:182
+#: inc/customizer/options/general/buttons.php:185
+#: inc/customizer/options/general/sidebar.php:270
+#: inc/customizer/options/post-types/author.php:449
+#: inc/customizer/options/post-types/author.php:632
+#: inc/customizer/options/post-types/categories.php:445
+#: inc/customizer/options/post-types/categories.php:628
+#: inc/customizer/options/post-types/search.php:137
+#: inc/customizer/options/post-types/search.php:153
+msgid "Dotted"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:112
+#: inc/customizer/options/PMPro/membership-login-page.php:305
+#: inc/customizer/options/PMPro/membership-login-page.php:713
+#: inc/customizer/options/PMPro/membership-login-page.php:951
+#: inc/customizer/options/PMPro/tables.php:183
+#: inc/customizer/options/general/sidebar.php:271
+#: inc/customizer/options/post-types/author.php:450
+#: inc/customizer/options/post-types/author.php:633
+#: inc/customizer/options/post-types/categories.php:446
+#: inc/customizer/options/post-types/categories.php:629
+#: inc/customizer/options/post-types/search.php:137
+#: inc/customizer/options/post-types/search.php:153
+msgid "Double"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:113
+#: inc/customizer/options/PMPro/membership-login-page.php:306
+#: inc/customizer/options/PMPro/membership-login-page.php:714
+#: inc/customizer/options/PMPro/membership-login-page.php:952
+#: inc/customizer/options/PMPro/tables.php:184
+#: inc/customizer/options/post-types/author.php:451
+#: inc/customizer/options/post-types/author.php:634
+#: inc/customizer/options/post-types/categories.php:447
+#: inc/customizer/options/post-types/categories.php:630
+#: inc/customizer/options/post-types/search.php:137
+#: inc/customizer/options/post-types/search.php:153
+msgid "Groove"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:114
+#: inc/customizer/options/PMPro/membership-login-page.php:307
+#: inc/customizer/options/PMPro/membership-login-page.php:715
+#: inc/customizer/options/PMPro/membership-login-page.php:953
+#: inc/customizer/options/PMPro/tables.php:185
+#: inc/customizer/options/post-types/author.php:452
+#: inc/customizer/options/post-types/author.php:635
+#: inc/customizer/options/post-types/categories.php:448
+#: inc/customizer/options/post-types/categories.php:631
+#: inc/customizer/options/post-types/search.php:137
+#: inc/customizer/options/post-types/search.php:153
+msgid "Ridge"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:115
+#: inc/customizer/options/PMPro/membership-login-page.php:308
+#: inc/customizer/options/PMPro/membership-login-page.php:716
+#: inc/customizer/options/PMPro/membership-login-page.php:954
+#: inc/customizer/options/PMPro/tables.php:186
+#: inc/customizer/options/post-types/author.php:453
+#: inc/customizer/options/post-types/author.php:636
+#: inc/customizer/options/post-types/categories.php:449
+#: inc/customizer/options/post-types/categories.php:632
+#: inc/customizer/options/post-types/search.php:137
+#: inc/customizer/options/post-types/search.php:153
+msgid "Inset"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:116
+#: inc/customizer/options/PMPro/membership-login-page.php:309
+#: inc/customizer/options/PMPro/membership-login-page.php:717
+#: inc/customizer/options/PMPro/membership-login-page.php:955
+#: inc/customizer/options/PMPro/tables.php:187
+#: inc/customizer/options/post-types/author.php:454
+#: inc/customizer/options/post-types/author.php:637
+#: inc/customizer/options/post-types/categories.php:450
+#: inc/customizer/options/post-types/categories.php:633
+#: inc/customizer/options/post-types/search.php:137
+#: inc/customizer/options/post-types/search.php:153
+msgid "Outset"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:159
+#: inc/customizer/options/PMPro/membership-login-page.php:352
+#: inc/customizer/options/PMPro/tables.php:230
+#: inc/customizer/options/general/buttons.php:201
+#: inc/customizer/options/post-types/author.php:475
+#: inc/customizer/options/post-types/categories.php:471
+#: inc/customizer/options/post-types/search.php:139
+msgid "Border Width"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:160
+msgid "Set the border width for PMPro blocks."
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:186
+#: inc/customizer/options/PMPro/membership-login-page.php:379
+#: inc/customizer/options/PMPro/tables.php:257
+#: inc/customizer/options/general/buttons.php:228
+#: inc/customizer/options/general/sidebar.php:308
+#: inc/customizer/options/post-types/author.php:493
+#: inc/customizer/options/post-types/categories.php:489
+#: inc/customizer/options/post-types/search.php:141
+msgid "Border Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:187
+msgid "Set the border color for PMPro blocks."
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:233
+#: inc/customizer/options/PMPro/general.php:277
+#: inc/customizer/options/PMPro/membership-login-page.php:426
+#: inc/customizer/options/PMPro/tables.php:304
+#: inc/customizer/options/general/buttons.php:335
+#: inc/customizer/options/general/scroll-to-top.php:133
+#: inc/customizer/options/general/sidebar.php:358
+#: inc/customizer/options/post-types/author.php:401
+#: inc/customizer/options/post-types/categories.php:397
+#: inc/customizer/options/post-types/pages.php:223
+#: inc/customizer/options/post-types/search.php:133
+msgid "Border Radius"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:234
+msgid "Set the border radius for PMPro blocks."
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:286
+#: inc/customizer/options/PMPro/general.php:330
+#: inc/customizer/options/PMPro/membership-login-page.php:479
+#: inc/customizer/options/general/buttons.php:282
+msgid "Padding"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:287
+msgid "Set the padding for PMPro blocks."
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:339
+#: inc/customizer/options/PMPro/membership-login-page.php:532
+msgid "Margin"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:340
+msgid "Set the margin for PMPro blocks."
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:363
+msgid "Box Shadow"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:364
+msgid ""
+"Set the box shadow for PMPro blocks. Use CSS box-shadow syntax (e.g., \"0 "
+"2px 4px rgba(0,0,0,0.1)\" or \"none\")."
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:381
+msgid "Card Title Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:382
+msgid "Set the text color for card titles (h2.pmpro_card_title)."
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:402
+msgid "Paragraph Text Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:403
+msgid "Set the text color for paragraphs inside PMPro blocks."
+msgstr ""
+
+#: inc/customizer/options/PMPro/blocks.php:417
+#: inc/customizer/options/general/buttons.php:16
+msgid "Buttons"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:48
+msgid "PMPro General"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:63
+msgid "PMPro General Settings"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:64
+msgid "Customize general Paid Memberships Pro settings."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:69
+msgid "General PMPro settings and options."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:72
+#: inc/customizer/options/PMPro/membership-login-page.php:73
+#: inc/customizer/options/general/breadcrumbs.php:41
+#: inc/customizer/options/general/buttons.php:42
+#: inc/customizer/options/general/header.php:63
+#: inc/customizer/options/general/scroll-to-top.php:58
+#: inc/customizer/options/general/sidebar.php:39
+#: inc/customizer/options/llm/single-chat.php:78
+#: inc/customizer/options/post-types/author.php:42
+#: inc/customizer/options/post-types/categories.php:40
+#: inc/customizer/options/post-types/pages.php:40
+#: inc/customizer/options/post-types/search.php:42
+#: inc/customizer/options/post-types/single-post.php:52
+msgid "Design"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:73
+#: inc/customizer/options/PMPro/membership-login-page.php:74
+#: inc/customizer/options/general/breadcrumbs.php:42
+#: inc/customizer/options/general/buttons.php:44
+#: inc/customizer/options/general/header.php:64
+#: inc/customizer/options/general/scroll-to-top.php:59
+#: inc/customizer/options/general/sidebar.php:40
+#: inc/customizer/options/llm/single-chat.php:79
+#: inc/customizer/options/post-types/author.php:43
+#: inc/customizer/options/post-types/categories.php:41
+#: inc/customizer/options/post-types/pages.php:41
+#: inc/customizer/options/post-types/search.php:43
+#: inc/customizer/options/post-types/single-post.php:53
+msgid "Visual design and styling options."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:92
+msgid "Make Prompt Box Completely Free"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:93
+msgid ""
+"When enabled, the prompt box block will be completely free for all users. "
+"When disabled, it will function according to the membership levels "
+"configured below."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:110
+#, php-format
+msgid "Level %d"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:127
+#, php-format
+msgid "Set the allowed number of requests for %s members."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:150
+msgid "No Membership Levels"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:151
+msgid ""
+"No membership levels found. Please create membership levels in Paid "
+"Memberships Pro settings."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:162
+#: inc/customizer/options/general/header.php:203
+#: inc/customizer/options/woocommerce/woocommerce.php:178
+msgid "Default"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:195
+msgid "Limit Popup Template"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:196
+msgid ""
+"Choose a Template Builder layout to use for the limit popup. Select \"Default"
+"\" to use the built-in popup with Customizer styles."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:223
+msgid "Popup Background"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:224
+msgid ""
+"Pick a color or gradient for .saykoai-limit-modal-content (styles applied "
+"via CSS, not inline)."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:278
+msgid ""
+"Set the border radius for .saykoai-limit-modal-content (styles applied via "
+"CSS, not inline)."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:331
+msgid ""
+"Set the padding for .saykoai-limit-modal-content (styles applied via CSS, "
+"not inline)."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:362
+msgid "Max Width"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:363
+msgid ""
+"Set the maximum width for .saykoai-limit-modal-content (styles applied via "
+"CSS, not inline)."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:394
+msgid "Popup Icon"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:395
+msgid "Choose an icon to display in the limited popup."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:401
+msgid "Lock"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:409
+msgid "Alert Circle"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:414
+msgid "Info"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:419
+msgid "Shield"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:424
+msgid "Star"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:429
+msgid "sparkles"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:448
+msgid "Text Alignment"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:449
+msgid "Set the text alignment for the popup content."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:455
+#: inc/customizer/options/PMPro/membership-login-page.php:100
+#: inc/customizer/options/PMPro/membership-login-page.php:136
+#: inc/customizer/options/PMPro/membership-login-page.php:172
+#: inc/customizer/options/PMPro/membership-login-page.php:222
+msgid "Left"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:463
+#: inc/customizer/options/PMPro/membership-login-page.php:105
+#: inc/customizer/options/PMPro/membership-login-page.php:141
+#: inc/customizer/options/PMPro/membership-login-page.php:180
+#: inc/customizer/options/PMPro/membership-login-page.php:230
+msgid "Center"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:468
+#: inc/customizer/options/PMPro/membership-login-page.php:110
+#: inc/customizer/options/PMPro/membership-login-page.php:146
+#: inc/customizer/options/PMPro/membership-login-page.php:185
+#: inc/customizer/options/PMPro/membership-login-page.php:235
+msgid "Right"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:476
+#: inc/customizer/options/PMPro/membership-login-page.php:193
+#: inc/customizer/options/PMPro/membership-login-page.php:243
+msgid "Justify"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:488
+msgid "Message Limit Reached"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:495
+msgid "Title Text"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:496
+msgid "Set the title text for the limit popup."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:503
+msgid ""
+"To continue using the AI assistant, please upgrade your membership to a "
+"higher tier with more message allowance."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:510
+msgid "Submessage Text"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:511
+msgid "Set the submessage text for the limit popup."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:536
+msgid "Title Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:537
+msgid "Color for h2.saykoai-limit-modal-title"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:555
+msgid "Message Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:556
+msgid "Color for p.saykoai-limit-modal-message"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:574
+msgid "Submessage Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:575
+msgid "Color for p.saykoai-limit-modal-submessage"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:593
+msgid "Strong Text Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:594
+msgid "Color for strong tags within the popup"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:612
+#: inc/customizer/options/general/scroll-to-top.php:304
+msgid "Icon Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:613
+msgid "Color for .saykoai-limit-modal-icon"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:631
+msgid "Progress Fill Background"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:632
+msgid "Background color for .saykoai-limit-modal-progress-fill"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:650
+msgid "Progress Text Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:651
+msgid "Text color for .saykoai-limit-modal-progress-text"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:670
+#: inc/customizer/options/general/buttons.php:32
+msgid "Button Settings"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:671
+msgid "Customize the footer buttons appearance and behavior."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:678
+msgid "Maybe Later"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:685
+msgid "Secondary Button Label"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:686
+msgid "Text for the secondary button (closes the modal)."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:693
+msgid "Upgrade Membership"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:700
+msgid "Primary Button Label"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:701
+msgid "Text for the primary button (redirects to membership levels)."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:715
+msgid "Primary Button URL"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:716
+msgid "URL for the primary button (redirects to membership levels page)."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:759
+msgid "Button Border Radius"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:760
+msgid "Set the border radius for buttons (styles applied via CSS, not inline)."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:786
+msgid "Primary Button Background"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:787
+msgid "Background color for the \"Upgrade Membership\" button."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:805
+msgid "Primary Button Text Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:806
+msgid "Text color for the \"Upgrade Membership\" button."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:824
+msgid "Secondary Button Background"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:825
+msgid "Background color for the \"Maybe Later\" button."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:843
+msgid "Secondary Button Text Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:844
+msgid "Text color for the \"Maybe Later\" button."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:888
+msgid "Button Padding"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:889
+msgid "Set the padding for buttons (styles applied via CSS, not inline)."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:915
+msgid "Button Layout Mode"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:916
+msgid "Choose how the buttons are sized in the footer."
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:922
+msgid "Equal Width"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:930
+msgid "Maybe Later Larger"
+msgstr ""
+
+#: inc/customizer/options/PMPro/general.php:938
+msgid "Upgrade Larger"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:48
+msgid "Membership Login Page"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:64
+msgid "Membership Login Page Settings"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:65
+msgid "Customize the membership login page appearance and behavior."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:70
+msgid "General login page settings."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:93
+msgid "Username or Email Address"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:94
+msgid ""
+"Set the justify-content property for the label tag under .login-username."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:129
+msgid " Remember Me"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:130
+msgid "Set the justify-content property for .login-remember."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:165
+msgid "Lost Password"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:166
+msgid "Set the text-align property for .pmpro_actions_nav."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:215
+msgid "Submit Button Alignment"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:216
+msgid "Set the text-align property for p.login-submit."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:269
+msgid "Login Card Background"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:270
+msgid "Set the background color or gradient for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:298
+msgid "Choose the border style for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:353
+msgid "Set the border width for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:380
+msgid "Set the border color for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:427
+msgid "Set the border radius for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:480
+msgid "Set the padding for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:533
+msgid "Set the margin for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:560
+msgid "Username Label Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:561
+msgid "Set the text color for the label tag under .login-username."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:581
+msgid "Password Label Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:582
+msgid "Set the text color for the label tag under .login-password."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:602
+msgid "Password Toggle Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:603
+msgid ""
+"Set the text color for the span tag with class pmpro_form_field-password-"
+"toggle-state."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:623
+msgid "Remember Me Label Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:624
+msgid "Set the text color for the label tag under .login-remember."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:644
+msgid "Lost Password Link Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:645
+msgid "Set the text color for the a tag under .pmpro_actions_nav."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:663
+msgid "Input Fields Styling"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:664
+msgid "Customize the input fields appearance and layout."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:684
+msgid "Input Fields Background Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:685
+msgid ""
+"Set the background color for input fields under .login-username and .login-"
+"password."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:705
+msgid "Input Fields Border Style"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:706
+msgid ""
+"Set the border style for input fields under .login-username and .login-"
+"password."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:760
+msgid "Input Fields Border Width"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:761
+msgid ""
+"Set the border width for input fields under .login-username and .login-"
+"password."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:787
+msgid "Input Fields Border Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:788
+msgid ""
+"Set the border color for input fields under .login-username and .login-"
+"password."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:834
+msgid "Input Fields Border Radius"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:835
+msgid ""
+"Set the border radius for input fields under .login-username and .login-"
+"password."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:861
+msgid "Input Fields Text Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:862
+msgid ""
+"Set the text color for input fields under .login-username and .login-"
+"password."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:879
+msgid "Submit Button Styling"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:880
+msgid "Customize the submit button appearance and layout."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:901
+msgid "Submit Button Background Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:902
+msgid "Set the background color for the submit button under .login-submit."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:922
+msgid "Submit Button Text Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:923
+msgid "Set the text color for the submit button under .login-submit."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:943
+msgid "Submit Button Border Style"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:944
+msgid "Set the border style for the submit button under .login-submit."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:998
+msgid "Submit Button Border Width"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:999
+msgid "Set the border width for the submit button under .login-submit."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1025
+msgid "Submit Button Border Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1026
+msgid "Set the border color for the submit button under .login-submit."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1072
+msgid "Submit Button Border Radius"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1073
+msgid "Set the border radius for the submit button under .login-submit."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1125
+msgid "Submit Button Padding"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1126
+msgid "Set the padding for the submit button under .login-submit."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1178
+msgid "Submit Button Margin"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1179
+msgid "Set the margin for the submit button under .login-submit."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1205
+msgid "Submit Button Width"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1206
+msgid "Set the width for the submit button under .login-submit."
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1212
+msgid "25%"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1217
+msgid "50%"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1222
+msgid "75%"
+msgstr ""
+
+#: inc/customizer/options/PMPro/membership-login-page.php:1227
+msgid "100%"
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:48
+msgid "Tables"
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:65
+msgid "Table Background"
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:66
+msgid "Set the background color for PMPro tables."
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:93
+msgid "Table Text Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:94
+msgid "Set the text color for PMPro tables."
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:114
+msgid "Table Link Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:115
+msgid "Set the color for links inside PMPro tables."
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:136
+msgid "Success Tag Styling"
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:137
+msgid ""
+"Customize the appearance of success tags (span.pmpro_tag.pmpro_tag-success)."
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:155
+msgid "Set the background color for success tags."
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:176
+msgid "Choose the border style for success tags."
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:231
+msgid "Set the border width for success tags."
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:258
+msgid "Set the border color for success tags."
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:305
+msgid "Set the border radius for success tags."
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:331
+msgid "Text Color"
+msgstr ""
+
+#: inc/customizer/options/PMPro/tables.php:332
+msgid "Set the text color for success tags."
+msgstr ""
+
+#: inc/customizer/options/core/wordpress-core.php:111
+msgid "Site Title Color"
+msgstr ""
+
+#: inc/customizer/options/core/wordpress-core.php:112
+msgid "Choose the color for your site title"
+msgstr ""
+
+#: inc/customizer/options/core/wordpress-core.php:135
+msgid "Site Tagline Color"
+msgstr ""
+
+#: inc/customizer/options/core/wordpress-core.php:136
+msgid "Choose the color for your site tagline"
+msgstr ""
+
+#: inc/customizer/options/core/wordpress-core.php:146
+msgid "Display Site Title and Tagline"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:16
+msgid "Breadcrumbs"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:32
+msgid "Breadcrumb Settings"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:33
+msgid "Customize breadcrumb appearance and behavior."
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:38
+msgid "General breadcrumb settings and behavior."
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:59
+msgid "Separator Icon"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:60
+msgid "Choose the separator icon for breadcrumbs"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:66
+msgid "Type 1"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:72
+msgid "Type 2"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:77
+msgid "Type 3"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:95
+msgid "Single Page/Post Title"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:96
+msgid "Show page/post title in breadcrumbs."
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:112
+msgid "Single Page/Post Taxonomy Title"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:113
+msgid "Show taxonomy title for single pages/posts."
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:129
+msgid "Archive Taxonomy Title"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:130
+msgid "Show taxonomy title in archive breadcrumbs."
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:146
+msgid "Blog Page in Breadcrumbs"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:147
+msgid "Include blog page in breadcrumb navigation."
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:163
+msgid "Shop Page in Breadcrumbs"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:164
+msgid "Include shop page in breadcrumb navigation."
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:203
+msgid "Breadcrumbs Font"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:204
+msgid "Set the typography for breadcrumb text."
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:231
+msgid "Breadcrumbs Font Color"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:232
+msgid "Set the colors for breadcrumb text and links."
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:238
+msgid "Text"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:239
+msgid "Link"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:253
+msgid "Hover Link Color"
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:254
+msgid "Set the hover color for breadcrumb links."
+msgstr ""
+
+#: inc/customizer/options/general/breadcrumbs.php:260
+#: inc/customizer/options/general/breadcrumbs.php:261
+#: inc/customizer/options/general/buttons.php:126
+#: inc/customizer/options/general/buttons.php:159
+#: inc/customizer/options/general/buttons.php:236
+#: inc/customizer/options/general/colors.php:143
+#: inc/customizer/options/general/scroll-to-top.php:312
+#: inc/customizer/options/general/scroll-to-top.php:345
+#: inc/customizer/options/post-types/author.php:337
+#: inc/customizer/options/post-types/author.php:550
+#: inc/customizer/options/post-types/author.php:583
+#: inc/customizer/options/post-types/author.php:688
+#: inc/customizer/options/post-types/categories.php:334
+#: inc/customizer/options/post-types/categories.php:546
+#: inc/customizer/options/post-types/categories.php:579
+#: inc/customizer/options/post-types/categories.php:684
+#: inc/customizer/options/post-types/search.php:127
+#: inc/customizer/options/post-types/search.php:146
+#: inc/customizer/options/post-types/search.php:149
+#: inc/customizer/options/post-types/search.php:158
+msgid "Hover"
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:33
+#: inc/customizer/options/general/header.php:55
+msgid "Customize button appearance and behavior."
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:39
+msgid "General button settings and behavior."
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:69
+msgid "Min Height"
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:70
+msgid "Set the minimum height for buttons."
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:93
+msgid "Hover Effect"
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:94
+msgid "Enable hover effects for buttons."
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:118
+msgid "Font Color"
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:119
+msgid "Set the normal and hover colors for button text."
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:125
+#: inc/customizer/options/general/buttons.php:158
+#: inc/customizer/options/general/buttons.php:235
+#: inc/customizer/options/general/colors.php:142
+#: inc/customizer/options/general/scroll-to-top.php:311
+#: inc/customizer/options/general/scroll-to-top.php:344
+#: inc/customizer/options/post-types/author.php:336
+#: inc/customizer/options/post-types/author.php:549
+#: inc/customizer/options/post-types/author.php:582
+#: inc/customizer/options/post-types/author.php:687
+#: inc/customizer/options/post-types/categories.php:333
+#: inc/customizer/options/post-types/categories.php:545
+#: inc/customizer/options/post-types/categories.php:578
+#: inc/customizer/options/post-types/categories.php:683
+#: inc/customizer/options/post-types/search.php:127
+#: inc/customizer/options/post-types/search.php:146
+#: inc/customizer/options/post-types/search.php:149
+#: inc/customizer/options/post-types/search.php:158
+msgid "Normal"
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:152
+msgid "Set the normal and hover colors for button background."
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:179
+msgid "Choose the border style for buttons."
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:202
+msgid "Set the border width for buttons."
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:229
+msgid "Set the normal and hover colors for button borders."
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:283
+msgid "Set the padding for buttons."
+msgstr ""
+
+#: inc/customizer/options/general/buttons.php:336
+msgid "Set the border radius for buttons."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:30
+msgid "Colors"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:42
+#: inc/customizer/options/general/colors.php:70
+msgid "Global Color Palette"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:43
+#: inc/customizer/options/general/colors.php:71
+msgid ""
+"Set your 8 brand colors. These become the default swatches for other color "
+"pickers."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:86
+msgid "Base Colors"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:87
+msgid "Set colors for basic text elements and borders."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:103
+msgid "Base Text Color"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:104
+msgid "The default color for body text and paragraphs."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:135
+msgid "Links"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:136
+msgid "Set the normal and hover colors for links."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:162
+msgid "Text Selection Color"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:163
+msgid "The background color when text is selected."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:188
+msgid "Borders Color"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:189
+msgid "The default color for borders and dividers."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:211
+msgid "Headings Colors"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:212
+msgid "Set colors for all heading levels (H1-H6)."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:228
+msgid "H1 Color"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:229
+msgid "Color for H1 headings."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:254
+msgid "H2 Color"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:255
+msgid "Color for H2 headings."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:280
+msgid "H3 Color"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:281
+msgid "Color for H3 headings."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:306
+msgid "H4 Color"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:307
+msgid "Color for H4 headings."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:332
+msgid "H5 Color"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:333
+msgid "Color for H5 headings."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:358
+msgid "H6 Color"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:359
+msgid "Color for H6 headings."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:382
+#: inc/customizer/options/general/colors.php:398
+msgid "Site Background"
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:383
+msgid "Set colors for the site background."
+msgstr ""
+
+#: inc/customizer/options/general/colors.php:399
+msgid "Pick a color, gradient, or image for the site background."
+msgstr ""
+
+#: inc/customizer/options/general/footer.php:39
+msgid "Footer"
+msgstr ""
+
+#: inc/customizer/options/general/footer.php:50
+msgid "Footer Builder"
+msgstr ""
+
+#. translators: %s: URL to edit footer layouts
+#: inc/customizer/options/general/footer.php:53
+#, php-format
+msgid "Design your footer using Gutenberg blocks. %s"
+msgstr ""
+
+#: inc/customizer/options/general/footer.php:54
+msgid "Open Footer Builder"
+msgstr ""
+
+#: inc/customizer/options/general/footer.php:67
+#: inc/customizer/options/general/header.php:98
+#: inc/customizer/options/general/sidebar.php:74
+#: inc/customizer/options/llm/single-chat.php:109
+#: inc/customizer/options/llm/single-chat.php:207
+#: inc/customizer/options/llm/single-chat.php:243
+#: inc/customizer/options/post-types/single-post.php:87
+msgid "— Default —"
+msgstr ""
+
+#: inc/customizer/options/general/footer.php:89
+msgid "Active Footer Layout"
+msgstr ""
+
+#: inc/customizer/options/general/footer.php:90
+msgid ""
+"Choose which footer layout to use site-wide. Falls back to the default "
+"footer if none selected."
+msgstr ""
+
+#: inc/customizer/options/general/footer.php:107
+msgid "Footer Background"
+msgstr ""
+
+#: inc/customizer/options/general/footer.php:108
+msgid "Pick a color, gradient, or image for the footer background."
+msgstr ""
+
+#: inc/customizer/options/general/header.php:40
+msgid "Header"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:54
+msgid "Header Settings"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:60
+msgid "General header settings and behavior."
+msgstr ""
+
+#: inc/customizer/options/general/header.php:81
+msgid "Header Builder"
+msgstr ""
+
+#. translators: %s: URL to edit header layouts
+#: inc/customizer/options/general/header.php:84
+#, php-format
+msgid "Design your header using Gutenberg blocks. %s"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:85
+msgid "Open Header Builder"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:120
+msgid "Active Header Layout"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:121
+msgid ""
+"Choose which header layout to use site-wide. Falls back to the default "
+"header if none selected."
+msgstr ""
+
+#: inc/customizer/options/general/header.php:138
+msgid "Enable Sticky Header"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:139
+msgid "Make the header stick to the top when scrolling."
+msgstr ""
+
+#: inc/customizer/options/general/header.php:159
+msgid "Header Background Color"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:160
+msgid "Set the background color for the header."
+msgstr ""
+
+#: inc/customizer/options/general/header.php:179
+msgid "Sticky Header Background Color"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:180
+msgid "Set the background color for the sticky header."
+msgstr ""
+
+#: inc/customizer/options/general/header.php:199
+msgid "Effects"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:200
+msgid "Choose the header animation effect."
+msgstr ""
+
+#: inc/customizer/options/general/header.php:204
+msgid "Fade"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:205
+msgid "Slide Down"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:206
+msgid "Auto Hide/Show"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:222
+msgid "Animation Speed"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:223
+msgid "Set the animation speed in milliseconds."
+msgstr ""
+
+#: inc/customizer/options/general/header.php:248
+msgid "Offset"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:249
+msgid "Set the header offset from the top."
+msgstr ""
+
+#: inc/customizer/options/general/header.php:277
+#: inc/customizer/options/general/scroll-to-top.php:265
+#: inc/customizer/options/general/sidebar.php:136
+msgid "Visibility"
+msgstr ""
+
+#: inc/customizer/options/general/header.php:278
+msgid "Control header visibility across different devices."
+msgstr ""
+
+#: inc/customizer/options/general/layout.php:16
+msgid "Layout"
+msgstr ""
+
+#: inc/customizer/options/general/layout.php:38
+msgid "Maximum Site Width"
+msgstr ""
+
+#: inc/customizer/options/general/layout.php:39
+msgid "Set the maximum width of your site in pixels for each device."
+msgstr ""
+
+#: inc/customizer/options/general/layout.php:75
+msgid "Content Area Spacing"
+msgstr ""
+
+#: inc/customizer/options/general/layout.php:76
+msgid "Set the spacing around the content area."
+msgstr ""
+
+#: inc/customizer/options/general/layout.php:112
+msgid "Content Edge Spacing"
+msgstr ""
+
+#: inc/customizer/options/general/layout.php:113
+msgid "Set the edge spacing for content in viewport width units."
+msgstr ""
+
+#: inc/customizer/options/general/layout.php:149
+msgid "Narrow Container Max Width"
+msgstr ""
+
+#: inc/customizer/options/general/layout.php:150
+msgid "Set the maximum width for narrow containers in pixels for each device."
+msgstr ""
+
+#: inc/customizer/options/general/layout.php:186
+msgid "Wide Alignment Offset"
+msgstr ""
+
+#: inc/customizer/options/general/layout.php:187
+msgid "Set the offset for wide alignment elements in pixels for each device."
+msgstr ""
+
+#: inc/customizer/options/general/manage-options.php:82
+msgid "Invalid import file."
+msgstr ""
+
+#: inc/customizer/options/general/manage-options.php:97
+msgid "Options imported successfully. Reloading…"
+msgstr ""
+
+#: inc/customizer/options/general/manage-options.php:112
+msgid "Options reset successfully. Reloading…"
+msgstr ""
+
+#: inc/customizer/options/general/performance.php:29
+msgid "Performance"
+msgstr ""
+
+#: inc/customizer/options/general/performance.php:41
+msgid "Lazy Load Images"
+msgstr ""
+
+#: inc/customizer/options/general/performance.php:42
+msgid "Load images only when they enter the viewport."
+msgstr ""
+
+#: inc/customizer/options/general/performance.php:54
+msgid "Minify CSS"
+msgstr ""
+
+#: inc/customizer/options/general/performance.php:55
+msgid "Remove whitespace and comments from CSS files."
+msgstr ""
+
+#: inc/customizer/options/general/performance.php:67
+msgid "Minify JavaScript"
+msgstr ""
+
+#: inc/customizer/options/general/performance.php:68
+msgid "Remove whitespace and comments from JavaScript files."
+msgstr ""
+
+#: inc/customizer/options/general/performance.php:80
+msgid "Preload Key Resources"
+msgstr ""
+
+#: inc/customizer/options/general/performance.php:81
+msgid "Preload critical CSS, fonts, and other resources."
+msgstr ""
+
+#: inc/customizer/options/general/performance.php:93
+msgid "Cache Expiry (days)"
+msgstr ""
+
+#: inc/customizer/options/general/performance.php:94
+msgid "Set how long browser should cache theme assets."
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:16
+msgid "Scroll to Top"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:32
+msgid "Enable Scroll to Top"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:33
+msgid "Display a scroll to top button on your site."
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:49
+msgid "Scroll to Top Settings"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:50
+msgid "Customize scroll to top button appearance and behavior."
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:55
+msgid "General scroll to top settings and behavior."
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:79
+msgid "Icon"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:80
+msgid "Choose the icon for the scroll to top button"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:86
+msgid "Arrow Up"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:91
+msgid "Chevron Up"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:96
+msgid "Caret Up"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:101
+msgid "Angle Up"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:106
+msgid "Double Up"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:111
+msgid "Triangle Up"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:134
+msgid "Set the border radius for the scroll to top button."
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:161
+msgid "Icon Size"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:162
+msgid "Set the size of the scroll to top icon."
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:190
+msgid "Bottom Offset"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:191
+msgid "Set the distance from the bottom of the page."
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:219
+msgid "Side Offset"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:220
+msgid "Set the distance from the side of the page."
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:243
+msgid "Left Alignment"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:244
+msgid "Position the button on the left side of the page."
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:266
+msgid "Control scroll to top button visibility across different devices."
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:305
+msgid "Set the colors for the scroll to top icon."
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:337
+msgid "Shape Background Color"
+msgstr ""
+
+#: inc/customizer/options/general/scroll-to-top.php:338
+msgid "Set the background colors for the scroll to top button shape."
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:15 inc/widgets.php:7
+msgid "Sidebar"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:30
+msgid "Sidebar Settings"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:31
+msgid "Customize sidebar appearance and behavior."
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:36
+msgid "General sidebar settings and behavior."
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:58
+msgid "Sidebar Builder"
+msgstr ""
+
+#. translators: %s: URL to edit sidebar layouts
+#: inc/customizer/options/general/sidebar.php:61
+#, php-format
+msgid "Design your sidebar using Gutenberg blocks. %s"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:62
+msgid "Open Sidebar Builder"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:96
+msgid "Active Sidebar Layout"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:97
+msgid ""
+"Choose which sidebar layout to use site-wide. Falls back to the default "
+"sidebar if none selected."
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:114
+msgid "Sticky Sidebar"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:115
+msgid "Enable sticky behavior for the sidebar."
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:137
+msgid "Control sidebar visibility across different devices."
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:167
+msgid "Mobile Sidebar Position"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:168
+msgid "Choose where the sidebar appears on mobile devices."
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:174
+msgid "Top"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:182
+msgid "Bottom"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:207
+msgid "Sidebar Background"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:208
+msgid "Pick a color or gradient for the sidebar background."
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:239
+msgid "Sticky Top Offset"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:240
+msgid "Set the top offset when sidebar is sticky."
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:263
+msgid "Border Type"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:264
+msgid "Choose the border style for the sidebar."
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:287
+msgid "Border Size"
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:288
+msgid "Set the border width in pixels."
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:309
+msgid "Choose the border color for the sidebar."
+msgstr ""
+
+#: inc/customizer/options/general/sidebar.php:359
+msgid "Set the border radius for the sidebar."
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:16
+msgid "Social Networks"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:23
+msgid "Alignable"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:24
+msgid "Apple Podcasts"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:25
+msgid "Behance"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:26
+msgid "CodePen"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:27
+msgid "DTube"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:28
+msgid "Discord"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:29
+msgid "Dribbble"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:30
+msgid "Deviantart"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:31
+msgid "Email"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:32
+msgid "Facebook"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:33
+msgid "Facebook Group"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:34
+msgid "Facebook Messenger"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:35
+msgid "Flickr"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:36
+msgid "Foursquare"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:37
+msgid "GitHub"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:38
+msgid "GitLab"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:39
+msgid "Instagram"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:40
+msgid "Threads"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:41
+msgid "Line"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:42
+msgid "LinkedIn"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:43
+msgid "Mastodon"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:44
+msgid "Medium"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:45
+msgid "Odnoklassniki"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:46
+msgid "Parler"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:47
+msgid "Patreon"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:48
+msgid "Phone"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:49
+msgid "Pinterest"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:50
+msgid "QQ"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:51
+msgid "RSS"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:52
+msgid "Reddit"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:53
+msgid "Skype"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:54
+msgid "Slack"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:55
+msgid "Snapchat"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:56
+msgid "SoundCloud"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:57
+msgid "Bandcamp"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:58
+msgid "Spotify"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:59
+msgid "Strava"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:60
+msgid "Telegram"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:61
+msgid "TikTok"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:62
+msgid "TripAdvisor"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:63
+msgid "Tumblr"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:64
+msgid "Twitch"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:65
+msgid "X (Twitter)"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:66
+msgid "Bluesky"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:67
+msgid "Unsplash"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:68
+msgid "VK"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:69
+msgid "Viber"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:70
+msgid "Vimeo"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:71
+msgid "WeChat"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:72
+msgid "Weibo"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:73
+msgid "WhatsApp"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:74
+msgid "WordPress"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:75
+msgid "Xing"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:76
+msgid "Yelp"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:77
+msgid "YouTube"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:78
+msgid "500px"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:90
+msgid "URL"
+msgstr ""
+
+#: inc/customizer/options/general/social-networks.php:91
+#, php-format
+msgid "Enter your %s profile URL."
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:68
+msgid "Typography"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:113
+msgid "Base Font Typography"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:114
+msgid ""
+"Customize the typography for body, input, select, textarea, p, li, span, and "
+"a elements."
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:181
+msgid "H1 Typography"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:182
+msgid "Customize the typography for H1 headings."
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:247
+msgid "H2 Typography"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:248
+msgid "Customize the typography for H2 headings."
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:316
+msgid "H3 Typography"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:317
+msgid "Customize the typography for H3 headings."
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:385
+msgid "H4 Typography"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:453
+msgid "H5 Typography"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:521
+msgid "H6 Typography"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:589
+msgid "Button Typography"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:590
+msgid ""
+"Customize the typography for buttons, input[type=\"submit\"], and button "
+"elements."
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:658
+msgid "Quote Typography"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:659
+msgid "Customize the typography for blockquote and q elements."
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:727
+msgid "Pullquote Typography"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:728
+msgid "Customize the typography for pullquote blocks and highlighted quotes."
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:796
+msgid "Figcaption Typography"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:797
+msgid "Customize the typography for figcaption elements (image captions)."
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:835
+msgid "Fallback Font Family"
+msgstr ""
+
+#: inc/customizer/options/general/typography.php:836
+msgid "Generic fallback family used after custom fonts."
+msgstr ""
+
+#: inc/customizer/options/llm/custom-api.php:19
+msgid "Custom AI API"
+msgstr ""
+
+#: inc/customizer/options/llm/custom-api.php:33
+msgid "Model Name"
+msgstr ""
+
+#: inc/customizer/options/llm/custom-api.php:34
+msgid "Enter the model name to use with your Custom AI API."
+msgstr ""
+
+#: inc/customizer/options/llm/custom-api.php:50
+msgid "Custom AI API Base URL"
+msgstr ""
+
+#: inc/customizer/options/llm/custom-api.php:51
+msgid "Enter the base URL of your custom AI API."
+msgstr ""
+
+#: inc/customizer/options/llm/custom-api.php:67
+msgid "Custom AI API Key"
+msgstr ""
+
+#: inc/customizer/options/llm/custom-api.php:68
+msgid "Enter your API key for the custom AI endpoint."
+msgstr ""
+
+#: inc/customizer/options/llm/openai.php:49
+msgid "OpenAI"
+msgstr ""
+
+#: inc/customizer/options/llm/openai.php:63
+msgid "OpenAI API Key"
+msgstr ""
+
+#. translators: %s: link to OpenAI API keys page
+#: inc/customizer/options/llm/openai.php:66
+#, php-format
+msgid "Enter your OpenAI API key. You can create/manage keys %s."
+msgstr ""
+
+#: inc/customizer/options/llm/openai.php:67
+#: inc/customizer/options/llm/openai.php:93
+msgid "here"
+msgstr ""
+
+#: inc/customizer/options/llm/openai.php:89
+msgid "Available Models"
+msgstr ""
+
+#. translators: %s: link to OpenAI models documentation
+#: inc/customizer/options/llm/openai.php:92
+#, php-format
+msgid ""
+"Add custom OpenAI models that should be available in Gutenberg blocks. View "
+"available models %s."
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:53
+msgid "LLM Single Chat"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:69
+msgid "LLM Single Chat Settings"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:70
+msgid "Customize LLM-related chat settings and layout."
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:75
+msgid "General settings and layout."
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:93
+msgid "Single Chat Builder"
+msgstr ""
+
+#. translators: %s: URL to edit single chat layouts
+#: inc/customizer/options/llm/single-chat.php:96
+#, php-format
+msgid "Design your single chat layout using Gutenberg blocks. %s"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:97
+msgid "Open Single Chat Builder"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:131
+msgid "Active Single Chat Layout"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:132
+msgid ""
+"Choose which single chat layout to use. Falls back to the default layout if "
+"none selected."
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:148
+msgid "Show Chat Title"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:149
+msgid "Display the title in LLM single chat context."
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:164
+msgid "Chat Layout"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:165
+msgid "Choose the layout."
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:171
+#: inc/customizer/options/post-types/pages.php:87
+#: inc/customizer/options/post-types/single-post.php:151
+msgid "Narrow (678px)"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:176
+#: inc/customizer/options/post-types/pages.php:95
+#: inc/customizer/options/post-types/single-post.php:159
+msgid "Wide (1256px)"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:229
+msgid "Header for Single Chat Pages"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:230
+msgid ""
+"Select a custom header for single chat pages. If \"Default\" is selected, "
+"the header from Header settings will be used."
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:265
+msgid "Footer for Single Chat Pages"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:266
+msgid ""
+"Select a custom footer for single chat pages. If \"Default\" is selected, "
+"the footer from Footer settings will be used."
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:283
+msgid "Chat Title Color"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:284
+msgid "Set the color for the title."
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:307
+msgid "Chat Content Spacing"
+msgstr ""
+
+#: inc/customizer/options/llm/single-chat.php:308
+msgid "Set the spacing around the content."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:18
+msgid "Author Page"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:33
+msgid "Author Page Settings"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:34
+msgid "Customize author archive appearance and layout."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:39
+msgid "General author page display settings."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:65
+msgid "Show Author Title"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:66
+msgid "Display the author name/title on author pages."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:82
+msgid "Author Layout"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:83
+msgid "Choose how to display author posts."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:89
+#: inc/customizer/options/post-types/categories.php:87
+#: inc/customizer/options/post-types/search.php:82
+msgid "Normal - Image left, content right"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:101
+#: inc/customizer/options/post-types/categories.php:99
+#: inc/customizer/options/post-types/search.php:87
+msgid "Classic - Image top, content below"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:113
+#: inc/customizer/options/post-types/categories.php:111
+#: inc/customizer/options/post-types/search.php:92
+msgid "Grid - Three column layout"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:126
+#: inc/customizer/options/post-types/categories.php:124
+#: inc/customizer/options/post-types/search.php:97
+msgid "Advanced Grid - 2-3-2 layout pattern"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:156
+#: inc/customizer/options/post-types/categories.php:154
+#: inc/customizer/options/post-types/search.php:106
+msgid "Show Post Image"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:157
+#: inc/customizer/options/post-types/categories.php:155
+#: inc/customizer/options/post-types/search.php:106
+msgid "Display the featured image for each post."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:173
+#: inc/customizer/options/post-types/categories.php:171
+#: inc/customizer/options/post-types/search.php:108
+#: inc/customizer/options/post-types/single-post.php:127
+msgid "Show Post Title"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:174
+#: inc/customizer/options/post-types/categories.php:172
+#: inc/customizer/options/post-types/search.php:108
+msgid "Display the title for each post."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:190
+#: inc/customizer/options/post-types/categories.php:188
+#: inc/customizer/options/post-types/search.php:110
+msgid "Show Post Description"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:191
+#: inc/customizer/options/post-types/categories.php:189
+#: inc/customizer/options/post-types/search.php:110
+msgid "Display the excerpt or description for each post."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:207
+#: inc/customizer/options/post-types/categories.php:205
+#: inc/customizer/options/post-types/search.php:112
+msgid "Show Publication Date"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:208
+#: inc/customizer/options/post-types/categories.php:206
+#: inc/customizer/options/post-types/search.php:112
+msgid "Display the publication date for each post."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:224
+#: inc/customizer/options/post-types/categories.php:222
+#: inc/customizer/options/post-types/search.php:114
+msgid "Show Read More Button"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:225
+#: inc/customizer/options/post-types/categories.php:223
+#: inc/customizer/options/post-types/search.php:114
+msgid "Display a \"Read More\" button for each post."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:232
+#: inc/customizer/options/post-types/author.php:243
+#: inc/customizer/options/post-types/categories.php:230
+#: inc/customizer/options/post-types/categories.php:241
+#: inc/customizer/options/post-types/search.php:115
+#: inc/customizer/options/post-types/search.php:116
+#: inc/template-functions.php:965
+msgid "Read More"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:240
+#: inc/customizer/options/post-types/author.php:575
+#: inc/customizer/options/post-types/categories.php:238
+#: inc/customizer/options/post-types/categories.php:571
+#: inc/customizer/options/post-types/search.php:116
+#: inc/customizer/options/post-types/search.php:149
+msgid "Read More Button Text"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:241
+#: inc/customizer/options/post-types/categories.php:239
+#: inc/customizer/options/post-types/search.php:116
+msgid "Enter the text to display on the Read More button."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:262
+#: inc/customizer/options/post-types/categories.php:260
+#: inc/customizer/options/post-types/search.php:120
+msgid "Number of Posts"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:263
+msgid "Set how many posts to display per page on author pages."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:283
+msgid "Author Title Color"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:284
+msgid "Set the color for the author page title."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:303
+#: inc/customizer/options/post-types/categories.php:301
+#: inc/customizer/options/post-types/search.php:124
+msgid "Post Cards Background"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:304
+#: inc/customizer/options/post-types/categories.php:302
+#: inc/customizer/options/post-types/search.php:124
+msgid "Set the background color for post cards."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:329
+#: inc/customizer/options/post-types/categories.php:326
+#: inc/customizer/options/post-types/search.php:127
+msgid "Article Title Colors"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:330
+#: inc/customizer/options/post-types/categories.php:327
+#: inc/customizer/options/post-types/search.php:127
+msgid "Set the normal and hover colors for article titles."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:356
+#: inc/customizer/options/post-types/categories.php:353
+#: inc/customizer/options/post-types/search.php:129
+msgid "Article Description Color"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:357
+#: inc/customizer/options/post-types/categories.php:354
+#: inc/customizer/options/post-types/search.php:129
+msgid "Set the color for article descriptions/excerpts."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:376
+#: inc/customizer/options/post-types/categories.php:373
+#: inc/customizer/options/post-types/search.php:131
+msgid "Article Date Color"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:377
+#: inc/customizer/options/post-types/categories.php:374
+#: inc/customizer/options/post-types/search.php:131
+msgid "Set the color for article publication dates."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:402
+#: inc/customizer/options/post-types/categories.php:398
+#: inc/customizer/options/post-types/search.php:133
+msgid "Set the border radius for each corner of post cards."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:424
+#: inc/customizer/options/post-types/categories.php:420
+#: inc/customizer/options/post-types/search.php:135
+msgid "Image Border Radius"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:425
+#: inc/customizer/options/post-types/categories.php:421
+#: inc/customizer/options/post-types/search.php:135
+msgid "Set the border radius for each corner of post images."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:443
+#: inc/customizer/options/post-types/categories.php:439
+#: inc/customizer/options/post-types/search.php:137
+msgid "Choose the border style for post cards."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:476
+#: inc/customizer/options/post-types/categories.php:472
+#: inc/customizer/options/post-types/search.php:139
+msgid "Set the border width for each side of post cards."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:494
+#: inc/customizer/options/post-types/categories.php:490
+#: inc/customizer/options/post-types/search.php:141
+msgid "Set the border color for post cards."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:518
+#: inc/customizer/options/post-types/categories.php:514
+#: inc/customizer/options/post-types/search.php:143
+msgid "Post Cards Spacing"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:519
+#: inc/customizer/options/post-types/categories.php:515
+#: inc/customizer/options/post-types/search.php:143
+msgid "Set the spacing between post cards."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:542
+#: inc/customizer/options/post-types/categories.php:538
+#: inc/customizer/options/post-types/search.php:146
+msgid "Read More Button Background"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:543
+#: inc/customizer/options/post-types/categories.php:539
+#: inc/customizer/options/post-types/search.php:146
+msgid "Set the normal and hover background colors for the Read More button."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:576
+#: inc/customizer/options/post-types/categories.php:572
+#: inc/customizer/options/post-types/search.php:149
+msgid "Set the normal and hover text colors for the Read More button."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:607
+#: inc/customizer/options/post-types/categories.php:603
+#: inc/customizer/options/post-types/search.php:151
+msgid "Read More Button Border Radius"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:608
+#: inc/customizer/options/post-types/categories.php:604
+#: inc/customizer/options/post-types/search.php:151
+msgid "Set the border radius for each corner of the Read More button."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:625
+#: inc/customizer/options/post-types/categories.php:621
+#: inc/customizer/options/post-types/search.php:153
+msgid "Read More Button Border Style"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:626
+#: inc/customizer/options/post-types/categories.php:622
+#: inc/customizer/options/post-types/search.php:153
+msgid "Choose the border style for the Read More button."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:653
+#: inc/customizer/options/post-types/categories.php:649
+#: inc/customizer/options/post-types/search.php:155
+msgid "Read More Button Border Width"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:654
+#: inc/customizer/options/post-types/categories.php:650
+#: inc/customizer/options/post-types/search.php:155
+msgid "Set the border width for the Read More button."
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:680
+#: inc/customizer/options/post-types/categories.php:676
+#: inc/customizer/options/post-types/search.php:158
+msgid "Read More Button Border Colors"
+msgstr ""
+
+#: inc/customizer/options/post-types/author.php:681
+#: inc/customizer/options/post-types/categories.php:677
+#: inc/customizer/options/post-types/search.php:158
+msgid "Set the normal and hover border colors for the Read More button."
+msgstr ""
+
+#: inc/customizer/options/post-types/categories.php:16
+msgid "Categories"
+msgstr ""
+
+#: inc/customizer/options/post-types/categories.php:31
+msgid "Categories Settings"
+msgstr ""
+
+#: inc/customizer/options/post-types/categories.php:32
+msgid "Customize category page appearance and layout."
+msgstr ""
+
+#: inc/customizer/options/post-types/categories.php:37
+msgid "General category display settings."
+msgstr ""
+
+#: inc/customizer/options/post-types/categories.php:63
+msgid "Show Category Title"
+msgstr ""
+
+#: inc/customizer/options/post-types/categories.php:64
+msgid "Display the category title on category pages."
+msgstr ""
+
+#: inc/customizer/options/post-types/categories.php:80
+msgid "Category Layout"
+msgstr ""
+
+#: inc/customizer/options/post-types/categories.php:81
+msgid "Choose how to display category posts."
+msgstr ""
+
+#: inc/customizer/options/post-types/categories.php:261
+msgid "Set how many posts to display per page on category/archive pages."
+msgstr ""
+
+#: inc/customizer/options/post-types/categories.php:281
+msgid "Category Title Color"
+msgstr ""
+
+#: inc/customizer/options/post-types/categories.php:282
+msgid "Set the color for the category/archive page title."
+msgstr ""
+
+#: inc/customizer/options/post-types/error-404.php:12
+msgid "404 Page"
+msgstr ""
+
+#: inc/customizer/options/post-types/error-404.php:22
+msgid "Template Builder"
+msgstr ""
+
+#. translators: %s: URL to edit 404 page layouts
+#: inc/customizer/options/post-types/error-404.php:25
+#, php-format
+msgid "Design your 404 page layout using Gutenberg blocks. %s"
+msgstr ""
+
+#: inc/customizer/options/post-types/error-404.php:26
+msgid "Open Template Builder"
+msgstr ""
+
+#: inc/customizer/options/post-types/error-404.php:31
+msgid "— Select Template —"
+msgstr ""
+
+#: inc/customizer/options/post-types/error-404.php:64
+msgid "404 Template"
+msgstr ""
+
+#: inc/customizer/options/post-types/error-404.php:65
+msgid "Choose a Template Builder item to render on the 404 page."
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:16
+msgid "Pages"
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:31
+msgid "Pages Settings"
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:32
+msgid "Customize page appearance and layout."
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:37
+msgid "General page display settings."
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:63
+msgid "Show Page Title"
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:64
+msgid "Display the page title on pages."
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:80
+msgid "Page Layout"
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:81
+msgid "Choose how to display pages."
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:103
+#: inc/customizer/options/post-types/single-post.php:167
+msgid "Right Sidebar"
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:112
+#: inc/customizer/options/post-types/single-post.php:176
+msgid "Left Sidebar"
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:134
+msgid "Show Page Image"
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:135
+msgid "Display the featured image on pages."
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:155
+msgid "Page Title Color"
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:156
+msgid "Set the color for page titles."
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:175
+msgid "Page Background Color"
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:176
+msgid "Set the background color for pages."
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:200
+#: inc/customizer/options/post-types/single-post.php:227
+msgid "Content Spacing"
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:201
+msgid "Set the spacing around the page content."
+msgstr ""
+
+#: inc/customizer/options/post-types/pages.php:224
+msgid "Set the border radius for page content area."
+msgstr ""
+
+#: inc/customizer/options/post-types/search.php:18
+msgid "Search"
+msgstr ""
+
+#: inc/customizer/options/post-types/search.php:33
+msgid "Search Settings"
+msgstr ""
+
+#: inc/customizer/options/post-types/search.php:34
+msgid "Customize search results appearance and layout."
+msgstr ""
+
+#: inc/customizer/options/post-types/search.php:39
+msgid "General search display settings."
+msgstr ""
+
+#: inc/customizer/options/post-types/search.php:60
+msgid "Show Search Title"
+msgstr ""
+
+#: inc/customizer/options/post-types/search.php:61
+msgid "Display the search page title."
+msgstr ""
+
+#: inc/customizer/options/post-types/search.php:75
+msgid "Search Layout"
+msgstr ""
+
+#: inc/customizer/options/post-types/search.php:76
+msgid "Choose how to display search results."
+msgstr ""
+
+#: inc/customizer/options/post-types/search.php:120
+msgid "Set how many posts to display per page on search pages."
+msgstr ""
+
+#: inc/customizer/options/post-types/search.php:122
+msgid "Search Title Color"
+msgstr ""
+
+#: inc/customizer/options/post-types/search.php:122
+msgid "Set the color for the search page title."
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:27
+msgid "Single Post"
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:43
+msgid "Single Post Settings"
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:44
+msgid "Customize single post appearance and behavior."
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:49
+msgid "General single post settings and layout."
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:71
+msgid "Single Post Builder"
+msgstr ""
+
+#. translators: %s: URL to edit single post layouts
+#: inc/customizer/options/post-types/single-post.php:74
+#, php-format
+msgid "Design your single post layout using Gutenberg blocks. %s"
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:75
+msgid "Open Single Post Builder"
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:109
+msgid "Active Single Post Layout"
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:110
+msgid ""
+"Choose which single post layout to use. Falls back to the default layout if "
+"none selected."
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:128
+msgid "Display the post title on single post pages."
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:144
+msgid "Post Layout"
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:145
+msgid "Choose the layout for single post pages."
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:202
+msgid "Post Title Color"
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:203
+msgid "Set the color for the post title."
+msgstr ""
+
+#: inc/customizer/options/post-types/single-post.php:228
+msgid "Set the spacing around the post content."
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:49
+msgid "Products Per Page"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:50
+msgid "Set the number of products to display per page."
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:68
+msgid "Shop Columns"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:69
+msgid "Set the number of columns in the product grid."
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:89
+msgid "Show Cart Icon in Header"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:90
+msgid "Display a cart icon in the header."
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:103
+msgid "Show Mini Cart"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:104
+msgid "Display a mini cart dropdown when hovering over the cart icon."
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:111
+msgid "Product Archives"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:124
+msgid "Show Category Description"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:125
+msgid "Display category description on product category archives."
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:138
+msgid "Show Product Sorting"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:139
+msgid "Display product sorting options on shop and archive pages."
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:152
+msgid "Show Product Filtering"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:153
+msgid "Display product filtering options on shop and archive pages."
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:160
+msgid "Single Product"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:173
+msgid "Product Gallery Layout"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:174
+msgid "Choose the layout for the product gallery."
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:179
+msgid "Vertical Thumbnails"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:180
+msgid "Grid Gallery"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:181
+msgid "Slider"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:193
+msgid "Enable Product Image Zoom"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:194
+msgid "Allow customers to zoom in on product images."
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:207
+msgid "Enable Product Image Lightbox"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:208
+msgid "Allow customers to view product images in a lightbox."
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:221
+msgid "Show Related Products"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:222
+msgid "Display related products on single product pages."
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:235
+msgid "Number of Related Products"
+msgstr ""
+
+#: inc/customizer/options/woocommerce/woocommerce.php:236
+msgid "Set the number of related products to display."
+msgstr ""
+
+#: inc/setup.php:13
+msgid "Primary Menu"
+msgstr ""
+
+#: inc/template-functions.php:142
+msgid "Create a Menu"
+msgstr ""
+
+#: inc/template-functions.php:643 inc/template-functions.php:686
+#: template-parts/content-page.php:31 template-parts/content.php:52
+msgid "Pages:"
+msgstr ""
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: inc/template-functions.php:673 template-parts/content.php:39
+#, php-format
+msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
+msgstr ""
+
+#. translators: %s: post date.
+#: inc/template-tags.php:30
+#, php-format
+msgctxt "post date"
+msgid "Posted on %s"
+msgstr ""
+
+#. translators: %s: post author.
+#: inc/template-tags.php:46
+#, php-format
+msgctxt "post author"
+msgid "by %s"
+msgstr ""
+
+#. translators: used between list items, there is a space after the comma
+#: inc/template-tags.php:63
+msgid ", "
+msgstr ""
+
+#. translators: 1: list of categories.
+#: inc/template-tags.php:66
+#, php-format
+msgid "Posted in %1$s"
+msgstr ""
+
+#. translators: used between list items, there is a space after the comma
+#: inc/template-tags.php:70
+msgctxt "list item separator"
+msgid ", "
+msgstr ""
+
+#. translators: 1: list of tags.
+#: inc/template-tags.php:73
+#, php-format
+msgid "Tagged %1$s"
+msgstr ""
+
+#. translators: %s: post title
+#: inc/template-tags.php:83
+#, php-format
+msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
+msgstr ""
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: inc/template-tags.php:100 template-parts/content-page.php:45
+#, php-format
+msgid "Edit <span class=\"screen-reader-text\">%s</span>"
+msgstr ""
+
+#: search.php:23
+#, php-format
+msgid "Search Results for: %s"
+msgstr ""
+
+#: single.php:32
+msgid "Previous:"
+msgstr ""
+
+#: single.php:33
+msgid "Next:"
+msgstr ""
+
+#: template-parts/content-none.php:14
+msgid "Nothing Found"
+msgstr ""
+
+#. translators: 1: link to WP admin new post page.
+#: template-parts/content-none.php:23
+#, php-format
+msgid ""
+"Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr ""
+
+#: template-parts/content-none.php:36
+msgid ""
+"Sorry, but nothing matched your search terms. Please try again with some "
+"different keywords."
+msgstr ""
+
+#: template-parts/content-none.php:43
+msgid ""
+"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
+"searching can help."
+msgstr ""
+
+#: template-parts/footer/default.php:13
+msgid "https://wordpress.org/"
+msgstr ""
+
+#: template-parts/footer/default.php:14
+msgid "Proudly powered by WordPress"
+msgstr ""
+
+#: template-parts/footer/default.php:20
+#, php-format
+msgid "Theme: %s"
+msgstr ""
+
+#. Theme URI of the plugin/theme
+#. Author URI of the plugin/theme
+msgid "https://saykoai.com/"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid ""
+"SaykoAI is a modern WordPress theme designed to build AI-powered chat "
+"platforms similar to ChatGPT. It features a block-based architecture with "
+"custom Gutenberg blocks, live Customizer settings powered by React, and deep "
+"integration with Paid Memberships Pro for chat limits and subscription-based "
+"access. The theme includes advanced layout builders, demo importer, "
+"extensible dashboard, and a performance-focused, GDPR-friendly local font "
+"system."
+msgstr ""

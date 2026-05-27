@@ -1,0 +1,73 @@
+<?php
+/**
+ * Dynamic CSS: Single Post (alongside inc/customizer/options/post-types/)
+ *
+ * @package SaykoAI
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Generate single post CSS variables
+ *
+ * @return string CSS for single post variables (inner content of :root).
+ */
+function saykoai_dynamic_css_single_post() {
+	$css = '';
+
+	$single_post_layout_raw  = get_theme_mod( 'single_post_layout', json_encode( array( 'selected' => 'narrow' ) ) );
+	$single_post_layout_data = is_string( $single_post_layout_raw ) ? json_decode( $single_post_layout_raw, true ) : $single_post_layout_raw;
+	$single_post_layout      = isset( $single_post_layout_data['selected'] ) ? $single_post_layout_data['selected'] : 'narrow';
+	$css .= " --theme-customizer-single-post-layout: {$single_post_layout};";
+
+	$single_post_show_title = get_theme_mod( 'single_post_show_title', true ) ? '1' : '0';
+	$css .= " --theme-customizer-single-post-show-title: {$single_post_show_title};";
+
+	$single_post_title_color = get_theme_mod( 'single_post_title_color', '#1f2937' );
+	$css .= " --theme-customizer-single-post-title-color: {$single_post_title_color};";
+
+	$single_post_content_spacing = get_theme_mod( 'single_post_content_spacing', json_encode( array(
+		'desktop'        => array( 'top' => 40, 'right' => 40, 'bottom' => 40, 'left' => 40, 'unit' => 'px' ),
+		'tablet'         => array( 'top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'unit' => 'px' ),
+		'mobile'         => array( 'top' => 20, 'right' => 20, 'bottom' => 20, 'left' => 20, 'unit' => 'px' ),
+		'_is_responsive' => true,
+	) ) );
+
+	if ( $single_post_content_spacing ) {
+		$spacing_data = is_string( $single_post_content_spacing ) ? json_decode( $single_post_content_spacing, true ) : $single_post_content_spacing;
+		if ( $spacing_data && is_array( $spacing_data ) ) {
+			foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
+				$suffix = 'desktop' === $device ? '' : '-' . $device;
+				$fallback = 'desktop' === $device ? 40 : ( 'tablet' === $device ? 30 : 20 );
+
+				if ( isset( $spacing_data[ $device ] ) && is_array( $spacing_data[ $device ] ) ) {
+					$d = $spacing_data[ $device ];
+					$u = $d['unit'] ?? 'px';
+					$top = isset( $d['top'] ) ? (float) $d['top'] : $fallback;
+					$right = isset( $d['right'] ) ? (float) $d['right'] : $fallback;
+					$bottom = isset( $d['bottom'] ) ? (float) $d['bottom'] : $fallback;
+					$left = isset( $d['left'] ) ? (float) $d['left'] : $fallback;
+				} else {
+					$u = 'px';
+					$top = $right = $bottom = $left = $fallback;
+				}
+
+				// Backward-compatible scalar variable (used by gap and legacy spacing usage).
+				$css .= " --theme-customizer-single-post-content-spacing{$suffix}: {$top}{$u};";
+				// Full spacing variable for entry-content padding.
+				$css .= " --theme-customizer-single-post-content-padding{$suffix}: {$top}{$u} {$right}{$u} {$bottom}{$u} {$left}{$u};";
+			}
+		}
+	} else {
+		$css .= ' --theme-customizer-single-post-content-spacing: 40px;';
+		$css .= ' --theme-customizer-single-post-content-spacing-tablet: 30px;';
+		$css .= ' --theme-customizer-single-post-content-spacing-mobile: 20px;';
+		$css .= ' --theme-customizer-single-post-content-padding: 40px 40px 40px 40px;';
+		$css .= ' --theme-customizer-single-post-content-padding-tablet: 30px 30px 30px 30px;';
+		$css .= ' --theme-customizer-single-post-content-padding-mobile: 20px 20px 20px 20px;';
+	}
+
+	return $css;
+}

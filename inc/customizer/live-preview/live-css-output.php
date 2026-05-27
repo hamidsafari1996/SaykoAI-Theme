@@ -1,0 +1,47 @@
+<?php
+/**
+ * Live CSS Output for Customizer
+ *
+ * @package SaykoAI
+ */
+
+/**
+ * Output dynamic CSS for customizer settings
+ */
+function saykoai_output_dynamic_css() {
+    // Include dynamic styles
+    require_once get_parent_theme_file_path( '/inc/customizer/live-preview/dynamic-styles.php' );
+    
+    // Prepend @font-face rules so fonts load before CSS variables reference them
+    $css = '';
+    if ( class_exists( 'SaykoAI_Font_Manager' ) ) {
+        $font_manager = SaykoAI_Font_Manager::get_instance();
+        $used_fonts = $font_manager->get_used_fonts();
+        if ( current_user_can( 'edit_theme_options' ) && isset( $_GET['saykoai_font_debug'] ) ) {
+            echo '<!-- SaykoAI Font Debug: used_fonts=' . esc_attr( wp_json_encode( $used_fonts ) ) . ' -->' . "\n";
+        }
+        $font_css = $font_manager->generate_font_face_css();
+        if ( ! empty( $font_css ) ) {
+            $css .= $font_css . "\n";
+        }
+    }
+
+    // Generate CSS variables
+    if (function_exists('saykoai_generate_css_variables')) {
+        $css .= saykoai_generate_css_variables();
+    }
+
+    // Apply filters to allow other parts of the theme to add their CSS
+    $css = apply_filters( 'saykoai_dynamic_css', $css );
+
+    if ( ! empty( $css ) ) {
+        $css = wp_strip_all_tags( $css );
+        wp_enqueue_style( 'saykoai-dynamic-css' );
+        wp_add_inline_style( 'saykoai-dynamic-css', $css );
+    }
+}
+// Register early so theme/plugin styles can depend on it; inline content added in wp_head
+add_action( 'wp_enqueue_scripts', function () {
+    wp_register_style( 'saykoai-dynamic-css', false, array(), null );
+}, 1 );
+add_action( 'wp_head', 'saykoai_output_dynamic_css', 5 );

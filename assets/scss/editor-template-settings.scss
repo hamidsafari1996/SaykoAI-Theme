@@ -1,0 +1,348 @@
+/* Editor styles for Template Settings sidebar */
+:root {
+    /* ===========================================
+   TYPOGRAPHY VARIABLES
+   =========================================== */
+
+/* Base Font Typography */
+--theme-customizer-base-font-family: 'System Default', sans-serif;
+--theme-customizer-base-font-weight: 400;
+--theme-customizer-base-font-style: normal;
+--theme-customizer-base-font-size: 16px;
+--theme-customizer-base-font-size-tablet: 16px;
+--theme-customizer-base-font-size-mobile: 16px;
+--theme-customizer-base-line-height: 1.6;
+--theme-customizer-base-line-height-tablet: 1.6;
+--theme-customizer-base-line-height-mobile: 1.6;
+--theme-customizer-base-letter-spacing: 0rem;
+--theme-customizer-base-letter-spacing-tablet: 0rem;
+--theme-customizer-base-letter-spacing-mobile: 0rem;
+--theme-customizer-base-text-transform: none;
+--theme-customizer-base-text-decoration: none;
+
+/* P (Paragraph) Typography */
+--theme-customizer-p-font-family: 'System Default', sans-serif;
+--theme-customizer-p-font-weight: 400;
+--theme-customizer-p-font-style: normal;
+--theme-customizer-p-font-size: 16px;
+--theme-customizer-p-font-size-tablet: 16px;
+--theme-customizer-p-font-size-mobile: 16px;
+--theme-customizer-p-line-height: 1.6;
+--theme-customizer-p-line-height-tablet: 1.6;
+--theme-customizer-p-line-height-mobile: 1.6;
+--theme-customizer-p-letter-spacing: 0rem;
+--theme-customizer-p-letter-spacing-tablet: 0rem;
+--theme-customizer-p-letter-spacing-mobile: 0rem;
+--theme-customizer-p-text-transform: none;
+--theme-customizer-p-text-decoration: none;
+
+/* H1 Typography */
+--theme-customizer-h1-font-family: 'System Default', sans-serif;
+--theme-customizer-h1-font-weight: 700;
+--theme-customizer-h1-font-style: normal;
+--theme-customizer-h1-font-size: 48px;
+--theme-customizer-h1-font-size-tablet: 40px;
+--theme-customizer-h1-font-size-mobile: 32px;
+--theme-customizer-h1-line-height: 1.1;
+--theme-customizer-h1-line-height-tablet: 1.1;
+--theme-customizer-h1-line-height-mobile: 1.1;
+--theme-customizer-h1-letter-spacing: 0rem;
+--theme-customizer-h1-letter-spacing-tablet: 0rem;
+--theme-customizer-h1-letter-spacing-mobile: 0rem;
+--theme-customizer-h1-text-transform: none;
+--theme-customizer-h1-text-decoration: none;
+
+/* H2 Typography */
+--theme-customizer-h2-font-family: 'System Default', sans-serif;
+--theme-customizer-h2-font-weight: 600;
+--theme-customizer-h2-font-style: normal;
+--theme-customizer-h2-font-size: 36px;
+--theme-customizer-h2-font-size-tablet: 32px;
+--theme-customizer-h2-font-size-mobile: 28px;
+--theme-customizer-h2-line-height: 1.2;
+--theme-customizer-h2-line-height-tablet: 1.2;
+--theme-customizer-h2-line-height-mobile: 1.2;
+--theme-customizer-h2-letter-spacing: 0rem;
+--theme-customizer-h2-letter-spacing-tablet: 0rem;
+--theme-customizer-h2-letter-spacing-mobile: 0rem;
+--theme-customizer-h2-text-transform: none;
+--theme-customizer-h2-text-decoration: none;
+
+/* H3 Typography */
+--theme-customizer-h3-font-family: 'System Default', sans-serif;
+--theme-customizer-h3-font-weight: 600;
+--theme-customizer-h3-font-style: normal;
+--theme-customizer-h3-font-size: 28px;
+--theme-customizer-h3-font-size-tablet: 24px;
+--theme-customizer-h3-font-size-mobile: 22px;
+--theme-customizer-h3-line-height: 1.3;
+--theme-customizer-h3-line-height-tablet: 1.3;
+--theme-customizer-h3-line-height-mobile: 1.3;
+--theme-customizer-h3-letter-spacing: 0rem;
+--theme-customizer-h3-letter-spacing-tablet: 0rem;
+--theme-customizer-h3-letter-spacing-mobile: 0rem;
+--theme-customizer-h3-text-transform: none;
+--theme-customizer-h3-text-decoration: none;
+
+/* H4 Typography */
+--theme-customizer-h4-font-family: 'System Default', sans-serif;
+--theme-customizer-h4-font-weight: 500;
+--theme-customizer-h4-font-style: normal;
+--theme-customizer-h4-font-size: 24px;
+--theme-customizer-h4-font-size-tablet: 20px;
+--theme-customizer-h4-font-size-mobile: 18px;
+--theme-customizer-h4-line-height: 1.4;
+--theme-customizer-h4-line-height-tablet: 1.4;
+--theme-customizer-h4-line-height-mobile: 1.4;
+--theme-customizer-h4-letter-spacing: 0rem;
+--theme-customizer-h4-letter-spacing-tablet: 0rem;
+--theme-customizer-h4-letter-spacing-mobile: 0rem;
+--theme-customizer-h4-text-transform: none;
+--theme-customizer-h4-text-decoration: none;
+
+/* H5 Typography */
+--theme-customizer-h5-font-family: 'System Default', sans-serif;
+--theme-customizer-h5-font-weight: 500;
+--theme-customizer-h5-font-style: normal;
+--theme-customizer-h5-font-size: 20px;
+--theme-customizer-h5-font-size-tablet: 18px;
+--theme-customizer-h5-font-size-mobile: 16px;
+--theme-customizer-h5-line-height: 1.4;
+--theme-customizer-h5-line-height-tablet: 1.4;
+--theme-customizer-h5-line-height-mobile: 1.4;
+--theme-customizer-h5-letter-spacing: 0rem;
+--theme-customizer-h5-letter-spacing-tablet: 0rem;
+--theme-customizer-h5-letter-spacing-mobile: 0rem;
+--theme-customizer-h5-text-transform: none;
+--theme-customizer-h5-text-decoration: none;
+
+/* H6 Typography */
+--theme-customizer-h6-font-family: 'System Default', sans-serif;
+--theme-customizer-h6-font-weight: 500;
+--theme-customizer-h6-font-style: normal;
+--theme-customizer-h6-font-size: 18px;
+--theme-customizer-h6-font-size-tablet: 16px;
+--theme-customizer-h6-font-size-mobile: 14px;
+--theme-customizer-h6-line-height: 1.4;
+--theme-customizer-h6-line-height-tablet: 1.4;
+--theme-customizer-h6-line-height-mobile: 1.4;
+--theme-customizer-h6-letter-spacing: 0rem;
+--theme-customizer-h6-letter-spacing-tablet: 0rem;
+--theme-customizer-h6-letter-spacing-mobile: 0rem;
+--theme-customizer-h6-text-transform: none;
+--theme-customizer-h6-text-decoration: none;
+
+/* Button Typography */
+--theme-customizer-button-font-family: 'System Default', sans-serif;
+--theme-customizer-button-font-weight: 500;
+--theme-customizer-button-font-style: normal;
+--theme-customizer-button-font-size: 14px;
+--theme-customizer-button-font-size-tablet: 14px;
+--theme-customizer-button-font-size-mobile: 13px;
+--theme-customizer-button-line-height: 1.4;
+--theme-customizer-button-line-height-tablet: 1.4;
+--theme-customizer-button-line-height-mobile: 1.4;
+--theme-customizer-button-letter-spacing: 0.5px;
+--theme-customizer-button-letter-spacing-tablet: 0.5px;
+--theme-customizer-button-letter-spacing-mobile: 0.5px;
+--theme-customizer-button-text-transform: uppercase;
+--theme-customizer-button-text-decoration: none;
+
+/* Quote Typography */
+--theme-customizer-quote-font-family: 'System Default', sans-serif;
+--theme-customizer-quote-font-weight: 400;
+--theme-customizer-quote-font-style: italic;
+--theme-customizer-quote-font-size: 18px;
+--theme-customizer-quote-font-size-tablet: 16px;
+--theme-customizer-quote-font-size-mobile: 16px;
+--theme-customizer-quote-line-height: 1.6;
+--theme-customizer-quote-line-height-tablet: 1.6;
+--theme-customizer-quote-line-height-mobile: 1.6;
+--theme-customizer-quote-letter-spacing: 0px;
+--theme-customizer-quote-letter-spacing-tablet: 0px;
+--theme-customizer-quote-letter-spacing-mobile: 0px;
+--theme-customizer-quote-text-transform: none;
+--theme-customizer-quote-text-decoration: none;
+
+/* Pullquote Typography */
+--theme-customizer-pullquote-font-family: 'System Default', sans-serif;
+--theme-customizer-pullquote-font-weight: 300;
+--theme-customizer-pullquote-font-style: normal;
+--theme-customizer-pullquote-font-size: 24px;
+--theme-customizer-pullquote-font-size-tablet: 20px;
+--theme-customizer-pullquote-font-size-mobile: 18px;
+--theme-customizer-pullquote-line-height: 1.4;
+--theme-customizer-pullquote-line-height-tablet: 1.4;
+--theme-customizer-pullquote-line-height-mobile: 1.4;
+--theme-customizer-pullquote-letter-spacing: 1px;
+--theme-customizer-pullquote-letter-spacing-tablet: 0.8px;
+--theme-customizer-pullquote-letter-spacing-mobile: 0.6px;
+--theme-customizer-pullquote-text-transform: none;
+--theme-customizer-pullquote-text-decoration: none;
+
+/* Figcaption Typography */
+--theme-customizer-figcaption-font-family: 'System Default', sans-serif;
+--theme-customizer-figcaption-font-weight: 400;
+--theme-customizer-figcaption-font-style: normal;
+--theme-customizer-figcaption-font-size: 12px;
+--theme-customizer-figcaption-font-size-tablet: 12px;
+--theme-customizer-figcaption-font-size-mobile: 11px;
+--theme-customizer-figcaption-line-height: 1.4;
+--theme-customizer-figcaption-line-height-tablet: 1.4;
+--theme-customizer-figcaption-line-height-mobile: 1.4;
+--theme-customizer-figcaption-letter-spacing: 0.5px;
+--theme-customizer-figcaption-letter-spacing-tablet: 0.5px;
+--theme-customizer-figcaption-letter-spacing-mobile: 0.5px;
+--theme-customizer-figcaption-text-transform: none;
+--theme-customizer-figcaption-text-decoration: none;
+
+/* Fallback Font Family */
+--theme-customizer-fallback-font-family: sans-serif;
+}
+.saykoai-template-settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+}
+
+.saykoai-template-settings-group {
+    margin-top: 12px;
+}
+
+.saykoai-template-settings-group__label {
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.saykoai-template-settings-group__options {
+    display: flex;
+    gap: 6px;
+}
+
+.saykoai-template-settings-group__option {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 72px;
+    padding: 6px 8px;
+    box-sizing: border-box;
+}
+
+.saykoai-template-settings-group__icon {
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: center;
+}
+
+.saykoai-template-settings-group__icon svg {
+    display: block;
+}
+
+.saykoai-template-settings-group__label-text {
+    display: block;
+    font-size: 11px;
+    text-align: center;
+}
+.edit-post-visual-editor__post-title-wrapper {
+	margin-top: var(--has-wide, 4rem) !important;
+	margin-bottom: var(--wp--style--block-gap);
+
+	.editor-post-title {
+		font-size: 2.44em;
+		font-weight: 700;
+		line-height: 1.4;
+		margin: 0;
+	}
+}
+
+/* P (Paragraph) Typography */
+p {
+    font-family: var(--theme-customizer-p-font-family);
+    font-weight: var(--theme-customizer-p-font-weight);
+    font-style: var(--theme-customizer-p-font-style);
+    font-size: var(--theme-customizer-p-font-size);
+    line-height: var(--theme-customizer-p-line-height);
+    letter-spacing: var(--theme-customizer-p-letter-spacing);
+    text-transform: var(--theme-customizer-p-text-transform);
+    text-decoration: var(--theme-customizer-p-text-decoration);
+    margin-bottom: 1.5em;
+}
+h1 {
+    font-family: var(--theme-customizer-h1-font-family);
+    font-weight: var(--theme-customizer-h1-font-weight);
+    font-style: var(--theme-customizer-h1-font-style);
+    font-size: var(--theme-customizer-h1-font-size);
+    line-height: var(--theme-customizer-h1-line-height);
+    letter-spacing: var(--theme-customizer-h1-letter-spacing);
+    text-transform: var(--theme-customizer-h1-text-transform);
+    text-decoration: var(--theme-customizer-h1-text-decoration);
+    margin-bottom: 1.5em;
+}
+
+/* H2 Typography */
+h2 {
+    font-family: var(--theme-customizer-h2-font-family);
+    font-weight: var(--theme-customizer-h2-font-weight);
+    font-style: var(--theme-customizer-h2-font-style);
+    font-size: var(--theme-customizer-h2-font-size);
+    line-height: var(--theme-customizer-h2-line-height);
+    letter-spacing: var(--theme-customizer-h2-letter-spacing);
+    text-transform: var(--theme-customizer-h2-text-transform);
+    text-decoration: var(--theme-customizer-h2-text-decoration);
+    margin-bottom: 1.5em;
+}
+
+/* H3 Typography */
+h3 {
+    font-family: var(--theme-customizer-h3-font-family);
+    font-weight: var(--theme-customizer-h3-font-weight);
+    font-style: var(--theme-customizer-h3-font-style);
+    font-size: var(--theme-customizer-h3-font-size);
+    line-height: var(--theme-customizer-h3-line-height);
+    letter-spacing: var(--theme-customizer-h3-letter-spacing);
+    text-transform: var(--theme-customizer-h3-text-transform);
+    text-decoration: var(--theme-customizer-h3-text-decoration);
+    margin-bottom: 1.5em;
+}
+
+/* H4 Typography */
+h4 {
+    font-family: var(--theme-customizer-h4-font-family);
+    font-weight: var(--theme-customizer-h4-font-weight);
+    font-style: var(--theme-customizer-h4-font-style);
+    font-size: var(--theme-customizer-h4-font-size);
+    line-height: var(--theme-customizer-h4-line-height);
+    letter-spacing: var(--theme-customizer-h4-letter-spacing);
+    text-transform: var(--theme-customizer-h4-text-transform);
+    text-decoration: var(--theme-customizer-h4-text-decoration);
+    margin-bottom: 1.5em;
+}
+
+/* H5 Typography */
+h5 {
+    font-family: var(--theme-customizer-h5-font-family);
+    font-weight: var(--theme-customizer-h5-font-weight);
+    font-style: var(--theme-customizer-h5-font-style);
+    font-size: var(--theme-customizer-h5-font-size);
+    line-height: var(--theme-customizer-h5-line-height);
+    letter-spacing: var(--theme-customizer-h5-letter-spacing);
+    text-transform: var(--theme-customizer-h5-text-transform);
+    text-decoration: var(--theme-customizer-h5-text-decoration);
+    margin-bottom: 1.5em;
+}
+
+/* H6 Typography */
+h6 {
+    font-family: var(--theme-customizer-h6-font-family);
+    font-weight: var(--theme-customizer-h6-font-weight);
+    font-style: var(--theme-customizer-h6-font-style);
+    font-size: var(--theme-customizer-h6-font-size);
+    line-height: var(--theme-customizer-h6-line-height);
+    letter-spacing: var(--theme-customizer-h6-letter-spacing);
+    text-transform: var(--theme-customizer-h6-text-transform);
+    text-decoration: var(--theme-customizer-h6-text-decoration);
+    margin-bottom: 1.5em;
+}

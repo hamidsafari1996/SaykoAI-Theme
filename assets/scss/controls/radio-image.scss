@@ -1,0 +1,47 @@
+/**
+ * Radio Image Control styles
+ */
+
+.saykoai-radio-image-control {
+  .radio-image-options {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -5px;
+    
+    .radio-image-item {
+      margin: 5px;
+      position: relative;
+      
+      input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+        
+        &:checked + label {
+          border-color: #007cba;
+          box-shadow: 0 0 0 2px #007cba;
+        }
+        
+        &:focus + label {
+          box-shadow: 0 0 0 2px #007cba;
+        }
+      }
+      
+      label {
+        display: block;
+        cursor: pointer;
+        border: 2px solid #e2e4e7;
+        border-radius: 3px;
+        overflow: hidden;
+        transition: all 0.2s ease;
+        
+        img {
+          display: block;
+          max-width: 100%;
+          height: auto;
+        }
+      }
+    }
+  }
+} 

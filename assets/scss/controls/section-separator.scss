@@ -1,0 +1,27 @@
+/**
+ * Section Separator Control styles
+ */
+
+.saykoai-section-separator {
+  margin-top: 15px;
+  margin-bottom: 15px;
+  padding-top: 15px;
+  
+  .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  .section-description {
+    font-size: 12px;
+    font-style: italic;
+    color: #757575;
+  }
+  
+  &.saykoai-section-separator-with-border {
+    border-top: 1px solid #ddd;
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+} 

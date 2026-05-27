@@ -1,0 +1,36 @@
+/*!
+Theme Name: SaykoAI
+Theme URI: https://saykoai.com/
+Author: Hamid Safari
+Author URI: https://saykoai.com/
+Description: SaykoAI is a modern WordPress theme designed to build AI-powered chat platforms similar to ChatGPT. It features a block-based architecture with custom Gutenberg blocks, live Customizer settings powered by React, and deep integration with Paid Memberships Pro for chat limits and subscription-based access. The theme includes advanced layout builders, demo importer, extensible dashboard, and a performance-focused, GDPR-friendly local font system.
+Version: 1.0.0
+Tested up to: 6.4
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: saykoai
+ * Theme directory slug: saykoai (matches Text Domain for WordPress.org language packs)
+Tags: blog, block-patterns, block-styles, wide-blocks, theme-options, custom-logo, custom-menu, custom-colors, full-width-template, one-column, right-sidebar, left-sidebar, featured-images, threaded-comments
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Copyright: 2026 Hamid (https://saykoai.com/)
+*/
+
+/* Default WordPress CSS classes (Theme Check requirement) */
+.sticky { }
+.bypostauthor { }
+.gallery-caption { }
+.alignleft { float: left; margin-right: 1em; }
+.alignright { float: right; margin-left: 1em; }
+.aligncenter { display: block; margin-left: auto; margin-right: auto; }
+.alignnone { }
+.wp-caption { }
+.wp-caption-text { }
+.screen-reader-text {
+	clip: rect(1px, 1px, 1px, 1px);
+	height: 1px;
+	overflow: hidden;
+	position: absolute !important;
+	width: 1px;
+}

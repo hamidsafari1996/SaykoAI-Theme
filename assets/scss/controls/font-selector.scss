@@ -1,0 +1,74 @@
+/**
+ * Font Selector Control Styles
+ * 
+ * @package SaykoAI
+ */
+
+// Remove number input spinners
+input[type="number"] {
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+    
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    
+    &::-webkit-inner-spin-button {
+        display: none;
+    }
+    
+    &::-webkit-outer-spin-button {
+        display: none;
+    }
+}
+
+// Custom range slider styles for the font selector
+input[type="range"] {
+    &::-webkit-slider-thumb {
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        background: #66c71c;
+        border-radius: 50%;
+        cursor: pointer;
+        border: none;
+    }
+    
+    &::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        background: #66c71c;
+        border-radius: 50%;
+        cursor: pointer;
+        border: none;
+    }
+    
+    &::-ms-thumb {
+        width: 16px;
+        height: 16px;
+        background: #66c71c;
+        border-radius: 50%;
+        cursor: pointer;
+        border: none;
+    }
+}
+
+// Dark mode support for range slider
+@media (prefers-color-scheme: dark) {
+    input[type="range"] {
+        &::-webkit-slider-thumb {
+            background: #66c71c;
+        }
+        
+        &::-moz-range-thumb {
+            background: #66c71c;
+        }
+        
+        &::-ms-thumb {
+            background: #66c71c;
+        }
+    }
+} 

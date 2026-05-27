@@ -1,0 +1,166 @@
+/**
+ * Spacing Control styles
+ */
+
+.saykoai-react-spacing-control {
+  margin-bottom: 12px;
+  
+  // Ensure proper spacing for WordPress customizer
+  .customize-control-content & {
+    margin-bottom: 8px;
+  }
+  
+  // Label styling
+  .customize-control-title {
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  
+  // Description styling  
+  .customize-control-description {
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-style: normal;
+    color: #646970;
+    line-height: 1.4;
+  }
+  
+  // Container for the React component
+  .saykoai-react-spacing-container {
+    position: relative;
+    
+    // Header styling (link button and unit selector)
+    & > div:first-child {
+      // Unit selector
+      .unit-menu-container {
+        position: relative;
+        
+        // Unit dropdown menu
+        & > div:last-child {
+          position: absolute;
+          top: 100%;
+          right: 0;
+          margin-top: 4px;
+          border-radius: 3px;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+          z-index: 10;
+          width: 60px;
+          div {
+            transition: background-color 0.15s ease-in-out;
+          }
+        }
+      }
+    }
+    
+    // Inputs container
+    & > div:last-child {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      
+      // Individual input boxes
+      & > div {
+        
+        // Input fields
+        input[type="number"] {
+          outline: none;
+          transition: border-color 0.15s ease-in-out;
+          
+          // Hide default number input arrows
+          &::-webkit-outer-spin-button,
+          &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+          }
+          
+          &[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+          }
+        }
+      }
+    }
+  }
+  
+  // RTL support
+  .rtl & {
+    .saykoai-react-spacing-container {
+      & > div:first-child {
+        flex-direction: row-reverse;
+        
+        button:first-child {
+          margin-right: 0;
+          margin-left: 8px;
+        }
+      }
+      
+      & > div:last-child {
+        flex-direction: row-reverse;
+      }
+    }
+  }
+}
+
+// Legacy components support (if any exist)
+.saykoai-spacing-control {
+  .spacing-control-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    
+    .spacing-control-unit-picker {
+      width: 100%;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: flex-end;
+      
+      .components-button {
+        height: 20px;
+        padding: 0 6px;
+        font-size: 11px;
+        
+        &.is-active {
+          background-color: #007cba;
+          color: #fff;
+        }
+      }
+    }
+    
+    .spacing-inputs-wrapper {
+      display: flex;
+      width: 100%;
+      
+      .spacing-input-item {
+        flex: 1;
+        text-align: center;
+        margin: 0 4px;
+        
+        &:first-child {
+          margin-left: 0;
+        }
+        
+        &:last-child {
+          margin-right: 0;
+        }
+        
+        .components-text-control__input {
+          margin: 0;
+          text-align: center;
+        }
+        
+        .spacing-input-label {
+          font-size: 10px;
+          text-transform: uppercase;
+          margin-top: 4px;
+        }
+      }
+    }
+    
+    .spacing-control-reset {
+      width: 100%;
+      margin-top: 8px;
+      text-align: center;
+    }
+  }
+} 

@@ -1,0 +1,229 @@
+# Build SaykoAI WordPress theme for ThemeForest / production distribution
+# Repository: https://github.com/hamidsafari1996/SaykoAI-Theme.git
+#
+# Triggers:
+#   - workflow_dispatch: run manually from GitHub Actions ("Run workflow")
+#   - push tags v* (e.g. v1.0.0): build, test, publish GitHub Release with ZIP
+#
+# Output: saykoai-{version}.zip with folder saykoai/ (ThemeForest / WordPress layout)
+
+name: Build SaykoAI Theme
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.0.0). Leave empty to read from style.css'
+        required: false
+        default: ''
+
+env:
+  THEME_SLUG: saykoai
+  PHP_VERSION: '8.2'
+  NODE_VERSION: '20'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          elif [ -n "${{ github.event.inputs.version }}" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+          else
+            VERSION=$(grep -iE '^[[:space:]]*Version:' style.css | head -1 | sed -E 's/^[[:space:]]*Version:[[:space:]]*//I' | tr -d '\r')
+          fi
+          if [ -z "$VERSION" ]; then
+            VERSION="0.0.0"
+          fi
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Using version: $VERSION"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install npm dependencies
+        run: |
+          if [ ! -f package.json ]; then
+            echo "No package.json — skipping npm install"
+            exit 0
+          fi
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Build theme assets
+        run: |
+          if [ -f package.json ] && node -e "const p=require('./package.json'); process.exit(p.scripts&&p.scripts.build?0:1)"; then
+            npm run build
+          else
+            echo "No npm build script — skipping asset build"
+          fi
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          tools: composer
+
+      - name: Install Composer dependencies (when composer.json exists)
+        run: |
+          if [ -f composer.json ]; then
+            composer install --no-interaction --no-progress --prefer-dist
+          else
+            echo "No composer.json — skipping Composer install"
+          fi
+
+      - name: Run PHP unit tests
+        id: php-tests
+        run: |
+          HAS_PHPUNIT=0
+          if [ -f phpunit.xml ] || [ -f phpunit.xml.dist ]; then
+            HAS_PHPUNIT=1
+          elif [ -d tests ] || [ -d Tests ]; then
+            HAS_PHPUNIT=1
+          fi
+          if [ "$HAS_PHPUNIT" -eq 0 ]; then
+            echo "No PHP unit tests configured — skipping"
+            echo "ran=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ ! -x vendor/bin/phpunit ]; then
+            echo "::error::PHPUnit config or test directory found, but vendor/bin/phpunit is missing. Add phpunit/phpunit to composer require-dev."
+            exit 1
+          fi
+          CONFIG=""
+          [ -f phpunit.xml ] && CONFIG="--configuration phpunit.xml"
+          [ -z "$CONFIG" ] && [ -f phpunit.xml.dist ] && CONFIG="--configuration phpunit.xml.dist"
+          vendor/bin/phpunit $CONFIG --testdox
+          echo "ran=true" >> "$GITHUB_OUTPUT"
+
+      - name: Run JavaScript tests
+        id: js-tests
+        run: |
+          if [ ! -f package.json ] || [ ! -f jest.config.js ]; then
+            echo "No Jest configuration — skipping JavaScript tests"
+            echo "ran=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! node -e "const p=require('./package.json'); process.exit(p.scripts&&p.scripts.test?0:1)"; then
+            echo "No npm test script — skipping JavaScript tests"
+            echo "ran=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! find . -path ./node_modules -prune -o \( -name '*.test.js' -o -name '*.test.jsx' \) -print -quit | grep -q .; then
+            echo "No test files found — skipping JavaScript tests"
+            echo "ran=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          npm test
+          echo "ran=true" >> "$GITHUB_OUTPUT"
+
+      - name: Assemble production theme directory
+        run: |
+          STAGING="dist-package/${THEME_SLUG}"
+          mkdir -p "$STAGING"
+          rsync -a \
+            --exclude-from='.distignore' \
+            --exclude='dist-package/' \
+            ./ "$STAGING/"
+          find "$STAGING" -name '.DS_Store' -delete 2>/dev/null || true
+          find "$STAGING" -name 'Thumbs.db' -delete 2>/dev/null || true
+
+      - name: Verify WordPress theme structure
+        run: |
+          THEME="dist-package/${THEME_SLUG}"
+          missing=0
+          for file in style.css index.php functions.php; do
+            if [ ! -f "$THEME/$file" ]; then
+              echo "::error::Required file missing: $file"
+              missing=1
+            fi
+          done
+          if [ ! -f "$THEME/screenshot.png" ]; then
+            echo "::warning::screenshot.png is missing (recommended for ThemeForest)"
+          fi
+          if [ ! -f "$THEME/readme.txt" ]; then
+            echo "::warning::readme.txt is missing (recommended for WordPress themes)"
+          fi
+          if [ ! -d "$THEME/inc/build" ] || [ -z "$(ls -A "$THEME/inc/build" 2>/dev/null)" ]; then
+            echo "::error::inc/build/ is empty. Run npm run build before packaging."
+            missing=1
+          fi
+          exit $missing
+
+      - name: Create ThemeForest ZIP archive
+        run: |
+          VERSION="${{ steps.version.outputs.value }}"
+          ZIP_NAME="${THEME_SLUG}-${VERSION}.zip"
+          cd "dist-package"
+          zip -r "../${ZIP_NAME}" "${THEME_SLUG}" -x "*.DS_Store" "*__MACOSX*"
+          cd ..
+          ls -lh "${ZIP_NAME}"
+          echo "zip_name=${ZIP_NAME}" >> "$GITHUB_ENV"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.THEME_SLUG }}-${{ steps.version.outputs.value }}
+          path: ${{ env.zip_name }}
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: SaykoAI Theme ${{ github.ref_name }}
+          files: ${{ env.zip_name }}
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build summary
+        run: |
+          {
+            echo "## SaykoAI theme build"
+            echo ""
+            echo "| Item | Value |"
+            echo "|------|-------|"
+            echo "| Version | ${{ steps.version.outputs.value }} |"
+            echo "| ZIP | \`${{ env.zip_name }}\` |"
+            echo "| Theme slug | \`${{ env.THEME_SLUG }}\` |"
+            echo "| PHP tests | ${{ steps.php-tests.outputs.ran == 'true' && 'ran' || 'skipped' }} |"
+            echo "| JS tests | ${{ steps.js-tests.outputs.ran == 'true' && 'ran' || 'skipped' }} |"
+            echo ""
+            echo "### ThemeForest layout"
+            echo "\`\`\`"
+            echo "${{ env.zip_name }}"
+            echo "└── ${{ env.THEME_SLUG }}/"
+            echo "    ├── style.css"
+            echo "    ├── functions.php"
+            echo "    └── ..."
+            echo "\`\`\`"
+            echo ""
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              echo "Download the ZIP from the **Artifacts** section of this workflow run."
+            else
+              echo "Download the ZIP from [Releases](${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ github.ref_name }})."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

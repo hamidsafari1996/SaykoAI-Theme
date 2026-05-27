@@ -1,0 +1,39 @@
+/**
+ * Color Picker Control styles
+ */
+
+.saykoai-color-picker-control {
+  .components-base-control__field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    .components-color-palette__item-wrapper {
+      margin-right: 0;
+      
+      .components-color-palette__item {
+        height: 28px;
+        width: 28px;
+        
+        &::after {
+          height: 32px;
+          width: 32px;
+        }
+      }
+    }
+  }
+  
+  .components-popover__content {
+    .components-color-picker {
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.25);
+    }
+  }
+  
+  .color-alpha-control {
+    margin-top: 12px;
+    
+    .components-base-control__field {
+      margin-bottom: 0;
+    }
+  }
+} 
