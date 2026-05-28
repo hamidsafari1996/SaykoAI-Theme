@@ -115,6 +115,8 @@ class SaykoAI_Starter_Sites_Import {
 	public function allow_starter_import_mimes( $mimes ) {
 		$mimes['xml']  = 'text/xml';
 		$mimes['json'] = 'application/json';
+		$mimes['webp'] = 'image/webp';
+		$mimes['svg']  = 'image/svg+xml';
 		return $mimes;
 	}
 
@@ -136,6 +138,12 @@ class SaykoAI_Starter_Sites_Import {
 		} elseif ( 'json' === $ext ) {
 			$data['ext']  = 'json';
 			$data['type'] = 'application/json';
+		} elseif ( 'webp' === $ext ) {
+			$data['ext']  = 'webp';
+			$data['type'] = 'image/webp';
+		} elseif ( 'svg' === $ext ) {
+			$data['ext']  = 'svg';
+			$data['type'] = 'image/svg+xml';
 		}
 		return $data;
 	}
@@ -1179,21 +1187,34 @@ class SaykoAI_Starter_Sites_Import {
 			$imported['terms'] = $term_result['count'];
 		}
 
-		// --- Phase 2: Collect attachment items for the dedicated images step ---
-		$attachment_items = array();
-		foreach ( $items as $item ) {
+		// --- Phase 2: Collect attachment indices for the dedicated images step ---
+		$attachment_indices = array();
+		foreach ( $items as $idx => $item ) {
 			$wp_data   = $item->children( $wp_namespace );
 			$post_type = isset( $wp_data->post_type ) ? (string) $wp_data->post_type : 'post';
 			if ( 'attachment' === $post_type ) {
-				$attachment_items[] = $item->asXML();
+				$attachment_indices[] = (int) $idx;
 			}
 		}
-		set_transient( 'saykoai_import_images_' . $user_id, array(
-			'items'   => $attachment_items,
-			'cursor'  => 0,
-			'total'   => count( $attachment_items ),
-			'xml_file' => $xml_file,
-		), 2 * HOUR_IN_SECONDS );
+		set_transient(
+			'saykoai_import_images_' . $user_id,
+			array(
+				'indices'  => $attachment_indices,
+				'cursor'   => 0,
+				'total'    => count( $attachment_indices ),
+				'xml_file' => $xml_file,
+			),
+			2 * HOUR_IN_SECONDS
+		);
+		$this->debug_agent_log(
+			'class-starter-import.php:import_xml_content',
+			'attachment queue stored',
+			array(
+				'total'    => count( $attachment_indices ),
+				'xml_file' => $xml_file,
+			),
+			'H2'
+		);
 
 		// --- Phase 3: Import posts, pages, and nav_menu_items (skip attachments) ---
 		// First pass: non-menu-item content.
@@ -1254,6 +1275,7 @@ class SaykoAI_Starter_Sites_Import {
 				}
 
 				$this->assign_post_terms( $post_id, $item );
+				$imported['comments'] += $this->import_post_comments( $post_id, $wp_data, $wp_namespace );
 			}
 		}
 
@@ -1300,9 +1322,127 @@ class SaykoAI_Starter_Sites_Import {
 
 		return array(
 			'success' => true,
-			'message' => __( 'Content imported successfully. Images will be imported next.', 'saykoai' ),
+			'message' => __( 'Content imported successfully. Options and images will be imported next.', 'saykoai' ),
 			'data'    => $imported,
 		);
+	}
+
+	/**
+	 * Load WXR item nodes from a cached import XML file.
+	 *
+	 * @param string $xml_file Absolute path to WXR file.
+	 * @return array<int, SimpleXMLElement>|WP_Error
+	 */
+	private function load_wxr_items( $xml_file ) {
+		$xml_content = $this->read_file_with_fs( $xml_file );
+		if ( false === $xml_content ) {
+			return new WP_Error( 'file_read_error', __( 'Failed to read XML file.', 'saykoai' ) );
+		}
+
+		libxml_use_internal_errors( true );
+		$xml = simplexml_load_string( $xml_content );
+		libxml_clear_errors();
+
+		if ( false === $xml ) {
+			return new WP_Error( 'invalid_xml', __( 'Invalid XML format.', 'saykoai' ) );
+		}
+
+		$items = $xml->xpath( '/rss/channel/item' );
+		if ( empty( $items ) ) {
+			return new WP_Error( 'no_items', __( 'No content items found in XML file.', 'saykoai' ) );
+		}
+
+		return $items;
+	}
+
+	/**
+	 * Import WXR comments attached to a post item.
+	 *
+	 * @param int              $post_id      New post ID.
+	 * @param SimpleXMLElement $wp_data      WordPress namespace children.
+	 * @param string           $wp_namespace WordPress export namespace URI.
+	 * @return int Number of comments imported.
+	 */
+	private function import_post_comments( $post_id, $wp_data, $wp_namespace ) {
+		if ( ! isset( $wp_data->comment ) ) {
+			return 0;
+		}
+
+		$pending  = array();
+		$imported = 0;
+		$id_map   = array();
+
+		foreach ( $wp_data->comment as $comment ) {
+			$pending[] = array(
+				'old_id'     => isset( $comment->comment_id ) ? (int) $comment->comment_id : 0,
+				'parent'     => isset( $comment->comment_parent ) ? (int) $comment->comment_parent : 0,
+				'author'     => isset( $comment->comment_author ) ? (string) $comment->comment_author : '',
+				'email'      => isset( $comment->comment_author_email ) ? (string) $comment->comment_author_email : '',
+				'url'        => isset( $comment->comment_author_url ) ? (string) $comment->comment_author_url : '',
+				'ip'         => isset( $comment->comment_author_IP ) ? (string) $comment->comment_author_IP : '',
+				'date'       => isset( $comment->comment_date ) ? (string) $comment->comment_date : current_time( 'mysql' ),
+				'date_gmt'   => isset( $comment->comment_date_gmt ) ? (string) $comment->comment_date_gmt : current_time( 'mysql', true ),
+				'content'    => isset( $comment->comment_content ) ? (string) $comment->comment_content : '',
+				'approved'   => isset( $comment->comment_approved ) ? (string) $comment->comment_approved : '1',
+				'type'       => isset( $comment->comment_type ) ? (string) $comment->comment_type : '',
+				'user_id'    => isset( $comment->comment_user_id ) ? (int) $comment->comment_user_id : 0,
+				'commentmeta' => isset( $comment->commentmeta ) ? $comment->commentmeta : null,
+			);
+		}
+
+		$remaining = $pending;
+		$max_passes = max( 1, count( $pending ) );
+		for ( $pass = 0; $pass < $max_passes && ! empty( $remaining ); $pass++ ) {
+			$next_remaining = array();
+			foreach ( $remaining as $comment_data ) {
+				$parent_id = 0;
+				if ( $comment_data['parent'] > 0 ) {
+					if ( ! isset( $id_map[ $comment_data['parent'] ] ) ) {
+						$next_remaining[] = $comment_data;
+						continue;
+					}
+					$parent_id = $id_map[ $comment_data['parent'] ];
+				}
+
+				$new_comment_id = wp_insert_comment(
+					array(
+						'comment_post_ID'      => $post_id,
+						'comment_author'       => $comment_data['author'],
+						'comment_author_email' => $comment_data['email'],
+						'comment_author_url'   => $comment_data['url'],
+						'comment_author_IP'    => $comment_data['ip'],
+						'comment_date'         => $comment_data['date'],
+						'comment_date_gmt'     => $comment_data['date_gmt'],
+						'comment_content'      => $comment_data['content'],
+						'comment_approved'     => $comment_data['approved'],
+						'comment_type'         => $comment_data['type'],
+						'comment_parent'       => $parent_id,
+						'user_id'              => $comment_data['user_id'],
+					)
+				);
+
+				if ( ! $new_comment_id ) {
+					continue;
+				}
+
+				if ( $comment_data['old_id'] > 0 ) {
+					$id_map[ $comment_data['old_id'] ] = (int) $new_comment_id;
+				}
+
+				if ( null !== $comment_data['commentmeta'] ) {
+					foreach ( $comment_data['commentmeta'] as $meta ) {
+						$key   = (string) $meta->meta_key;
+						$value = (string) $meta->meta_value;
+						update_comment_meta( $new_comment_id, $key, $value );
+					}
+				}
+
+				$imported++;
+			}
+			$remaining = $next_remaining;
+		}
+
+		return $imported;
 	}
 
 	/**
@@ -1632,56 +1772,122 @@ class SaykoAI_Starter_Sites_Import {
 		$user_id = get_current_user_id();
 		$data    = get_transient( 'saykoai_import_images_' . $user_id );
 
+		$this->debug_agent_log(
+			'class-starter-import.php:process_single_image',
+			'images step entry',
+			array(
+				'has_data' => ! empty( $data ) && is_array( $data ),
+				'cursor'   => isset( $data['cursor'] ) ? (int) $data['cursor'] : -1,
+				'total'    => isset( $data['total'] ) ? (int) $data['total'] : -1,
+			),
+			'H2'
+		);
+
 		if ( empty( $data ) || ! is_array( $data ) ) {
 			return array( 'done' => true, 'current' => 0, 'total' => 0 );
 		}
 
-		$cursor = isset( $data['cursor'] ) ? (int) $data['cursor'] : 0;
-		$total  = isset( $data['total'] ) ? (int) $data['total'] : 0;
-		$items  = isset( $data['items'] ) ? $data['items'] : array();
+		$cursor   = isset( $data['cursor'] ) ? (int) $data['cursor'] : 0;
+		$total    = isset( $data['total'] ) ? (int) $data['total'] : 0;
+		$indices  = isset( $data['indices'] ) ? $data['indices'] : array();
+		$xml_file = isset( $data['xml_file'] ) ? $data['xml_file'] : '';
 
-		if ( $cursor >= $total || empty( $items ) ) {
+		if ( $cursor >= $total || empty( $indices ) ) {
+			$this->debug_agent_log(
+				'class-starter-import.php:process_single_image',
+				'images step skipped - empty queue',
+				array(
+					'cursor'  => $cursor,
+					'total'   => $total,
+					'indices' => count( $indices ),
+				),
+				'H2'
+			);
 			return array( 'done' => true, 'current' => $total, 'total' => $total );
+		}
+
+		if ( empty( $xml_file ) || ! file_exists( $xml_file ) ) {
+			$this->debug_agent_log(
+				'class-starter-import.php:process_single_image',
+				'xml file missing for images step',
+				array( 'xml_file' => $xml_file ),
+				'H3'
+			);
+			return array( 'done' => true, 'current' => $total, 'total' => $total );
+		}
+
+		$wxr_items = $this->load_wxr_items( $xml_file );
+		if ( is_wp_error( $wxr_items ) ) {
+			$this->debug_agent_log(
+				'class-starter-import.php:process_single_image',
+				'failed to load wxr items',
+				array( 'error' => $wxr_items->get_error_message() ),
+				'H3'
+			);
+			return array( 'done' => true, 'current' => $total, 'total' => $total );
+		}
+
+		$item_index = isset( $indices[ $cursor ] ) ? (int) $indices[ $cursor ] : -1;
+		if ( $item_index < 0 || ! isset( $wxr_items[ $item_index ] ) ) {
+			$data['cursor'] = $cursor + 1;
+			set_transient( 'saykoai_import_images_' . $user_id, $data, 2 * HOUR_IN_SECONDS );
+			return array(
+				'done'    => ( $data['cursor'] >= $total ),
+				'current' => $data['cursor'],
+				'total'   => $total,
+			);
 		}
 
 		$wp_namespace   = 'http://wordpress.org/export/1.2/';
 		$default_author = $user_id;
+		$item           = $wxr_items[ $item_index ];
+		$wp_data        = $item->children( $wp_namespace );
+		$old_post_id    = isset( $wp_data->post_id ) ? (int) $wp_data->post_id : 0;
+		$error_msg      = '';
 
-		$item_xml = $items[ $cursor ];
-		libxml_use_internal_errors( true );
-		$item = simplexml_load_string( $item_xml );
-		libxml_clear_errors();
+		$result = $this->import_attachment( $item, $wp_data, $wp_namespace, $default_author );
 
-		$error_msg = '';
-		if ( false !== $item ) {
-			$wp_data = $item->children( $wp_namespace );
-			$old_post_id = isset( $wp_data->post_id ) ? (int) $wp_data->post_id : 0;
+		if ( ! is_wp_error( $result ) ) {
+			$url_map = get_transient( 'saykoai_import_url_map_' . $user_id );
+			if ( ! is_array( $url_map ) ) {
+				$url_map = array();
+			}
+			if ( isset( $result['old_url'], $result['new_url'] ) ) {
+				$url_map[ $result['old_url'] ] = $result['new_url'];
+			}
+			set_transient( 'saykoai_import_url_map_' . $user_id, $url_map, 2 * HOUR_IN_SECONDS );
 
-			$result = $this->import_attachment( $item, $wp_data, $wp_namespace, $default_author );
-
-			if ( ! is_wp_error( $result ) ) {
-				$url_map = get_transient( 'saykoai_import_url_map_' . $user_id );
-				if ( ! is_array( $url_map ) ) {
-					$url_map = array();
+			if ( $old_post_id > 0 && isset( $result['attachment_id'] ) ) {
+				$pid_map = get_transient( 'saykoai_import_post_id_map_' . $user_id );
+				if ( ! is_array( $pid_map ) ) {
+					$pid_map = array();
 				}
-				if ( isset( $result['old_url'], $result['new_url'] ) ) {
-					$url_map[ $result['old_url'] ] = $result['new_url'];
-				}
-				set_transient( 'saykoai_import_url_map_' . $user_id, $url_map, 2 * HOUR_IN_SECONDS );
+				$pid_map[ $old_post_id ] = $result['attachment_id'];
+				set_transient( 'saykoai_import_post_id_map_' . $user_id, $pid_map, 2 * HOUR_IN_SECONDS );
+			}
 
-				if ( $old_post_id > 0 && isset( $result['attachment_id'] ) ) {
-					$pid_map = get_transient( 'saykoai_import_post_id_map_' . $user_id );
-					if ( ! is_array( $pid_map ) ) {
-						$pid_map = array();
-					}
-					$pid_map[ $old_post_id ] = $result['attachment_id'];
-					set_transient( 'saykoai_import_post_id_map_' . $user_id, $pid_map, 2 * HOUR_IN_SECONDS );
-				}
-			} else {
-				$error_msg = $result->get_error_message();
-				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-					error_log( 'SaykoAI: Attachment import failed: ' . $error_msg );
-				}
+			$this->debug_agent_log(
+				'class-starter-import.php:process_single_image',
+				'attachment imported',
+				array(
+					'cursor'        => $cursor,
+					'attachment_id' => $result['attachment_id'],
+				),
+				'H5'
+			);
+		} else {
+			$error_msg = $result->get_error_message();
+			$this->debug_agent_log(
+				'class-starter-import.php:process_single_image',
+				'attachment import failed',
+				array(
+					'cursor' => $cursor,
+					'error'  => $error_msg,
+				),
+				'H5'
+			);
+			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+				error_log( 'SaykoAI: Attachment import failed: ' . $error_msg );
 			}
 		}
 
@@ -1808,6 +2014,12 @@ class SaykoAI_Starter_Sites_Import {
 		$post_date = isset( $wp_data->post_date ) ? (string) $wp_data->post_date : current_time( 'mysql' );
 		$post_author = isset( $wp_data->post_author ) ? (int) $wp_data->post_author : $default_author;
 		$post_parent = isset( $wp_data->post_parent ) ? (int) $wp_data->post_parent : 0;
+		if ( $post_parent > 0 ) {
+			$pid_map = get_transient( 'saykoai_import_post_id_map_' . get_current_user_id() );
+			if ( is_array( $pid_map ) && isset( $pid_map[ $post_parent ] ) ) {
+				$post_parent = (int) $pid_map[ $post_parent ];
+			}
+		}
 
 		// Download the file
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -1845,7 +2057,9 @@ class SaykoAI_Starter_Sites_Import {
 		);
 
 		// Sideload the file
+		$this->begin_import_upload_filters();
 		$file = wp_handle_sideload( $file_array, array( 'test_form' => false ) );
+		$this->end_import_upload_filters();
 
 		if ( isset( $file['error'] ) ) {
 			if ( function_exists( 'wp_delete_file' ) ) {
@@ -2654,7 +2868,7 @@ class SaykoAI_Starter_Sites_Import {
 	 * @return string|false Next step or false if no more steps.
 	 */
 	private function get_next_step( $current_step ) {
-		$steps = array( 'content', 'images', 'plugins', 'options', 'finish' );
+		$steps = array( 'content', 'options', 'images', 'plugins', 'finish' );
 		$current_index = array_search( $current_step, $steps, true );
 
 		if ( false === $current_index || $current_index >= count( $steps ) - 1 ) {

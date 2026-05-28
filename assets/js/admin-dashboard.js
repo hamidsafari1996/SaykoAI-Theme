@@ -201,14 +201,14 @@
 		}
 
 		function processImportSteps(config) {
-			var steps = ['content', 'images', 'plugins', 'options', 'finish'];
+			var steps = ['content', 'options', 'images', 'plugins', 'finish'];
 			var currentStepIndex = 0;
 			var totalSteps = steps.length;
 			var stepNames = {
 				content: getI18n('content') || 'Content',
+				options: getI18n('options') || 'Options',
 				images: getI18n('images') || 'Images',
 				plugins: getI18n('plugins') || 'Plugins',
-				options: getI18n('options') || 'Options',
 				finish: getI18n('finishing') || 'Finishing'
 			};
 
