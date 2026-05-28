@@ -73,6 +73,94 @@ class SaykoAI_Starter_Sites_Import {
 	}
 
 	/**
+	 * Send debug telemetry for agent investigation.
+	 *
+	 * @param string $location      Source location.
+	 * @param string $message       Log message.
+	 * @param array  $data          Structured data.
+	 * @param string $hypothesis_id Hypothesis identifier.
+	 * @return void
+	 */
+	private function debug_agent_log( $location, $message, $data = array(), $hypothesis_id = '' ) {
+		// #region agent log
+		wp_remote_post(
+			'http://127.0.0.1:7368/ingest/8a500098-686f-423e-84d2-f7e23bc1e45a',
+			array(
+				'blocking' => false,
+				'headers'  => array(
+					'Content-Type'       => 'application/json',
+					'X-Debug-Session-Id' => '7753a0',
+				),
+				'body'     => wp_json_encode(
+					array(
+						'sessionId'    => '7753a0',
+						'location'     => $location,
+						'message'      => $message,
+						'data'         => $data,
+						'timestamp'    => (int) round( microtime( true ) * 1000 ),
+						'hypothesisId' => $hypothesis_id,
+					)
+				),
+			)
+		);
+		// #endregion
+	}
+
+	/**
+	 * Allow XML/JSON mime types while saving starter import files.
+	 *
+	 * @param array $mimes Allowed mime types.
+	 * @return array
+	 */
+	public function allow_starter_import_mimes( $mimes ) {
+		$mimes['xml']  = 'text/xml';
+		$mimes['json'] = 'application/json';
+		return $mimes;
+	}
+
+	/**
+	 * Ensure wp_check_filetype_and_ext accepts starter import extensions.
+	 *
+	 * @param array       $data     File data array.
+	 * @param string      $file     Full file path.
+	 * @param string      $filename File name.
+	 * @param array|null  $mimes    Allowed mime types.
+	 * @return array
+	 */
+	public function allow_starter_import_filetypes( $data, $file, $filename, $mimes ) {
+		unset( $file, $mimes );
+		$ext = strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) );
+		if ( 'xml' === $ext ) {
+			$data['ext']  = 'xml';
+			$data['type'] = 'text/xml';
+		} elseif ( 'json' === $ext ) {
+			$data['ext']  = 'json';
+			$data['type'] = 'application/json';
+		}
+		return $data;
+	}
+
+	/**
+	 * Enable upload filters for starter import file writes.
+	 *
+	 * @return void
+	 */
+	private function begin_import_upload_filters() {
+		add_filter( 'upload_mimes', array( $this, 'allow_starter_import_mimes' ), 99 );
+		add_filter( 'wp_check_filetype_and_ext', array( $this, 'allow_starter_import_filetypes' ), 99, 4 );
+	}
+
+	/**
+	 * Disable upload filters for starter import file writes.
+	 *
+	 * @return void
+	 */
+	private function end_import_upload_filters() {
+		remove_filter( 'upload_mimes', array( $this, 'allow_starter_import_mimes' ), 99 );
+		remove_filter( 'wp_check_filetype_and_ext', array( $this, 'allow_starter_import_filetypes' ), 99 );
+	}
+
+	/**
 	 * Register AJAX handlers
 	 */
 	private function register_ajax_handlers() {
@@ -2126,11 +2214,30 @@ class SaykoAI_Starter_Sites_Import {
 
 		if ( is_wp_error( $download_url ) ) {
 			$this->last_content_download_error = $download_url->get_error_message();
+			$this->debug_agent_log(
+				'class-starter-import.php:download_content_file',
+				'download URL resolve failed',
+				array(
+					'site_key' => $site_key,
+					'error'    => $this->last_content_download_error,
+				),
+				'H2'
+			);
 			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 				error_log( 'SaykoAI Import: ' . $this->last_content_download_error . ' (' . $site_key . ')' );
 			}
 			return false;
 		}
+
+		$this->debug_agent_log(
+			'class-starter-import.php:download_content_file',
+			'download URL resolved',
+			array(
+				'site_key'     => $site_key,
+				'download_url' => $download_url,
+			),
+			'H2'
+		);
 
 		if ( empty( $download_url ) ) {
 			$this->last_content_download_error = __( 'Could not resolve the demo content download URL.', 'saykoai' );
@@ -2182,6 +2289,17 @@ class SaykoAI_Starter_Sites_Import {
 			$this->last_content_download_error = __( 'Downloaded content file is empty.', 'saykoai' );
 			return false;
 		}
+
+		$this->debug_agent_log(
+			'class-starter-import.php:download_content_file',
+			'content downloaded',
+			array(
+				'site_key'    => $site_key,
+				'status_code' => (int) $status_code,
+				'body_length' => strlen( $body ),
+			),
+			'H4'
+		);
 
 		$saved_path = $this->save_to_imports_dir( $site_key . '.xml', $body, $import_dir );
 		if ( false === $saved_path ) {
@@ -2294,10 +2412,21 @@ class SaykoAI_Starter_Sites_Import {
 		}
 
 		self::$upload_dir_filter_active = true;
+		$this->begin_import_upload_filters();
 		$result = wp_upload_bits( $filename, null, $body );
+		$this->end_import_upload_filters();
 		self::$upload_dir_filter_active = false;
 
 		if ( empty( $result['error'] ) && ! empty( $result['file'] ) && file_exists( $result['file'] ) ) {
+			$this->debug_agent_log(
+				'class-starter-import.php:save_to_imports_dir',
+				'wp_upload_bits succeeded',
+				array(
+					'filename' => $filename,
+					'file'     => $result['file'],
+				),
+				'H1'
+			);
 			return $result['file'];
 		}
 
@@ -2305,10 +2434,38 @@ class SaykoAI_Starter_Sites_Import {
 			$this->last_content_download_error = $result['error'];
 		}
 
+		$this->debug_agent_log(
+			'class-starter-import.php:save_to_imports_dir',
+			'wp_upload_bits failed',
+			array(
+				'filename' => $filename,
+				'error'    => isset( $result['error'] ) ? $result['error'] : '',
+			),
+			'H1'
+		);
+
 		// Fallback when wp_upload_bits fails (permissions, filters, etc.).
 		if ( $this->write_import_file( $target_path, $body ) ) {
+			$this->debug_agent_log(
+				'class-starter-import.php:save_to_imports_dir',
+				'fallback write_import_file succeeded',
+				array(
+					'target_path' => $target_path,
+				),
+				'H3'
+			);
 			return $target_path;
 		}
+
+		$this->debug_agent_log(
+			'class-starter-import.php:save_to_imports_dir',
+			'fallback write_import_file failed',
+			array(
+				'target_path' => $target_path,
+				'last_error'  => $this->last_content_download_error,
+			),
+			'H3'
+		);
 
 		if ( empty( $this->last_content_download_error ) ) {
 			$this->last_content_download_error = __( 'Could not save the content file to uploads.', 'saykoai' );
@@ -2343,10 +2500,18 @@ class SaykoAI_Starter_Sites_Import {
 		}
 
 		self::$upload_dir_write_path = $dir;
+		$this->begin_import_upload_filters();
 		$result                      = wp_upload_bits( basename( $target_path ), null, $body );
+		$this->end_import_upload_filters();
 		self::$upload_dir_write_path = null;
 
-		return empty( $result['error'] ) && ! empty( $result['file'] ) && file_exists( $result['file'] );
+		if ( empty( $result['error'] ) && ! empty( $result['file'] ) && file_exists( $result['file'] ) ) {
+			return true;
+		}
+
+		// Last-resort direct write when upload validation still blocks import files.
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- import cache only.
+		return false !== file_put_contents( $target_path, $body );
 	}
 
 	/**
