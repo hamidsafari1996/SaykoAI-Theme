@@ -13,6 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once get_parent_theme_file_path( '/inc/admin/views/starter-site/demo/bootstrap.php' );
+
 /**
  * Starter Sites Import Class
  */
@@ -388,20 +390,22 @@ class SaykoAI_Starter_Sites_Import {
 		$transient_key = 'saykoai_import_config_' . get_current_user_id();
 		set_transient( $transient_key, $this->import_config, HOUR_IN_SECONDS );
 
-		// Initialize progress - start with content (matches UI order)
+		// Initialize progress — register step runs first in Blocksy-style pipeline.
 		$this->progress = array(
-			'current_step' => 'content',
+			'current_step'    => 'register',
 			'completed_steps' => array(),
-			'errors' => array(),
+			'errors'          => array(),
 		);
 
 		$progress_key = 'saykoai_import_progress_' . get_current_user_id();
 		set_transient( $progress_key, $this->progress, HOUR_IN_SECONDS );
 
+		SaykoAI_Demo_Install_State::merge( array( 'config' => $this->import_config ) );
+
 		wp_send_json_success(
 			array(
 				'message'      => __( 'Import started.', 'saykoai' ),
-				'current_step' => 'content',
+				'current_step' => 'register',
 				'next_step'    => 'plugins',
 			)
 		);
@@ -437,6 +441,10 @@ class SaykoAI_Starter_Sites_Import {
 		$import_config = get_transient( $transient_key );
 
 		if ( false === $import_config ) {
+			$import_config = SaykoAI_Demo_Install_State::get_config();
+		}
+
+		if ( empty( $import_config ) ) {
 			wp_send_json_error( array( 'message' => __( 'Import session expired. Please start again.', 'saykoai' ) ), 400 );
 		}
 
@@ -501,18 +509,25 @@ class SaykoAI_Starter_Sites_Import {
 	 */
 	private function process_step( $step ) {
 		switch ( $step ) {
+			case 'register':
+				$handler = new SaykoAI_Demo_Step_Register( $this );
+				return $handler->run( $this->import_config );
+
 			case 'plugins':
-				return $this->import_plugins();
+				$handler = new SaykoAI_Demo_Step_Plugins( $this );
+				return $handler->run( $this->import_config );
+
+			case 'erase':
+				$handler = new SaykoAI_Demo_Step_Erase();
+				return $handler->run( $this->import_config );
+
+			case 'options':
+				$handler = new SaykoAI_Demo_Step_Options( $this );
+				return $handler->run( $this->import_config );
 
 			case 'content':
-				if ( isset( $this->import_config['clean'] ) && $this->import_config['clean'] ) {
-					$this->clean_install();
-				}
-				
-				if ( ! isset( $this->import_config['flags']['content'] ) || ! $this->import_config['flags']['content'] ) {
-					return array( 'skipped' => true, 'message' => __( 'Content import skipped.', 'saykoai' ) );
-				}
-				return $this->import_content();
+				$handler = new SaykoAI_Demo_Step_Content( $this );
+				return $handler->run( $this->import_config );
 
 			case 'images':
 				if ( ! isset( $this->import_config['flags']['content'] ) || ! $this->import_config['flags']['content'] ) {
@@ -520,14 +535,9 @@ class SaykoAI_Starter_Sites_Import {
 				}
 				return $this->process_single_image();
 
-			case 'options':
-				if ( ! isset( $this->import_config['flags']['options'] ) || ! $this->import_config['flags']['options'] ) {
-					return array( 'skipped' => true, 'message' => __( 'Options import skipped.', 'saykoai' ) );
-				}
-				return $this->import_options();
-
 			case 'finish':
-				return $this->finish_import();
+				$handler = new SaykoAI_Demo_Step_Finish( $this );
+				return $handler->run( $this->import_config );
 
 			default:
 				return new WP_Error( 'invalid_step', __( 'Invalid step.', 'saykoai' ) );
@@ -667,6 +677,7 @@ class SaykoAI_Starter_Sites_Import {
 	private function finish_import() {
 		$user_id = get_current_user_id();
 
+		$this->normalize_dynamic_blocks_in_imported_content( $user_id );
 		$this->remap_attachment_urls_in_content( $user_id );
 		$this->remap_menu_locations( $user_id );
 
@@ -680,6 +691,7 @@ class SaykoAI_Starter_Sites_Import {
 		delete_transient( 'saykoai_import_progress_' . $user_id );
 		delete_transient( 'saykoai_import_images_' . $user_id );
 		delete_transient( 'saykoai_import_url_map_' . $user_id );
+		delete_transient( 'saykoai_import_source_url_' . $user_id );
 		delete_transient( 'saykoai_import_post_id_map_' . $user_id );
 		delete_transient( 'saykoai_import_term_id_map_' . $user_id );
 
@@ -1026,15 +1038,187 @@ class SaykoAI_Starter_Sites_Import {
 		$basename = basename( $relative );
 
 		$candidates = array(
-			$images_base . $relative,
-			$images_base . 'uploads/' . $relative,
+			$this->build_demo_image_url( $images_base, $relative ),
+			$this->build_demo_image_url( $images_base, 'uploads/' . $relative ),
 		);
 
 		if ( $basename && $basename !== $relative ) {
-			$candidates[] = $images_base . $basename;
+			$candidates[] = $this->build_demo_image_url( $images_base, $basename );
 		}
 
-		return array_values( array_unique( $candidates ) );
+		return array_values( array_unique( array_filter( $candidates ) ) );
+	}
+
+	/**
+	 * Build a properly encoded demo image URL (handles spaces in folder names).
+	 *
+	 * @param string $images_base Demo images base URL (trailing slash).
+	 * @param string $relative    Path relative to the images folder.
+	 * @return string Encoded URL or empty string.
+	 */
+	private function build_demo_image_url( $images_base, $relative ) {
+		$images_base = trailingslashit( $images_base );
+		$relative    = ltrim( str_replace( '\\', '/', $relative ), '/' );
+
+		if ( '' === $relative ) {
+			return '';
+		}
+
+		$encoded_relative = implode(
+			'/',
+			array_map(
+				static function ( $segment ) {
+					return rawurlencode( urldecode( $segment ) );
+				},
+				explode( '/', $relative )
+			)
+		);
+		$parsed           = wp_parse_url( $images_base );
+
+		if ( false === $parsed || empty( $parsed['scheme'] ) || empty( $parsed['host'] ) ) {
+			return $images_base . $encoded_relative;
+		}
+
+		$path = isset( $parsed['path'] ) ? $parsed['path'] : '/';
+		$segments = array_values( array_filter( explode( '/', $path ), 'strlen' ) );
+		$encoded_path = '';
+		if ( ! empty( $segments ) ) {
+			$encoded_path = '/' . implode(
+				'/',
+				array_map(
+					static function ( $segment ) {
+						return rawurlencode( urldecode( $segment ) );
+					},
+					$segments
+				)
+			);
+			if ( '/' !== substr( $path, -1 ) ) {
+				$encoded_path .= '/';
+			}
+		} elseif ( '/' === substr( $path, -1 ) ) {
+			$encoded_path = '/';
+		}
+
+		$url = $parsed['scheme'] . '://' . $parsed['host'];
+		if ( ! empty( $parsed['port'] ) ) {
+			$url .= ':' . $parsed['port'];
+		}
+		if ( '' !== $encoded_path ) {
+			$url .= $encoded_path;
+		}
+		if ( '/' !== substr( $url, -1 ) ) {
+			$url .= '/';
+		}
+		$url .= $encoded_relative;
+
+		return $url;
+	}
+
+	/**
+	 * Get cached images base URL for the current import session.
+	 *
+	 * @return string Trailing-slash URL or empty string.
+	 */
+	private function get_stored_images_base_url() {
+		$user_id = get_current_user_id();
+		$data    = get_transient( 'saykoai_import_images_' . $user_id );
+		if ( is_array( $data ) && ! empty( $data['images_base_url'] ) && is_string( $data['images_base_url'] ) ) {
+			return trailingslashit( $data['images_base_url'] );
+		}
+
+		$site_key = isset( $this->import_config['site'] ) ? $this->import_config['site'] : '';
+		return $this->get_demo_images_base_url( $site_key );
+	}
+
+	/**
+	 * Extract attachment URL and uploads-relative path from a WXR item.
+	 *
+	 * @param SimpleXMLElement $item         WXR item node.
+	 * @param SimpleXMLElement $wp_data      WordPress namespace children.
+	 * @return array{url: string, relative: string}
+	 */
+	private function get_attachment_source_from_item( $item, $wp_data ) {
+		$attachment_url = '';
+		if ( isset( $item->enclosure ) && isset( $item->enclosure['url'] ) ) {
+			$attachment_url = (string) $item->enclosure['url'];
+		} elseif ( isset( $wp_data->attachment_url ) ) {
+			$attachment_url = (string) $wp_data->attachment_url;
+		} elseif ( isset( $item->guid ) ) {
+			$attachment_url = (string) $item->guid;
+		}
+
+		$relative = '';
+		if ( preg_match( '#wp-content/uploads/(.+)$#i', $attachment_url, $matches ) ) {
+			$relative = urldecode( ltrim( $matches[1], '/' ) );
+		}
+
+		if ( '' === $relative && isset( $wp_data->postmeta ) ) {
+			foreach ( $wp_data->postmeta as $meta ) {
+				if ( '_wp_attached_file' === (string) $meta->meta_key ) {
+					$relative = ltrim( str_replace( '\\', '/', (string) $meta->meta_value ), '/' );
+					break;
+				}
+			}
+		}
+
+		return array(
+			'url'      => $attachment_url,
+			'relative' => $relative,
+		);
+	}
+
+	/**
+	 * Download a remote demo image to a temp file.
+	 *
+	 * @param string $url Remote image URL.
+	 * @return string|WP_Error Temp file path or error.
+	 */
+	private function download_demo_image_to_temp( $url ) {
+		if ( empty( $url ) ) {
+			return new WP_Error( 'invalid_url', __( 'A valid URL was not provided.', 'saykoai' ) );
+		}
+
+		$last_error = new WP_Error( 'invalid_url', __( 'A valid URL was not provided.', 'saykoai' ) );
+
+		if ( wp_http_validate_url( $url ) ) {
+			$tmp_file = download_url( $url, 30 );
+			if ( ! is_wp_error( $tmp_file ) ) {
+				return $tmp_file;
+			}
+			$last_error = $tmp_file;
+		}
+
+		$response = wp_remote_get(
+			$url,
+			array(
+				'timeout'            => 30,
+				'sslverify'          => false,
+				'reject_unsafe_urls' => false,
+			)
+		);
+
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return $last_error;
+		}
+
+		$body = wp_remote_retrieve_body( $response );
+		if ( empty( $body ) ) {
+			return $last_error;
+		}
+
+		$path     = wp_parse_url( $url, PHP_URL_PATH );
+		$tmp_file = wp_tempnam( $path ? basename( $path ) : 'demo-image' );
+		if ( ! $tmp_file ) {
+			return new WP_Error( 'temp_file_error', __( 'Could not create a temporary file for the attachment.', 'saykoai' ) );
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temp download file.
+		if ( false === file_put_contents( $tmp_file, $body ) ) {
+			wp_delete_file( $tmp_file );
+			return new WP_Error( 'download_error', __( 'Could not save the downloaded attachment.', 'saykoai' ) );
+		}
+
+		return $tmp_file;
 	}
 
 	/**
@@ -1109,30 +1293,39 @@ class SaykoAI_Starter_Sites_Import {
 	 * @param string $attachment_url Original WXR URL.
 	 * @return string URL to download (original or remapped).
 	 */
-	private function resolve_attachment_download_url( $attachment_url ) {
-		if ( ! preg_match( '#wp-content/uploads/(.+)$#i', $attachment_url, $matches ) ) {
+	private function resolve_attachment_download_url( $attachment_url, $relative_path = '' ) {
+		if ( '' === $relative_path ) {
+			$relative_path = '';
+			if ( preg_match( '#wp-content/uploads/(.+)$#i', $attachment_url, $matches ) ) {
+				$relative_path = urldecode( ltrim( $matches[1], '/' ) );
+			}
+		}
+
+		if ( '' === $relative_path ) {
 			return $attachment_url;
 		}
 
-		$site_key    = isset( $this->import_config['site'] ) ? $this->import_config['site'] : '';
-		$images_base = $this->get_demo_images_base_url( $site_key );
+		$images_base = $this->get_stored_images_base_url();
 		if ( empty( $images_base ) ) {
 			return $attachment_url;
 		}
 
-		$relative = urldecode( ltrim( $matches[1], '/' ) );
+		foreach ( $this->get_demo_image_remote_urls( $images_base, $relative_path ) as $candidate ) {
+			if ( empty( $candidate ) || ! wp_http_validate_url( $candidate ) ) {
+				continue;
+			}
 
-		foreach ( $this->get_demo_image_remote_urls( $images_base, $relative ) as $candidate ) {
 			$response = wp_remote_head( $candidate, array( 'timeout' => 5, 'sslverify' => false ) );
 			if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) {
 				return $candidate;
 			}
 		}
 
-		// Use the first packaged URL without HEAD when the server blocks HEAD requests.
-		$fallback_urls = $this->get_demo_image_remote_urls( $images_base, $relative );
-		if ( ! empty( $fallback_urls ) ) {
-			return $fallback_urls[0];
+		$fallback_urls = $this->get_demo_image_remote_urls( $images_base, $relative_path );
+		foreach ( $fallback_urls as $candidate ) {
+			if ( ! empty( $candidate ) && wp_http_validate_url( $candidate ) ) {
+				return $candidate;
+			}
 		}
 
 		return $attachment_url;
@@ -1181,6 +1374,22 @@ class SaykoAI_Starter_Sites_Import {
 		$default_author = get_current_user_id();
 		$user_id        = $default_author;
 
+		$source_site_url = '';
+		if ( isset( $xml->channel->link ) ) {
+			$source_site_url = (string) $xml->channel->link;
+		}
+		$wxr_channel = $xml->channel->children( $wp_namespace );
+		if ( isset( $wxr_channel->base_site_url ) ) {
+			$source_site_url = (string) $wxr_channel->base_site_url;
+		}
+		if ( '' !== $source_site_url ) {
+			set_transient(
+				'saykoai_import_source_url_' . $user_id,
+				untrailingslashit( $source_site_url ),
+				2 * HOUR_IN_SECONDS
+			);
+		}
+
 		// --- Phase 1: Import channel-level terms (categories, tags, nav_menus, custom) ---
 		$term_result = $this->import_wxr_terms( $xml, $wp_namespace );
 		if ( ! is_wp_error( $term_result ) ) {
@@ -1199,10 +1408,11 @@ class SaykoAI_Starter_Sites_Import {
 		set_transient(
 			'saykoai_import_images_' . $user_id,
 			array(
-				'indices'  => $attachment_indices,
-				'cursor'   => 0,
-				'total'    => count( $attachment_indices ),
-				'xml_file' => $xml_file,
+				'indices'         => $attachment_indices,
+				'cursor'          => 0,
+				'total'           => count( $attachment_indices ),
+				'xml_file'        => $xml_file,
+				'images_base_url' => $this->get_demo_images_base_url( $this->import_config['site'] ?? '' ),
 			),
 			2 * HOUR_IN_SECONDS
 		);
@@ -1259,6 +1469,8 @@ class SaykoAI_Starter_Sites_Import {
 				if ( $old_post_id > 0 ) {
 					$this->post_id_map[ $old_post_id ] = $post_id;
 				}
+
+				$this->tag_demo_post( $post_id, $old_post_id );
 
 				if ( 'page' === $post_type ) {
 					$imported['pages']++;
@@ -1496,6 +1708,7 @@ class SaykoAI_Starter_Sites_Import {
 				}
 				$term_id = (int) $result['term_id'];
 				$count++;
+				$this->tag_demo_term( $term_id );
 			}
 			$cat_slug_map[ $cat['slug'] ] = $term_id;
 			$this->term_id_map[ 'category:' . $cat['slug'] ] = $term_id;
@@ -1521,6 +1734,7 @@ class SaykoAI_Starter_Sites_Import {
 					}
 					$term_id = (int) $result['term_id'];
 					$count++;
+					$this->tag_demo_term( $term_id );
 				}
 				$this->term_id_map[ 'post_tag:' . $slug ] = $term_id;
 			}
@@ -1559,6 +1773,7 @@ class SaykoAI_Starter_Sites_Import {
 							continue;
 						}
 						$count++;
+						$this->tag_demo_term( $term_id );
 					}
 					$this->term_id_map[ 'nav_menu:' . $gt['slug'] ] = $term_id;
 					if ( $gt['old_id'] > 0 ) {
@@ -1593,6 +1808,7 @@ class SaykoAI_Starter_Sites_Import {
 					}
 					$term_id = (int) $result['term_id'];
 					$count++;
+					$this->tag_demo_term( $term_id );
 				}
 				$this->term_id_map[ $taxonomy . ':' . $gt['slug'] ] = $term_id;
 				if ( $gt['old_id'] > 0 ) {
@@ -1735,6 +1951,8 @@ class SaykoAI_Starter_Sites_Import {
 		if ( is_wp_error( $new_id ) ) {
 			return $new_id;
 		}
+
+		$this->tag_demo_post( $new_id, $old_post_id );
 
 		if ( $menu_item_parent > 0 ) {
 			update_post_meta( $new_id, '_saykoai_old_parent_id', $menu_item_parent );
@@ -1915,15 +2133,47 @@ class SaykoAI_Starter_Sites_Import {
 	 * @return void
 	 */
 	private function remap_attachment_urls_in_content( $user_id ) {
-		$url_map = get_transient( 'saykoai_import_url_map_' . $user_id );
-		if ( empty( $url_map ) || ! is_array( $url_map ) ) {
+		$url_map      = get_transient( 'saykoai_import_url_map_' . $user_id );
+		$replacements = array();
+
+		if ( is_array( $url_map ) ) {
+			foreach ( $url_map as $old_url => $new_url ) {
+				foreach ( $this->get_url_replacement_variants( $old_url, $new_url ) as $from => $to ) {
+					$replacements[ $from ] = $to;
+				}
+			}
+		}
+
+		$source_url = get_transient( 'saykoai_import_source_url_' . $user_id );
+		if ( is_string( $source_url ) && '' !== $source_url ) {
+			$upload_dir = wp_upload_dir();
+			if ( empty( $upload_dir['error'] ) ) {
+				$old_uploads_base = trailingslashit( untrailingslashit( $source_url ) ) . 'wp-content/uploads/';
+				$new_uploads_base = trailingslashit( $upload_dir['baseurl'] );
+				foreach ( $this->get_url_replacement_variants( $old_uploads_base, $new_uploads_base ) as $from => $to ) {
+					$replacements[ $from ] = $to;
+				}
+				foreach ( $this->get_url_replacement_variants( '/wp-content/uploads/', trailingslashit( wp_parse_url( $upload_dir['baseurl'], PHP_URL_PATH ) ) ) as $from => $to ) {
+					$replacements[ $from ] = $to;
+				}
+			}
+		}
+
+		if ( empty( $replacements ) ) {
 			return;
 		}
+
+		uksort(
+			$replacements,
+			static function ( $a, $b ) {
+				return strlen( $b ) - strlen( $a );
+			}
+		);
 
 		global $wpdb;
 
 		// Replace in post_content.
-		foreach ( $url_map as $old_url => $new_url ) {
+		foreach ( $replacements as $old_url => $new_url ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->query(
 				$wpdb->prepare(
@@ -1936,7 +2186,7 @@ class SaykoAI_Starter_Sites_Import {
 		}
 
 		// Replace in postmeta values.
-		foreach ( $url_map as $old_url => $new_url ) {
+		foreach ( $replacements as $old_url => $new_url ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->query(
 				$wpdb->prepare(
@@ -1947,6 +2197,248 @@ class SaykoAI_Starter_Sites_Import {
 				)
 			);
 		}
+
+		$this->remap_urls_in_theme_mods( $replacements );
+
+		$this->debug_agent_log(
+			'class-starter-import.php:remap_attachment_urls_in_content',
+			'url replacements applied',
+			array(
+				'replacement_count' => count( $replacements ),
+				'source_url'        => is_string( $source_url ) ? $source_url : '',
+			),
+			'H6'
+		);
+	}
+
+	/**
+	 * Build URL replacement variants (plain, JSON-escaped, http/https).
+	 *
+	 * @param string $old_url Old URL.
+	 * @param string $new_url New URL.
+	 * @return array<string, string>
+	 */
+	private function get_url_replacement_variants( $old_url, $new_url ) {
+		$variants = array( $old_url => $new_url );
+
+		$json_old = str_replace( '/', '\\/', $old_url );
+		$json_new = str_replace( '/', '\\/', $new_url );
+		if ( $json_old !== $old_url ) {
+			$variants[ $json_old ] = $json_new;
+		}
+
+		$u003c_old = str_replace( '/', '\u002f', $old_url );
+		$u003c_new = str_replace( '/', '\u002f', $new_url );
+		if ( $u003c_old !== $old_url ) {
+			$variants[ $u003c_old ] = $u003c_new;
+		}
+
+		foreach ( array( 'http://', 'https://' ) as $scheme ) {
+			$alt_old = preg_replace( '#^https?://#', $scheme, $old_url );
+			$alt_new = preg_replace( '#^https?://#', $scheme, $new_url );
+			if ( is_string( $alt_old ) && is_string( $alt_new ) && $alt_old !== $old_url ) {
+				$variants[ $alt_old ] = $alt_new;
+			}
+		}
+
+		return $variants;
+	}
+
+	/**
+	 * Replace URLs inside imported theme mods (logo URLs, background images, etc.).
+	 *
+	 * @param array<string, string> $replacements Old URL => new URL map.
+	 * @return void
+	 */
+	private function remap_urls_in_theme_mods( $replacements ) {
+		if ( empty( $replacements ) ) {
+			return;
+		}
+
+		$option_key = 'theme_mods_' . get_stylesheet();
+		$mods       = get_option( $option_key, array() );
+		if ( ! is_array( $mods ) || empty( $mods ) ) {
+			return;
+		}
+
+		$updated = $this->replace_urls_in_data( $mods, $replacements );
+		if ( $updated !== $mods ) {
+			update_option( $option_key, $updated );
+		}
+	}
+
+	/**
+	 * Recursively replace URL strings in arrays/scalars.
+	 *
+	 * @param mixed                 $data         Data to process.
+	 * @param array<string, string> $replacements Replacement map.
+	 * @return mixed
+	 */
+	private function replace_urls_in_data( $data, $replacements ) {
+		if ( is_string( $data ) ) {
+			foreach ( $replacements as $old_url => $new_url ) {
+				if ( false !== strpos( $data, $old_url ) ) {
+					$data = str_replace( $old_url, $new_url, $data );
+				}
+			}
+			return $data;
+		}
+
+		if ( is_array( $data ) ) {
+			foreach ( $data as $key => $value ) {
+				$data[ $key ] = $this->replace_urls_in_data( $value, $replacements );
+			}
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Strip pre-rendered HTML from server-rendered (dynamic) leaf blocks so Gutenberg validation passes.
+	 *
+	 * Exported demos include frontend HTML inside blocks like greenshift-blocks/iconbox, but the
+	 * editor save() output is a self-closing block comment. Normalizing mimics "Attempt recovery".
+	 *
+	 * @param int $user_id Current user ID.
+	 * @return void
+	 */
+	private function normalize_dynamic_blocks_in_imported_content( $user_id ) {
+		if ( ! function_exists( 'parse_blocks' ) || ! function_exists( 'serialize_blocks' ) ) {
+			return;
+		}
+
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$post_ids = $wpdb->get_col(
+			"SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE '%<!-- wp:%' AND post_status != 'trash' AND post_type IN ('page', 'post', 'wp_block', 'wp_template', 'wp_template_part')"
+		);
+
+		$updated = 0;
+		$stripped_blocks = 0;
+		foreach ( $post_ids as $post_id ) {
+			$post_id = (int) $post_id;
+			$post    = get_post( $post_id );
+			if ( ! $post || ! has_blocks( $post->post_content ) ) {
+				continue;
+			}
+
+			$blocks_before = parse_blocks( $post->post_content );
+			$normalized    = $this->normalize_blocks_in_content( $post->post_content );
+			if ( $normalized === $post->post_content ) {
+				continue;
+			}
+
+			$stripped_blocks += $this->count_stripped_leaf_blocks( $blocks_before );
+
+			$result = wp_update_post(
+				array(
+					'ID'           => $post_id,
+					'post_content' => $normalized,
+				),
+				true
+			);
+
+			if ( ! is_wp_error( $result ) ) {
+				$updated++;
+			}
+		}
+
+		$this->debug_agent_log(
+			'class-starter-import.php:normalize_dynamic_blocks_in_imported_content',
+			'dynamic blocks normalized',
+			array(
+				'posts_updated'   => $updated,
+				'posts_scanned'   => count( $post_ids ),
+				'leaf_blocks_stripped' => $stripped_blocks,
+			),
+			'H4'
+		);
+	}
+
+	/**
+	 * Count leaf blocks that will be stripped during normalization (for debug telemetry).
+	 *
+	 * @param array<int, array<string, mixed>> $blocks Parsed blocks.
+	 * @return int
+	 */
+	private function count_stripped_leaf_blocks( $blocks ) {
+		$count = 0;
+		foreach ( $blocks as $block ) {
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$count += $this->count_stripped_leaf_blocks( $block['innerBlocks'] );
+			}
+			if ( $this->should_strip_dynamic_block_inner_html( $block ) ) {
+				$count++;
+			}
+		}
+		return $count;
+	}
+
+	/**
+	 * Re-serialize block content after stripping dynamic leaf block inner HTML.
+	 *
+	 * @param string $content Post content.
+	 * @return string Normalized content.
+	 */
+	private function normalize_blocks_in_content( $content ) {
+		$blocks = parse_blocks( $content );
+		if ( empty( $blocks ) ) {
+			return $content;
+		}
+
+		$blocks = $this->normalize_import_block_list( $blocks );
+
+		return serialize_blocks( $blocks );
+	}
+
+	/**
+	 * Recursively normalize parsed block arrays.
+	 *
+	 * @param array<int, array<string, mixed>> $blocks Parsed blocks.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function normalize_import_block_list( $blocks ) {
+		foreach ( $blocks as $index => $block ) {
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$blocks[ $index ]['innerBlocks'] = $this->normalize_import_block_list( $block['innerBlocks'] );
+			}
+
+			if ( $this->should_strip_dynamic_block_inner_html( $block ) ) {
+				$blocks[ $index ]['innerHTML']    = '';
+				$blocks[ $index ]['innerContent'] = array();
+			}
+		}
+
+		return $blocks;
+	}
+
+	/**
+	 * Whether a parsed block should drop static inner HTML (server-rendered leaf blocks).
+	 *
+	 * @param array<string, mixed> $block Parsed block.
+	 * @return bool
+	 */
+	private function should_strip_dynamic_block_inner_html( $block ) {
+		if ( empty( $block['blockName'] ) || ! empty( $block['innerBlocks'] ) ) {
+			return false;
+		}
+
+		// Greenshift blocks store rendered output in attributes; WXR exports stale inner HTML.
+		if ( 0 === strpos( $block['blockName'], 'greenshift-blocks/' ) ) {
+			return true;
+		}
+
+		if ( ! class_exists( 'WP_Block_Type_Registry' ) ) {
+			return false;
+		}
+
+		$type = WP_Block_Type_Registry::get_instance()->get_registered( $block['blockName'] );
+		if ( ! $type || ! is_callable( $type->render_callback ) ) {
+			return false;
+		}
+
+		return true;
 	}
 
 	/**
@@ -1994,22 +2486,25 @@ class SaykoAI_Starter_Sites_Import {
 	 * @return array|WP_Error Import result or error.
 	 */
 	private function import_attachment( $item, $wp_data, $wp_namespace, $default_author ) {
-		// Get attachment URL from enclosure or guid
-		$attachment_url = '';
-		if ( isset( $item->enclosure ) && isset( $item->enclosure['url'] ) ) {
-			$attachment_url = (string) $item->enclosure['url'];
-		} elseif ( isset( $item->guid ) ) {
-			$attachment_url = (string) $item->guid;
-		}
+		$source        = $this->get_attachment_source_from_item( $item, $wp_data );
+		$attachment_url = $source['url'];
+		$relative_path  = $source['relative'];
 
-		if ( empty( $attachment_url ) ) {
+		if ( empty( $attachment_url ) && '' === $relative_path ) {
 			return new WP_Error( 'no_attachment_url', __( 'No attachment URL found.', 'saykoai' ) );
 		}
 
 		$local_file = $this->resolve_local_attachment_file( $attachment_url );
+		if ( ( ! $local_file || ! file_exists( $local_file ) ) && '' !== $relative_path ) {
+			$upload_dir  = wp_upload_dir();
+			$local_guess = trailingslashit( $upload_dir['basedir'] ) . $relative_path;
+			if ( file_exists( $local_guess ) ) {
+				$local_file = $local_guess;
+			}
+		}
 
 		// Get attachment metadata
-		$post_title = isset( $item->title ) ? (string) $item->title : basename( $attachment_url );
+		$post_title = isset( $item->title ) ? (string) $item->title : ( '' !== $relative_path ? basename( $relative_path ) : basename( $attachment_url ) );
 		$post_status = isset( $wp_data->status ) ? (string) $wp_data->status : 'inherit';
 		$post_date = isset( $wp_data->post_date ) ? (string) $wp_data->post_date : current_time( 'mysql' );
 		$post_author = isset( $wp_data->post_author ) ? (int) $wp_data->post_author : $default_author;
@@ -2037,26 +2532,77 @@ class SaykoAI_Starter_Sites_Import {
 				return new WP_Error( 'copy_error', __( 'Could not copy the local attachment file.', 'saykoai' ) );
 			}
 		} else {
-			$download_url = $this->resolve_attachment_download_url( $attachment_url );
+			$download_candidates = array();
+			$images_base         = $this->get_stored_images_base_url();
 
-			// Download the file with a shorter timeout to prevent hanging.
-			$tmp_file = download_url( $download_url, 30 );
-
-			if ( is_wp_error( $tmp_file ) ) {
-				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-					error_log( 'SaykoAI: Failed to download attachment from ' . $download_url . ': ' . $tmp_file->get_error_message() );
-				}
-				return $tmp_file;
+			if ( '' !== $relative_path && ! empty( $images_base ) ) {
+				$download_candidates = $this->get_demo_image_remote_urls( $images_base, $relative_path );
 			}
+
+			$download_candidates = array_values( array_unique( array_filter( $download_candidates ) ) );
+
+			$this->debug_agent_log(
+				'class-starter-import.php:import_attachment',
+				'download candidates prepared',
+				array(
+					'relative_path' => $relative_path,
+					'images_base'   => $images_base,
+					'candidates'    => $download_candidates,
+				),
+				'H1'
+			);
+
+			$tmp_file   = false;
+			$last_error = null;
+			$used_url   = '';
+			foreach ( $download_candidates as $candidate_url ) {
+				if ( empty( $candidate_url ) ) {
+					continue;
+				}
+				$attempt = $this->download_demo_image_to_temp( $candidate_url );
+				if ( ! is_wp_error( $attempt ) ) {
+					$tmp_file = $attempt;
+					$used_url = $candidate_url;
+					break;
+				}
+				$last_error = $attempt;
+			}
+
+			if ( false === $tmp_file ) {
+				$this->debug_agent_log(
+					'class-starter-import.php:import_attachment',
+					'download failed for all candidates',
+					array(
+						'relative_path' => $relative_path,
+						'candidates'    => $download_candidates,
+						'error'         => ( $last_error instanceof WP_Error ) ? $last_error->get_error_message() : 'unknown',
+					),
+					'H5'
+				);
+				if ( $last_error instanceof WP_Error ) {
+					return $last_error;
+				}
+				return new WP_Error( 'download_failed', __( 'Could not download attachment.', 'saykoai' ) );
+			}
+
+			$this->debug_agent_log(
+				'class-starter-import.php:import_attachment',
+				'attachment downloaded',
+				array(
+					'relative_path' => $relative_path,
+					'used_url'      => $used_url,
+				),
+				'H5'
+			);
 		}
 
-		// Prepare file array for wp_handle_sideload
+		$sideload_name = ( '' !== $relative_path ) ? basename( $relative_path ) : basename( $attachment_url );
+
 		$file_array = array(
-			'name'     => basename( $attachment_url ),
+			'name'     => $sideload_name,
 			'tmp_name' => $tmp_file,
 		);
 
-		// Sideload the file
 		$this->begin_import_upload_filters();
 		$file = wp_handle_sideload( $file_array, array( 'test_form' => false ) );
 		$this->end_import_upload_filters();
@@ -2091,6 +2637,9 @@ class SaykoAI_Starter_Sites_Import {
 			}
 			return $attachment_id;
 		}
+
+		$old_attachment_id = isset( $wp_data->post_id ) ? (int) $wp_data->post_id : 0;
+		$this->tag_demo_post( $attachment_id, $old_attachment_id );
 
 		// Generate attachment metadata
 		$attach_data = wp_generate_attachment_metadata( $attachment_id, $file['file'] );
@@ -2868,7 +3417,7 @@ class SaykoAI_Starter_Sites_Import {
 	 * @return string|false Next step or false if no more steps.
 	 */
 	private function get_next_step( $current_step ) {
-		$steps = array( 'content', 'options', 'images', 'plugins', 'finish' );
+		$steps         = SaykoAI_Demo_Install_Schema::get_steps();
 		$current_index = array_search( $current_step, $steps, true );
 
 		if ( false === $current_index || $current_index >= count( $steps ) - 1 ) {
@@ -2981,6 +3530,263 @@ class SaykoAI_Starter_Sites_Import {
 	}
 
 	/**
+	 * Tag a post as demo-imported content.
+	 *
+	 * @param int $post_id         New post ID.
+	 * @param int $original_post_id Original export post ID.
+	 * @return void
+	 */
+	private function tag_demo_post( $post_id, $original_post_id = 0 ) {
+		$demo_id = SaykoAI_Demo_Install_State::get_demo_id();
+		if ( '' === $demo_id && ! empty( $this->import_config['site'] ) ) {
+			$demo_id = sanitize_key( $this->import_config['site'] );
+		}
+
+		if ( $demo_id ) {
+			update_post_meta( $post_id, SaykoAI_Demo_Install_Schema::META_DEMO_ITEM, $demo_id );
+		}
+
+		if ( $original_post_id > 0 ) {
+			update_post_meta( $post_id, SaykoAI_Demo_Install_Schema::META_ORIGINAL_POST_ID, $original_post_id );
+		}
+	}
+
+	/**
+	 * Tag a term as demo-imported content.
+	 *
+	 * @param int $term_id Term ID.
+	 * @return void
+	 */
+	private function tag_demo_term( $term_id ) {
+		$demo_id = SaykoAI_Demo_Install_State::get_demo_id();
+		if ( '' === $demo_id && ! empty( $this->import_config['site'] ) ) {
+			$demo_id = sanitize_key( $this->import_config['site'] );
+		}
+
+		if ( $demo_id ) {
+			update_term_meta( $term_id, SaykoAI_Demo_Install_Schema::META_IMPORTED_TERM, $demo_id );
+		}
+	}
+
+	/**
+	 * Run a demo install step (WP-CLI and plugin bridge).
+	 *
+	 * @param string               $step   Step name.
+	 * @param array<string, mixed> $config Import configuration.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	public function run_demo_step( $step, $config = array() ) {
+		$this->import_config = wp_parse_args( $config, $this->import_config );
+		set_transient( 'saykoai_import_config_' . get_current_user_id(), $this->import_config, HOUR_IN_SECONDS );
+		return $this->process_step( $step );
+	}
+
+	/**
+	 * Public wrapper for WXR content import.
+	 *
+	 * @param string $xml_file WXR file path.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	public function import_xml_content_public( $xml_file ) {
+		return $this->import_content_from_file( $xml_file );
+	}
+
+	/**
+	 * Import plugins using config array.
+	 *
+	 * @param array<string, mixed> $config Import configuration.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	public function import_plugins_public( $config ) {
+		$this->import_config = $config;
+		return $this->import_plugins();
+	}
+
+	/**
+	 * @param array<string, mixed> $config Import configuration.
+	 * @return void
+	 */
+	public function set_import_config_public( $config ) {
+		$this->import_config = $config;
+	}
+
+	/**
+	 * @param string $site_key Site key.
+	 * @return string|false
+	 */
+	public function get_content_file_path_public( $site_key ) {
+		return $this->get_content_file_path( $site_key );
+	}
+
+	/**
+	 * @param string $site_key Site key.
+	 * @return string|false
+	 */
+	public function get_options_file_path_public( $site_key ) {
+		return $this->get_options_file_path( $site_key );
+	}
+
+	/**
+	 * @param string $path File path.
+	 * @return string|false
+	 */
+	public function read_file_public( $path ) {
+		return $this->read_file_with_fs( $path );
+	}
+
+	/**
+	 * Save a file into the saykoai-imports uploads directory.
+	 *
+	 * @param string $filename Basename.
+	 * @param string $body     File contents.
+	 * @return string|false Saved path.
+	 */
+	public function save_import_file_public( $filename, $body ) {
+		$upload_dir = wp_upload_dir();
+		$import_dir = $upload_dir['basedir'] . '/saykoai-imports';
+		if ( ! file_exists( $import_dir ) ) {
+			wp_mkdir_p( $import_dir );
+		}
+		return $this->save_to_imports_dir( $filename, $body, $import_dir );
+	}
+
+	/**
+	 * Track imported post in ID map transient.
+	 *
+	 * @param int $post_id         New post ID.
+	 * @param int $original_post_id Original post ID.
+	 * @return void
+	 */
+	public function track_imported_post_public( $post_id, $original_post_id = 0 ) {
+		if ( $original_post_id > 0 ) {
+			$this->post_id_map[ $original_post_id ] = $post_id;
+			set_transient(
+				'saykoai_import_post_id_map_' . get_current_user_id(),
+				$this->post_id_map,
+				2 * HOUR_IN_SECONDS
+			);
+		}
+	}
+
+	/**
+	 * @param int $user_id User ID.
+	 * @return void
+	 */
+	public function normalize_dynamic_blocks_public( $user_id ) {
+		$this->normalize_dynamic_blocks_in_imported_content( $user_id );
+	}
+
+	/**
+	 * @param int $user_id User ID.
+	 * @return void
+	 */
+	public function remap_attachment_urls_public( $user_id ) {
+		$this->remap_attachment_urls_in_content( $user_id );
+	}
+
+	/**
+	 * @param int $user_id User ID.
+	 * @return void
+	 */
+	public function remap_menu_locations_public( $user_id ) {
+		$this->remap_menu_locations( $user_id );
+	}
+
+	/**
+	 * Remap old post IDs embedded in theme mods using import map.
+	 *
+	 * @param int $user_id User ID.
+	 * @return void
+	 */
+	public function remap_post_ids_in_theme_mods_public( $user_id ) {
+		$post_map = get_transient( 'saykoai_import_post_id_map_' . $user_id );
+		if ( empty( $post_map ) || ! is_array( $post_map ) ) {
+			return;
+		}
+
+		$mods = get_theme_mods();
+		if ( ! is_array( $mods ) ) {
+			return;
+		}
+
+		$changed = false;
+		array_walk_recursive(
+			$mods,
+			static function ( &$value ) use ( $post_map, &$changed ) {
+				if ( is_numeric( $value ) ) {
+					$int_val = (int) $value;
+					if ( $int_val > 0 && isset( $post_map[ $int_val ] ) ) {
+						$value   = (int) $post_map[ $int_val ];
+						$changed = true;
+					}
+				}
+			}
+		);
+
+		if ( $changed ) {
+			update_option( 'theme_mods_' . get_stylesheet(), $mods );
+		}
+	}
+
+	/**
+	 * Remove duplicate nav menu items created during re-import.
+	 *
+	 * @return void
+	 */
+	public function dedupe_nav_menu_items_public() {
+		$menus = wp_get_nav_menus();
+		foreach ( $menus as $menu ) {
+			$items   = wp_get_nav_menu_items( $menu->term_id );
+			$seen    = array();
+			$deleted = 0;
+
+			if ( empty( $items ) ) {
+				continue;
+			}
+
+			foreach ( $items as $item ) {
+				$key = md5( $item->title . '|' . $item->url . '|' . $item->object . '|' . $item->object_id );
+				if ( isset( $seen[ $key ] ) ) {
+					wp_delete_post( $item->ID, true );
+					$deleted++;
+					continue;
+				}
+				$seen[ $key ] = true;
+			}
+		}
+	}
+
+	/**
+	 * Clear per-user import transients.
+	 *
+	 * @param int $user_id User ID.
+	 * @return void
+	 */
+	public function clear_import_transients_public( $user_id ) {
+		delete_transient( 'saykoai_import_config_' . $user_id );
+		delete_transient( 'saykoai_import_progress_' . $user_id );
+		delete_transient( 'saykoai_import_images_' . $user_id );
+		delete_transient( 'saykoai_import_url_map_' . $user_id );
+		delete_transient( 'saykoai_import_source_url_' . $user_id );
+		delete_transient( 'saykoai_import_post_id_map_' . $user_id );
+		delete_transient( 'saykoai_import_term_id_map_' . $user_id );
+	}
+
+	/**
+	 * Import WXR from file (used by content step and legacy paths).
+	 *
+	 * @param string $xml_file WXR path.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	private function import_content_from_file( $xml_file ) {
+		$validation = $this->validate_xml_file( $xml_file );
+		if ( is_wp_error( $validation ) ) {
+			return $validation;
+		}
+		return $this->import_xml_content( $xml_file );
+	}
+
+	/**
 	 * AJAX: Remove demo
 	 */
 	public function ajax_remove_demo() {
@@ -3005,8 +3811,14 @@ class SaykoAI_Starter_Sites_Import {
 			wp_send_json_error( array( 'message' => __( 'This demo is not currently installed.', 'saykoai' ) ), 400 );
 		}
 
-		// Remove all content (same as clean install)
-		$result = $this->clean_install();
+		// Remove demo-tagged content only.
+		$handler = new SaykoAI_Demo_Step_Erase();
+		$result  = $handler->run(
+			array(
+				'clean' => true,
+				'site'  => $site_key,
+			)
+		);
 
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ) );

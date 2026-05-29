@@ -201,19 +201,28 @@
 		}
 
 		function processImportSteps(config) {
-			var steps = ['content', 'options', 'images', 'plugins', 'finish'];
+			var steps = ['register', 'plugins', 'erase', 'options', 'content', 'images', 'finish'];
 			var currentStepIndex = 0;
 			var totalSteps = steps.length;
 			var stepNames = {
-				content: getI18n('content') || 'Content',
-				options: getI18n('options') || 'Options',
-				images: getI18n('images') || 'Images',
+				register: getI18n('register') || 'Register',
 				plugins: getI18n('plugins') || 'Plugins',
+				erase: getI18n('erase') || 'Clean',
+				options: getI18n('options') || 'Options',
+				content: getI18n('content') || 'Content',
+				images: getI18n('images') || 'Images',
 				finish: getI18n('finishing') || 'Finishing'
 			};
 
+			$(window).on('beforeunload.saykoaiImport', function() {
+				if (importInProgress) {
+					return getI18n('import_in_progress') || 'Demo import is in progress.';
+				}
+			});
+
 			function handleStepError(err) {
 				importInProgress = false;
+				$(window).off('beforeunload.saykoaiImport');
 				$('#saykoai-progress-title').text(getI18n('install_failed'));
 				$('#saykoai-progress-message').text(err).addClass('text-red-600');
 				$('#saykoai-import-close').prop('disabled', false).css('opacity', '1');
@@ -221,6 +230,8 @@
 
 			function processNextStep() {
 				if (currentStepIndex >= steps.length) {
+					importInProgress = false;
+					$(window).off('beforeunload.saykoaiImport');
 					updateProgress(100, getI18n('install_complete'), getI18n('starter_site_ready'));
 					setTimeout(showSuccessStep, 500);
 					return;

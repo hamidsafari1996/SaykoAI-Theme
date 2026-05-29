@@ -74,6 +74,234 @@ function saykoai_sanitize_theme_mod_import_value( $value ) {
 // --------------------- Export Data Helper ---------------------
 
 /**
+ * Resolve a page title for export (used by pages_ids_options).
+ *
+ * @param int $page_id Page ID.
+ * @return string
+ */
+function saykoai_get_page_title_for_export( $page_id ) {
+	$page_id = absint( $page_id );
+	if ( $page_id <= 0 ) {
+		return '';
+	}
+
+	$page = get_post( $page_id );
+	if ( ! $page || 'page' !== $page->post_type ) {
+		return '';
+	}
+
+	return $page->post_title;
+}
+
+/**
+ * Build title-based homepage settings for cross-site import resolution.
+ *
+ * @param array<string, mixed>|null $options Optional options subset with numeric page IDs.
+ * @return array<string, string>
+ */
+function saykoai_build_pages_ids_options( $options = null ) {
+	if ( null === $options ) {
+		$options = array(
+			'page_on_front'  => (int) get_option( 'page_on_front', 0 ),
+			'page_for_posts' => (int) get_option( 'page_for_posts', 0 ),
+		);
+	}
+
+	$pages_ids = array();
+
+	foreach ( array( 'page_on_front', 'page_for_posts' ) as $key ) {
+		if ( empty( $options[ $key ] ) ) {
+			continue;
+		}
+
+		$title = saykoai_get_page_title_for_export( $options[ $key ] );
+		if ( '' !== $title ) {
+			$pages_ids[ $key ] = $title;
+		}
+	}
+
+	return $pages_ids;
+}
+
+/**
+ * Resolve a page ID from its title (used during demo finish step).
+ *
+ * @param string $title Page title.
+ * @return int
+ */
+function saykoai_resolve_page_id_by_title( $title ) {
+	$title = trim( (string) $title );
+	if ( '' === $title ) {
+		return 0;
+	}
+
+	$page = get_page_by_title( $title, OBJECT, 'page' );
+	if ( $page ) {
+		return (int) $page->ID;
+	}
+
+	$posts = get_posts(
+		array(
+			'post_type'      => 'page',
+			'title'          => $title,
+			'posts_per_page' => 1,
+			'post_status'    => 'any',
+		)
+	);
+
+	return ! empty( $posts ) ? (int) $posts[0]->ID : 0;
+}
+
+/**
+ * Import Manage Options payload (shared by customizer AJAX and demo install).
+ *
+ * @param array<string, mixed> $decoded Decoded options JSON.
+ * @param array<string, mixed> $args    Import arguments.
+ * @return true|WP_Error
+ */
+function saykoai_import_manage_options_payload( $decoded, $args = array() ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'defer_page_ids'    => false,
+			'resolve_page_ids'  => true,
+			'skip_page_options' => false,
+		)
+	);
+
+	if ( ! is_array( $decoded ) ) {
+		return new WP_Error( 'invalid_payload', __( 'Invalid import file.', 'saykoai' ) );
+	}
+
+	$mods = isset( $decoded['mods'] ) && is_array( $decoded['mods'] ) ? $decoded['mods'] : array();
+
+	$validated_mods = array();
+	foreach ( $mods as $key => $val ) {
+		if ( is_string( $key ) && preg_match( '/^[a-zA-Z0-9_-]+$/', $key ) && strlen( $key ) <= 100 ) {
+			$validated_mods[ $key ] = saykoai_sanitize_theme_mod_import_value( $val );
+		}
+	}
+
+	if ( ! empty( $validated_mods['nav_menu_locations'] ) && is_array( $validated_mods['nav_menu_locations'] ) ) {
+		$locs = $validated_mods['nav_menu_locations'];
+		foreach ( $locs as $loc => $menu_id ) {
+			$menu_id = absint( $menu_id );
+			if ( $menu_id > 0 && ! wp_get_nav_menu_object( $menu_id ) ) {
+				unset( $locs[ $loc ] );
+			}
+		}
+		$validated_mods['nav_menu_locations'] = $locs;
+	}
+
+	$current = get_theme_mods();
+	if ( ! is_array( $current ) ) {
+		$current = array();
+	}
+
+	$merged      = array_merge( $current, $validated_mods );
+	$option_key  = 'theme_mods_' . get_stylesheet();
+	$update_ok   = update_option( $option_key, $merged );
+
+	if ( false === $update_ok ) {
+		$current_after = get_option( $option_key, array() );
+		if ( $current_after !== $merged && serialize( $current_after ) !== serialize( $merged ) ) {
+			return new WP_Error( 'update_failed', __( 'Failed to update theme options.', 'saykoai' ) );
+		}
+	}
+
+	if ( ! empty( $decoded['options'] ) && is_array( $decoded['options'] ) && ! $args['skip_page_options'] ) {
+		$opts = $decoded['options'];
+
+		if ( isset( $opts['blogname'] ) ) {
+			update_option( 'blogname', sanitize_text_field( $opts['blogname'] ) );
+		}
+		if ( isset( $opts['blogdescription'] ) ) {
+			update_option( 'blogdescription', sanitize_text_field( $opts['blogdescription'] ) );
+		}
+		if ( isset( $opts['site_icon'] ) ) {
+			$icon_id = absint( $opts['site_icon'] );
+			if ( 0 === $icon_id || false !== get_post_status( $icon_id ) ) {
+				update_option( 'site_icon', $icon_id );
+			}
+		}
+		if ( isset( $opts['show_on_front'] ) && in_array( $opts['show_on_front'], array( 'posts', 'page' ), true ) ) {
+			update_option( 'show_on_front', $opts['show_on_front'] );
+		}
+
+		if ( ! $args['defer_page_ids'] ) {
+			$page_on_front  = isset( $opts['page_on_front'] ) ? absint( $opts['page_on_front'] ) : 0;
+			$page_for_posts = isset( $opts['page_for_posts'] ) ? absint( $opts['page_for_posts'] ) : 0;
+
+			if ( $args['resolve_page_ids'] && ! empty( $decoded['pages_ids_options'] ) && is_array( $decoded['pages_ids_options'] ) ) {
+				if ( ! empty( $decoded['pages_ids_options']['page_on_front'] ) ) {
+					$resolved = saykoai_resolve_page_id_by_title( $decoded['pages_ids_options']['page_on_front'] );
+					if ( $resolved > 0 ) {
+						$page_on_front = $resolved;
+					}
+				}
+				if ( ! empty( $decoded['pages_ids_options']['page_for_posts'] ) ) {
+					$resolved = saykoai_resolve_page_id_by_title( $decoded['pages_ids_options']['page_for_posts'] );
+					if ( $resolved > 0 ) {
+						$page_for_posts = $resolved;
+					}
+				}
+			}
+
+			if ( isset( $opts['page_on_front'] ) ) {
+				if ( 0 === $page_on_front || false !== get_post_status( $page_on_front ) ) {
+					update_option( 'page_on_front', $page_on_front );
+				}
+			}
+			if ( isset( $opts['page_for_posts'] ) ) {
+				if ( 0 === $page_for_posts || false !== get_post_status( $page_for_posts ) ) {
+					update_option( 'page_for_posts', $page_for_posts );
+				}
+			}
+		}
+	}
+
+	if ( isset( $decoded['custom_css'] ) && is_string( $decoded['custom_css'] ) && function_exists( 'wp_update_custom_css_post' ) ) {
+		wp_update_custom_css_post(
+			wp_strip_all_tags( $decoded['custom_css'] ),
+			array( 'stylesheet' => get_stylesheet() )
+		);
+	}
+
+	return true;
+}
+
+/**
+ * Resolve pages_ids_options from stored demo payload and apply homepage settings.
+ *
+ * @param array<string, mixed> $decoded Decoded options JSON.
+ * @return true|WP_Error
+ */
+function saykoai_apply_pages_ids_options( $decoded ) {
+	if ( empty( $decoded['pages_ids_options'] ) || ! is_array( $decoded['pages_ids_options'] ) ) {
+		return true;
+	}
+
+	$pages_ids = $decoded['pages_ids_options'];
+
+	if ( ! empty( $pages_ids['page_on_front'] ) ) {
+		$page_id = saykoai_resolve_page_id_by_title( $pages_ids['page_on_front'] );
+		if ( $page_id > 0 ) {
+			update_option( 'show_on_front', 'page' );
+			update_option( 'page_on_front', $page_id );
+		}
+	}
+
+	if ( ! empty( $pages_ids['page_for_posts'] ) ) {
+		$page_id = saykoai_resolve_page_id_by_title( $pages_ids['page_for_posts'] );
+		if ( $page_id > 0 ) {
+			update_option( 'page_for_posts', $page_id );
+		}
+	}
+
+	return true;
+}
+
+/**
  * Build the Manage Options export payload.
  *
  * @return array<string, mixed>
@@ -106,11 +334,12 @@ function saykoai_get_manage_options_export_data() {
 	// Already in $mods from get_theme_mods()
 
 	$export = array(
-		'theme'        => get_stylesheet(),
-		'generated_at' => gmdate( 'c' ),
-		'mods'         => $mods,
-		'options'      => $options,
-		'custom_css'   => $custom_css,
+		'theme'              => get_stylesheet(),
+		'generated_at'       => gmdate( 'c' ),
+		'mods'               => $mods,
+		'options'            => $options,
+		'pages_ids_options'  => saykoai_build_pages_ids_options( $options ),
+		'custom_css'         => $custom_css,
 	);
 
 	/**
@@ -165,74 +394,10 @@ add_action( 'wp_ajax_saykoai_import_options', function () {
         wp_send_json_error( [ 'message' => __( 'Invalid import file.', 'saykoai' ) ], 400 );
     }
 
-    $mods = isset( $decoded['mods'] ) && is_array( $decoded['mods'] ) ? $decoded['mods'] : [];
+    $result = saykoai_import_manage_options_payload( $decoded );
 
-    // Validate mod keys and sanitize values (data from external import must be sanitized)
-    $validated_mods = array();
-    foreach ( $mods as $key => $val ) {
-        if ( is_string( $key ) && preg_match( '/^[a-zA-Z0-9_-]+$/', $key ) && strlen( $key ) <= 100 ) {
-            $validated_mods[ $key ] = saykoai_sanitize_theme_mod_import_value( $val );
-        }
-    }
-
-    // For nav_menu_locations: only keep assignments where the menu exists on this site
-    if ( ! empty( $validated_mods['nav_menu_locations'] ) && is_array( $validated_mods['nav_menu_locations'] ) ) {
-        $locs = $validated_mods['nav_menu_locations'];
-        foreach ( $locs as $loc => $menu_id ) {
-            $menu_id = absint( $menu_id );
-            if ( $menu_id > 0 && ! wp_get_nav_menu_object( $menu_id ) ) {
-                unset( $locs[ $loc ] );
-            }
-        }
-        $validated_mods['nav_menu_locations'] = $locs;
-    }
-
-    $mods = $validated_mods;
-
-    $current = get_theme_mods();
-    if ( ! is_array( $current ) ) {
-        $current = [];
-    }
-
-    $merged = array_merge( $current, $mods );
-    $option_key = 'theme_mods_' . get_stylesheet();
-    update_option( $option_key, $merged );
-
-    // Import Site Identity
-    if ( ! empty( $decoded['options'] ) && is_array( $decoded['options'] ) ) {
-        $opts = $decoded['options'];
-        if ( isset( $opts['blogname'] ) ) {
-            update_option( 'blogname', sanitize_text_field( $opts['blogname'] ) );
-        }
-        if ( isset( $opts['blogdescription'] ) ) {
-            update_option( 'blogdescription', sanitize_text_field( $opts['blogdescription'] ) );
-        }
-        if ( isset( $opts['site_icon'] ) ) {
-            $icon_id = absint( $opts['site_icon'] );
-            if ( $icon_id === 0 || get_post_status( $icon_id ) !== false ) {
-                update_option( 'site_icon', $icon_id );
-            }
-        }
-        if ( isset( $opts['show_on_front'] ) && in_array( $opts['show_on_front'], array( 'posts', 'page' ), true ) ) {
-            update_option( 'show_on_front', $opts['show_on_front'] );
-        }
-        if ( isset( $opts['page_on_front'] ) ) {
-            $page_id = absint( $opts['page_on_front'] );
-            if ( $page_id === 0 || get_post_status( $page_id ) !== false ) {
-                update_option( 'page_on_front', $page_id );
-            }
-        }
-        if ( isset( $opts['page_for_posts'] ) ) {
-            $page_id = absint( $opts['page_for_posts'] );
-            if ( $page_id === 0 || get_post_status( $page_id ) !== false ) {
-                update_option( 'page_for_posts', $page_id );
-            }
-        }
-    }
-
-    // Import Additional CSS
-    if ( isset( $decoded['custom_css'] ) && is_string( $decoded['custom_css'] ) && function_exists( 'wp_update_custom_css_post' ) ) {
-        wp_update_custom_css_post( wp_strip_all_tags( $decoded['custom_css'] ), array( 'stylesheet' => get_stylesheet() ) );
+    if ( is_wp_error( $result ) ) {
+        wp_send_json_error( [ 'message' => $result->get_error_message() ], 400 );
     }
 
     wp_send_json_success( [ 'message' => __( 'Options imported successfully. Reloading…', 'saykoai' ) ] );

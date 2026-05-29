@@ -317,8 +317,9 @@ class SaykoAI_Starter_Sites_API {
 		// Second, Demo API enriched URLs (files.contentUrl, files.optionsUrl, …).
 		$files = isset( $metadata['files'] ) ? $metadata['files'] : array();
 		$file_url_map  = array(
-			'xml'  => 'contentUrl',
-			'json' => 'optionsUrl',
+			'xml'      => 'contentUrl',
+			'json'     => 'optionsUrl',
+			'manifest' => 'manifestUrl',
 		);
 		$file_url_key  = isset( $file_url_map[ $type ] ) ? $file_url_map[ $type ] : $type . 'Url';
 		if ( ! empty( $files[ $file_url_key ] ) && is_string( $files[ $file_url_key ] ) ) {
@@ -356,6 +357,75 @@ class SaykoAI_Starter_Sites_API {
 		}
 
 		return new WP_Error( 'download_url_not_found', __( 'Download URL not found for this file type.', 'saykoai' ) );
+	}
+
+	/**
+	 * Fetch the full demo manifest blob (Blocksy-style get_single).
+	 *
+	 * @param string               $site_key Site key/slug.
+	 * @param array<string, mixed> $metadata Optional pre-loaded metadata.
+	 * @return array<string, mixed>|WP_Error Manifest array or error.
+	 */
+	public function get_demo_manifest( $site_key, $metadata = null ) {
+		if ( null === $metadata ) {
+			$metadata = $this->get_site_metadata( $site_key );
+		}
+
+		if ( is_wp_error( $metadata ) ) {
+			return $metadata;
+		}
+
+		$manifest_url = '';
+
+		if ( ! empty( $metadata['files']['manifestUrl'] ) ) {
+			$manifest_url = $metadata['files']['manifestUrl'];
+		} elseif ( ! empty( $metadata['metadata_url'] ) ) {
+			$manifest_url = trailingslashit( dirname( $metadata['metadata_url'] ) ) . 'demo.manifest.json';
+		}
+
+		if ( empty( $manifest_url ) ) {
+			return new WP_Error( 'manifest_not_found', __( 'Demo manifest URL not found.', 'saykoai' ) );
+		}
+
+		$response = wp_remote_get(
+			$manifest_url,
+			array(
+				'timeout'   => 300,
+				'sslverify' => false,
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
+
+		$code = wp_remote_retrieve_response_code( $response );
+		if ( $code < 200 || $code >= 300 ) {
+			return new WP_Error(
+				'manifest_http_error',
+				sprintf(
+					/* translators: %d: HTTP status code */
+					__( 'Manifest request failed with status %d.', 'saykoai' ),
+					$code
+				)
+			);
+		}
+
+		$body = wp_remote_retrieve_body( $response );
+		$data = json_decode( $body, true );
+
+		if ( ! is_array( $data ) || empty( $data['content'] ) ) {
+			return new WP_Error( 'invalid_manifest', __( 'Invalid demo manifest payload.', 'saykoai' ) );
+		}
+
+		if ( empty( $data['id'] ) ) {
+			$data['id'] = $site_key;
+		}
+
+		$data['metadata']     = $metadata;
+		$data['manifest_url'] = $manifest_url;
+
+		return $data;
 	}
 
 	/**
