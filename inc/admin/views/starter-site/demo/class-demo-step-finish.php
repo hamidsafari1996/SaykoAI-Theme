@@ -53,7 +53,8 @@ class SaykoAI_Demo_Step_Finish {
 		}
 
 		$this->import->remap_post_ids_in_theme_mods_public( $user_id );
-		$this->import->normalize_dynamic_blocks_public( $user_id );
+		$this->import->backfill_attachment_urls_public( $user_id );
+		$this->import->remap_featured_images_public( $user_id );
 		$this->import->remap_attachment_urls_public( $user_id );
 		$this->import->remap_menu_locations_public( $user_id );
 		$this->import->dedupe_nav_menu_items_public();

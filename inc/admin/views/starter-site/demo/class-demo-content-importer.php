@@ -86,6 +86,18 @@ class SaykoAI_Demo_Content_Importer {
 			$import->track_imported_post_public( $post_id, $original_id );
 		};
 
+		$normalize_post = static function ( $postdata ) use ( $import ) {
+			if ( ! empty( $postdata['post_content'] ) && is_string( $postdata['post_content'] ) ) {
+				$postdata['post_content'] = $import->prepare_wxr_post_content_public( $postdata['post_content'] );
+			}
+			if ( ! empty( $postdata['post_excerpt'] ) && is_string( $postdata['post_excerpt'] ) ) {
+				$postdata['post_excerpt'] = $import->prepare_wxr_post_content_public( $postdata['post_excerpt'] );
+			}
+
+			return wp_slash( wp_unslash( $postdata ) );
+		};
+
+		add_filter( 'wp_import_post_data_processed', $normalize_post, 20 );
 		add_action(
 			'wp_import_insert_post',
 			static function ( $post_id, $original_id ) use ( $tag_post ) {
@@ -101,6 +113,7 @@ class SaykoAI_Demo_Content_Importer {
 		$importer->import( $xml_file );
 		ob_end_clean();
 
+		remove_filter( 'wp_import_post_data_processed', $normalize_post, 20 );
 		remove_all_actions( 'wp_import_insert_post' );
 
 		return array(

@@ -75,40 +75,6 @@ class SaykoAI_Starter_Sites_Import {
 	}
 
 	/**
-	 * Send debug telemetry for agent investigation.
-	 *
-	 * @param string $location      Source location.
-	 * @param string $message       Log message.
-	 * @param array  $data          Structured data.
-	 * @param string $hypothesis_id Hypothesis identifier.
-	 * @return void
-	 */
-	private function debug_agent_log( $location, $message, $data = array(), $hypothesis_id = '' ) {
-		// #region agent log
-		wp_remote_post(
-			'http://127.0.0.1:7368/ingest/8a500098-686f-423e-84d2-f7e23bc1e45a',
-			array(
-				'blocking' => false,
-				'headers'  => array(
-					'Content-Type'       => 'application/json',
-					'X-Debug-Session-Id' => '7753a0',
-				),
-				'body'     => wp_json_encode(
-					array(
-						'sessionId'    => '7753a0',
-						'location'     => $location,
-						'message'      => $message,
-						'data'         => $data,
-						'timestamp'    => (int) round( microtime( true ) * 1000 ),
-						'hypothesisId' => $hypothesis_id,
-					)
-				),
-			)
-		);
-		// #endregion
-	}
-
-	/**
 	 * Allow XML/JSON mime types while saving starter import files.
 	 *
 	 * @param array $mimes Allowed mime types.
@@ -677,7 +643,8 @@ class SaykoAI_Starter_Sites_Import {
 	private function finish_import() {
 		$user_id = get_current_user_id();
 
-		$this->normalize_dynamic_blocks_in_imported_content( $user_id );
+		$this->backfill_attachment_urls( $user_id );
+		$this->remap_featured_images( $user_id );
 		$this->remap_attachment_urls_in_content( $user_id );
 		$this->remap_menu_locations( $user_id );
 
@@ -1332,6 +1299,106 @@ class SaykoAI_Starter_Sites_Import {
 	}
 
 	/**
+	 * Meta keys that must not be copied from WXR during import.
+	 *
+	 * @var string[]
+	 */
+	private static $wxr_skip_post_meta_keys = array(
+		'_edit_lock',
+		'_edit_last',
+	);
+
+	/**
+	 * Blocksy-style WXR HTML normalization for Gutenberg block validation.
+	 *
+	 * @param string $content Raw post content from WXR.
+	 * @return string
+	 */
+	private function normalize_wxr_html_markup( $content ) {
+		if ( ! is_string( $content ) || '' === $content ) {
+			return $content;
+		}
+
+		$content = preg_replace( '#</br>#i', '<br />', $content );
+		$content = preg_replace( '#<br(?:\s[^>]*)?\/?>#i', '<br />', $content );
+		$content = preg_replace( '#<hr(?:\s[^>]*)?\/?>#i', '<hr />', $content );
+
+		$content = preg_replace_callback(
+			'/<(?!\/?(?:!--|\?))([^\s>\/]+)/',
+			static function ( $matches ) {
+				return '<' . strtolower( $matches[1] );
+			},
+			$content
+		);
+
+		$content = preg_replace_callback(
+			'/<\/([^\s>]+)/',
+			static function ( $matches ) {
+				return '</' . strtolower( $matches[1] );
+			},
+			$content
+		);
+
+		// Exported Greenshift SVG markup sometimes uses https for xmlns; save() uses http.
+		$content = str_replace(
+			array(
+				'xmlns="https://www.w3.org/2000/svg"',
+				"xmlns='https://www.w3.org/2000/svg'",
+			),
+			'xmlns="http://www.w3.org/2000/svg"',
+			$content
+		);
+
+		return $content;
+	}
+
+	/**
+	 * Prepare WXR post content before DB insert (HTML + block markup alignment).
+	 *
+	 * @param string $content Raw post content from WXR.
+	 * @return string
+	 */
+	private function prepare_wxr_post_content( $content ) {
+		if ( ! is_string( $content ) || '' === $content ) {
+			return $content;
+		}
+
+		$content = $this->normalize_wxr_html_markup( $content );
+
+		if ( function_exists( 'has_blocks' ) && function_exists( 'parse_blocks' ) && has_blocks( $content ) ) {
+			$content = $this->normalize_blocks_in_content( $content );
+		}
+
+		return $content;
+	}
+
+	/**
+	 * Import post meta from a WXR item without double-slashing serialized values.
+	 *
+	 * @param int                $post_id New post ID.
+	 * @param SimpleXMLElement   $wp_data WordPress namespace children.
+	 * @return void
+	 */
+	private function import_wxr_post_meta( $post_id, $wp_data ) {
+		if ( ! isset( $wp_data->postmeta ) ) {
+			return;
+		}
+
+		foreach ( $wp_data->postmeta as $meta ) {
+			$key = (string) $meta->meta_key;
+			if ( in_array( $key, self::$wxr_skip_post_meta_keys, true ) ) {
+				continue;
+			}
+
+			$value = (string) $meta->meta_value;
+			$value = wp_unslash( $value );
+			$value = maybe_unserialize( $value );
+
+			update_post_meta( $post_id, $key, $value );
+		}
+	}
+
+	/**
 	 * Import XML content
 	 *
 	 * @param string $xml_file Path to XML file.
@@ -1416,15 +1483,6 @@ class SaykoAI_Starter_Sites_Import {
 			),
 			2 * HOUR_IN_SECONDS
 		);
-		$this->debug_agent_log(
-			'class-starter-import.php:import_xml_content',
-			'attachment queue stored',
-			array(
-				'total'    => count( $attachment_indices ),
-				'xml_file' => $xml_file,
-			),
-			'H2'
-		);
 
 		// --- Phase 3: Import posts, pages, and nav_menu_items (skip attachments) ---
 		// First pass: non-menu-item content.
@@ -1451,16 +1509,21 @@ class SaykoAI_Starter_Sites_Import {
 			$menu_order  = isset( $wp_data->menu_order ) ? (int) $wp_data->menu_order : 0;
 			$post_parent = isset( $wp_data->post_parent ) ? (int) $wp_data->post_parent : 0;
 
-			$post_data = array(
-				'post_title'   => $post_title,
-				'post_content' => $post_content,
-				'post_excerpt' => $post_excerpt,
-				'post_status'  => $post_status,
-				'post_type'    => $post_type,
-				'post_date'    => $post_date,
-				'post_name'    => $post_name,
-				'post_author'  => $default_author,
-				'menu_order'   => $menu_order,
+			$post_content = $this->prepare_wxr_post_content( wp_unslash( $post_content ) );
+			$post_excerpt = $this->normalize_wxr_html_markup( wp_unslash( $post_excerpt ) );
+
+			$post_data = wp_slash(
+				array(
+					'post_title'   => wp_unslash( $post_title ),
+					'post_content' => $post_content,
+					'post_excerpt' => $post_excerpt,
+					'post_status'  => wp_unslash( $post_status ),
+					'post_type'    => wp_unslash( $post_type ),
+					'post_date'    => wp_unslash( $post_date ),
+					'post_name'    => wp_unslash( $post_name ),
+					'post_author'  => $default_author,
+					'menu_order'   => $menu_order,
+				)
 			);
 
 			$post_id = wp_insert_post( $post_data, true );
@@ -1478,13 +1541,7 @@ class SaykoAI_Starter_Sites_Import {
 					$imported['posts']++;
 				}
 
-				if ( isset( $wp_data->postmeta ) ) {
-					foreach ( $wp_data->postmeta as $meta ) {
-						$key   = (string) $meta->meta_key;
-						$value = (string) $meta->meta_value;
-						update_post_meta( $post_id, $key, $value );
-					}
-				}
+				$this->import_wxr_post_meta( $post_id, $wp_data );
 
 				$this->assign_post_terms( $post_id, $item );
 				$imported['comments'] += $this->import_post_comments( $post_id, $wp_data, $wp_namespace );
@@ -1990,17 +2047,6 @@ class SaykoAI_Starter_Sites_Import {
 		$user_id = get_current_user_id();
 		$data    = get_transient( 'saykoai_import_images_' . $user_id );
 
-		$this->debug_agent_log(
-			'class-starter-import.php:process_single_image',
-			'images step entry',
-			array(
-				'has_data' => ! empty( $data ) && is_array( $data ),
-				'cursor'   => isset( $data['cursor'] ) ? (int) $data['cursor'] : -1,
-				'total'    => isset( $data['total'] ) ? (int) $data['total'] : -1,
-			),
-			'H2'
-		);
-
 		if ( empty( $data ) || ! is_array( $data ) ) {
 			return array( 'done' => true, 'current' => 0, 'total' => 0 );
 		}
@@ -2011,37 +2057,15 @@ class SaykoAI_Starter_Sites_Import {
 		$xml_file = isset( $data['xml_file'] ) ? $data['xml_file'] : '';
 
 		if ( $cursor >= $total || empty( $indices ) ) {
-			$this->debug_agent_log(
-				'class-starter-import.php:process_single_image',
-				'images step skipped - empty queue',
-				array(
-					'cursor'  => $cursor,
-					'total'   => $total,
-					'indices' => count( $indices ),
-				),
-				'H2'
-			);
 			return array( 'done' => true, 'current' => $total, 'total' => $total );
 		}
 
 		if ( empty( $xml_file ) || ! file_exists( $xml_file ) ) {
-			$this->debug_agent_log(
-				'class-starter-import.php:process_single_image',
-				'xml file missing for images step',
-				array( 'xml_file' => $xml_file ),
-				'H3'
-			);
 			return array( 'done' => true, 'current' => $total, 'total' => $total );
 		}
 
 		$wxr_items = $this->load_wxr_items( $xml_file );
 		if ( is_wp_error( $wxr_items ) ) {
-			$this->debug_agent_log(
-				'class-starter-import.php:process_single_image',
-				'failed to load wxr items',
-				array( 'error' => $wxr_items->get_error_message() ),
-				'H3'
-			);
 			return array( 'done' => true, 'current' => $total, 'total' => $total );
 		}
 
@@ -2070,8 +2094,12 @@ class SaykoAI_Starter_Sites_Import {
 			if ( ! is_array( $url_map ) ) {
 				$url_map = array();
 			}
-			if ( isset( $result['old_url'], $result['new_url'] ) ) {
-				$url_map[ $result['old_url'] ] = $result['new_url'];
+			if ( isset( $result['old_url'], $result['new_url'], $result['attachment_id'] ) ) {
+				$this->add_attachment_url_variants_to_map(
+					$url_map,
+					$result['old_url'],
+					(int) $result['attachment_id']
+				);
 			}
 			set_transient( 'saykoai_import_url_map_' . $user_id, $url_map, 2 * HOUR_IN_SECONDS );
 
@@ -2083,27 +2111,8 @@ class SaykoAI_Starter_Sites_Import {
 				$pid_map[ $old_post_id ] = $result['attachment_id'];
 				set_transient( 'saykoai_import_post_id_map_' . $user_id, $pid_map, 2 * HOUR_IN_SECONDS );
 			}
-
-			$this->debug_agent_log(
-				'class-starter-import.php:process_single_image',
-				'attachment imported',
-				array(
-					'cursor'        => $cursor,
-					'attachment_id' => $result['attachment_id'],
-				),
-				'H5'
-			);
 		} else {
 			$error_msg = $result->get_error_message();
-			$this->debug_agent_log(
-				'class-starter-import.php:process_single_image',
-				'attachment import failed',
-				array(
-					'cursor' => $cursor,
-					'error'  => $error_msg,
-				),
-				'H5'
-			);
 			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 				error_log( 'SaykoAI: Attachment import failed: ' . $error_msg );
 			}
@@ -2124,6 +2133,130 @@ class SaykoAI_Starter_Sites_Import {
 		}
 
 		return $response;
+	}
+
+	/**
+	 * Store full-size and intermediate attachment URLs in the import URL map.
+	 *
+	 * @param array<string, string> $url_map       URL map (by reference).
+	 * @param string                $old_url       Original attachment URL from WXR.
+	 * @param int                   $attachment_id New attachment post ID.
+	 * @return void
+	 */
+	private function add_attachment_url_variants_to_map( &$url_map, $old_url, $attachment_id ) {
+		$new_url = wp_get_attachment_url( $attachment_id );
+		if ( ! $new_url || ! $old_url ) {
+			return;
+		}
+
+		$url_map[ $old_url ] = $new_url;
+
+		$metadata = wp_get_attachment_metadata( $attachment_id );
+		if ( empty( $metadata['sizes'] ) || ! is_array( $metadata['sizes'] ) ) {
+			return;
+		}
+
+		$old_path = wp_parse_url( $old_url, PHP_URL_PATH );
+		if ( ! is_string( $old_path ) || '' === $old_path ) {
+			return;
+		}
+
+		$upload_dir = wp_upload_dir();
+		if ( ! empty( $upload_dir['error'] ) ) {
+			return;
+		}
+
+		$rel_dir = ! empty( $metadata['file'] ) ? dirname( $metadata['file'] ) : '';
+		foreach ( $metadata['sizes'] as $size ) {
+			if ( empty( $size['file'] ) ) {
+				continue;
+			}
+
+			$new_size_url = trailingslashit( $upload_dir['baseurl'] );
+			if ( '.' !== $rel_dir && '' !== $rel_dir ) {
+				$new_size_url .= trailingslashit( $rel_dir );
+			}
+			$new_size_url .= $size['file'];
+
+			$old_size_url = preg_replace( '#/[^/]+$#', '/' . $size['file'], $old_url );
+			if ( is_string( $old_size_url ) && $old_size_url !== $old_url ) {
+				$url_map[ $old_size_url ] = $new_size_url;
+			}
+
+			$old_size_path = preg_replace( '#/[^/]+$#', '/' . $size['file'], $old_path );
+			if ( is_string( $old_size_path ) && $old_size_path !== $old_path ) {
+				$url_map[ $old_size_path ] = wp_parse_url( $new_size_url, PHP_URL_PATH );
+			}
+		}
+	}
+
+	/**
+	 * Expand attachment URL map from imported media before content URL replacement.
+	 *
+	 * @param int $user_id Current user ID.
+	 * @return void
+	 */
+	private function backfill_attachment_urls( $user_id ) {
+		$url_map  = get_transient( 'saykoai_import_url_map_' . $user_id );
+		$pid_map  = get_transient( 'saykoai_import_post_id_map_' . $user_id );
+		$expanded = is_array( $url_map ) ? $url_map : array();
+
+		if ( is_array( $pid_map ) ) {
+			foreach ( $pid_map as $old_id => $new_id ) {
+				$new_id = (int) $new_id;
+				if ( $new_id <= 0 || 'attachment' !== get_post_type( $new_id ) ) {
+					continue;
+				}
+
+				$old_url = (string) get_post_meta( $new_id, '_saykoai_demo_original_attachment_url', true );
+				if ( '' === $old_url ) {
+					$attachment = get_post( $new_id );
+					if ( $attachment && ! empty( $attachment->guid ) ) {
+						$old_url = $attachment->guid;
+					}
+				}
+
+				if ( '' !== $old_url ) {
+					$this->add_attachment_url_variants_to_map( $expanded, $old_url, $new_id );
+				}
+			}
+		}
+
+		if ( ! empty( $expanded ) ) {
+			set_transient( 'saykoai_import_url_map_' . $user_id, $expanded, 2 * HOUR_IN_SECONDS );
+		}
+	}
+
+	/**
+	 * Remap featured image IDs using the imported post ID map.
+	 *
+	 * @param int $user_id Current user ID.
+	 * @return void
+	 */
+	private function remap_featured_images( $user_id ) {
+		$post_map = get_transient( 'saykoai_import_post_id_map_' . $user_id );
+		if ( empty( $post_map ) || ! is_array( $post_map ) ) {
+			return;
+		}
+
+		foreach ( $post_map as $old_id => $new_id ) {
+			$new_id = (int) $new_id;
+			if ( $new_id <= 0 || 'attachment' === get_post_type( $new_id ) ) {
+				continue;
+			}
+
+			$thumb_id = (int) get_post_meta( $new_id, '_thumbnail_id', true );
+			if ( $thumb_id <= 0 ) {
+				continue;
+			}
+
+			if ( isset( $post_map[ $thumb_id ] ) ) {
+				$mapped = (int) $post_map[ $thumb_id ];
+				if ( $mapped > 0 && $mapped !== $thumb_id ) {
+					update_post_meta( $new_id, '_thumbnail_id', $mapped );
+				}
+			}
+		}
 	}
 
 	/**
@@ -2199,16 +2332,6 @@ class SaykoAI_Starter_Sites_Import {
 		}
 
 		$this->remap_urls_in_theme_mods( $replacements );
-
-		$this->debug_agent_log(
-			'class-starter-import.php:remap_attachment_urls_in_content',
-			'url replacements applied',
-			array(
-				'replacement_count' => count( $replacements ),
-				'source_url'        => is_string( $source_url ) ? $source_url : '',
-			),
-			'H6'
-		);
 	}
 
 	/**
@@ -2294,85 +2417,14 @@ class SaykoAI_Starter_Sites_Import {
 	}
 
 	/**
-	 * Strip pre-rendered HTML from server-rendered (dynamic) leaf blocks so Gutenberg validation passes.
-	 *
-	 * Exported demos include frontend HTML inside blocks like greenshift-blocks/iconbox, but the
-	 * editor save() output is a self-closing block comment. Normalizing mimics "Attempt recovery".
+	 * Strip pre-rendered HTML from dynamic leaf blocks during WXR import (not a finish-step rewrite).
 	 *
 	 * @param int $user_id Current user ID.
 	 * @return void
+	 * @deprecated 3.1.0 Block normalization runs in prepare_wxr_post_content() at import time.
 	 */
 	private function normalize_dynamic_blocks_in_imported_content( $user_id ) {
-		if ( ! function_exists( 'parse_blocks' ) || ! function_exists( 'serialize_blocks' ) ) {
-			return;
-		}
-
-		global $wpdb;
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$post_ids = $wpdb->get_col(
-			"SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE '%<!-- wp:%' AND post_status != 'trash' AND post_type IN ('page', 'post', 'wp_block', 'wp_template', 'wp_template_part')"
-		);
-
-		$updated = 0;
-		$stripped_blocks = 0;
-		foreach ( $post_ids as $post_id ) {
-			$post_id = (int) $post_id;
-			$post    = get_post( $post_id );
-			if ( ! $post || ! has_blocks( $post->post_content ) ) {
-				continue;
-			}
-
-			$blocks_before = parse_blocks( $post->post_content );
-			$normalized    = $this->normalize_blocks_in_content( $post->post_content );
-			if ( $normalized === $post->post_content ) {
-				continue;
-			}
-
-			$stripped_blocks += $this->count_stripped_leaf_blocks( $blocks_before );
-
-			$result = wp_update_post(
-				array(
-					'ID'           => $post_id,
-					'post_content' => $normalized,
-				),
-				true
-			);
-
-			if ( ! is_wp_error( $result ) ) {
-				$updated++;
-			}
-		}
-
-		$this->debug_agent_log(
-			'class-starter-import.php:normalize_dynamic_blocks_in_imported_content',
-			'dynamic blocks normalized',
-			array(
-				'posts_updated'   => $updated,
-				'posts_scanned'   => count( $post_ids ),
-				'leaf_blocks_stripped' => $stripped_blocks,
-			),
-			'H4'
-		);
-	}
-
-	/**
-	 * Count leaf blocks that will be stripped during normalization (for debug telemetry).
-	 *
-	 * @param array<int, array<string, mixed>> $blocks Parsed blocks.
-	 * @return int
-	 */
-	private function count_stripped_leaf_blocks( $blocks ) {
-		$count = 0;
-		foreach ( $blocks as $block ) {
-			if ( ! empty( $block['innerBlocks'] ) ) {
-				$count += $this->count_stripped_leaf_blocks( $block['innerBlocks'] );
-			}
-			if ( $this->should_strip_dynamic_block_inner_html( $block ) ) {
-				$count++;
-			}
-		}
-		return $count;
+		unset( $user_id );
 	}
 
 	/**
@@ -2400,17 +2452,465 @@ class SaykoAI_Starter_Sites_Import {
 	 */
 	private function normalize_import_block_list( $blocks ) {
 		foreach ( $blocks as $index => $block ) {
+			if ( ! empty( $block['blockName'] ) && 'greenshift-blocks/element' === $block['blockName'] ) {
+				$blocks[ $index ] = $this->rebuild_greenshift_element_block( $block );
+				continue;
+			}
+
 			if ( ! empty( $block['innerBlocks'] ) ) {
 				$blocks[ $index ]['innerBlocks'] = $this->normalize_import_block_list( $block['innerBlocks'] );
 			}
 
 			if ( $this->should_strip_dynamic_block_inner_html( $block ) ) {
-				$blocks[ $index ]['innerHTML']    = '';
-				$blocks[ $index ]['innerContent'] = array();
+				$rebuilt = $this->rebuild_greenshift_leaf_shell( $block );
+				if ( null !== $rebuilt ) {
+					$blocks[ $index ] = $rebuilt;
+				} else {
+					$blocks[ $index ] = $this->clear_dynamic_block_inner_html( $blocks[ $index ] );
+				}
+			}
+
+			if ( ! empty( $blocks[ $index ]['innerBlocks'] ) ) {
+				$rebuilt_wrapper = $this->rebuild_greenshift_wrapper_block( $blocks[ $index ] );
+				if ( null !== $rebuilt_wrapper ) {
+					$blocks[ $index ] = $rebuilt_wrapper;
+				} else {
+					$blocks[ $index ] = $this->sync_greenshift_parent_inner_content( $blocks[ $index ] );
+				}
 			}
 		}
 
 		return $blocks;
+	}
+
+	/**
+	 * Rebuild greenshift-blocks/element static HTML to match editor save() output.
+	 *
+	 * WXR exports often include className/extra markup (e.g. dot-op gsbp-xxx) while save()
+	 * only persists the gsbp id class on the tag from attrs.
+	 *
+	 * @param array<string, mixed> $block Parsed block.
+	 * @return array<string, mixed>
+	 */
+	private function rebuild_greenshift_element_block( $block ) {
+		$attrs = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
+		$tag   = ! empty( $attrs['tag'] ) ? strtolower( (string) $attrs['tag'] ) : 'div';
+		$id    = ! empty( $attrs['id'] ) ? (string) $attrs['id'] : ( ! empty( $attrs['localId'] ) ? (string) $attrs['localId'] : '' );
+
+		$tag_attrs = $this->get_greenshift_element_tag_attributes( $attrs, $id );
+
+		if ( ! empty( $block['innerBlocks'] ) ) {
+			$block['innerBlocks'] = $this->normalize_import_block_list( $block['innerBlocks'] );
+
+			$inner_serialized = '';
+			foreach ( $block['innerBlocks'] as $inner_block ) {
+				$inner_serialized .= serialize_block( $inner_block );
+			}
+
+			$open  = '<' . $tag . $tag_attrs . '>';
+			$close = '</' . $tag . '>';
+
+			$block['innerHTML'] = $open . $inner_serialized . $close;
+
+			$inner_content = array( $open );
+			for ( $i = 0, $n = count( $block['innerBlocks'] ); $i < $n; $i++ ) {
+				$inner_content[] = null;
+			}
+			$inner_content[]       = $close;
+			$block['innerContent'] = $inner_content;
+
+			return $block;
+		}
+
+		$void_tags = array( 'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr' );
+
+		if ( 'img' === $tag ) {
+			$html = '<img' . $tag_attrs;
+			if ( ! empty( $attrs['src'] ) ) {
+				$html .= ' src="' . esc_url( $attrs['src'] ) . '"';
+			}
+			if ( false === strpos( $html, ' alt=' ) ) {
+				$html .= ' alt="' . esc_attr( isset( $attrs['alt'] ) ? (string) $attrs['alt'] : '' ) . '"';
+			}
+			$html .= ' />';
+
+			$block['innerHTML']    = $html;
+			$block['innerContent'] = array( $html );
+			return $block;
+		}
+
+		if ( 'svg' === $tag ) {
+			$existing   = isset( $block['innerHTML'] ) ? $block['innerHTML'] : '';
+			$svg_markup = $this->extract_greenshift_svg_markup( $existing );
+
+			if ( '' !== $svg_markup ) {
+				$html = $this->merge_greenshift_svg_save_attributes( $svg_markup, $tag_attrs );
+			} else {
+				$html = '<svg' . $tag_attrs . '></svg>';
+			}
+
+			$block['innerHTML']    = $html;
+			$block['innerContent'] = array( $html );
+			return $block;
+		}
+
+		if ( in_array( $tag, $void_tags, true ) ) {
+			$html = '<' . $tag . $tag_attrs . ' />';
+
+			$block['innerHTML']    = $html;
+			$block['innerContent'] = array( $html );
+			return $block;
+		}
+
+		$text = isset( $attrs['textContent'] ) ? (string) $attrs['textContent'] : '';
+		if ( '' !== $text ) {
+			$inner_text = wp_kses( $text, array( 'strong' => array(), 'em' => array(), 'br' => array() ) );
+			if ( '' === $inner_text ) {
+				$inner_text = esc_html( $text );
+			}
+			$html = '<' . $tag . $tag_attrs . '>' . $inner_text . '</' . $tag . '>';
+		} else {
+			$html = '<' . $tag . $tag_attrs . '></' . $tag . '>';
+		}
+
+		$block['innerHTML']    = $html;
+		$block['innerContent'] = array( $html );
+
+		return $block;
+	}
+
+	/**
+	 * Build wp-block + Greenshift class string for save() wrappers.
+	 *
+	 * @param string $block_name Block name.
+	 * @param string $classes    Greenshift classes.
+	 * @return string
+	 */
+	private function greenshift_block_class( $block_name, $classes ) {
+		$slug = str_replace( '/', '-', $block_name );
+		return trim( 'wp-block-' . $slug . ' ' . $classes );
+	}
+
+	/**
+	 * Animation data attributes shared by Greenshift save() functions.
+	 *
+	 * @param array<string, mixed> $attrs Block attributes.
+	 * @return string HTML attribute string including leading space, or empty.
+	 */
+	private function get_greenshift_animation_attributes( $attrs ) {
+		if ( empty( $attrs['animation'] ) || ! is_array( $attrs['animation'] ) ) {
+			return '';
+		}
+
+		$parts = array();
+		$anim  = $attrs['animation'];
+		if ( ! empty( $anim['type'] ) ) {
+			$parts[] = 'data-aos="' . esc_attr( (string) $anim['type'] ) . '"';
+		}
+		if ( isset( $anim['delay'] ) && '' !== (string) $anim['delay'] && '0' !== (string) $anim['delay'] ) {
+			$parts[] = 'data-aos-delay="' . esc_attr( (string) $anim['delay'] ) . '"';
+		}
+		if ( ! empty( $anim['easing'] ) ) {
+			$parts[] = 'data-aos-easing="' . esc_attr( (string) $anim['easing'] ) . '"';
+		}
+		if ( isset( $anim['duration'] ) && '' !== (string) $anim['duration'] ) {
+			$parts[] = 'data-aos-duration="' . esc_attr( (string) $anim['duration'] ) . '"';
+		}
+		if ( ! empty( $anim['anchor'] ) ) {
+			$parts[] = 'data-aos-anchor-placement="' . esc_attr( str_replace( ' ', '-', (string) $anim['anchor'] ) ) . '"';
+		}
+		if ( ! empty( $anim['onlyonce'] ) ) {
+			$parts[] = 'data-aos-once="true"';
+		}
+		if ( ! empty( $anim['onscrub'] ) ) {
+			$parts[] = 'data-aos-scrub="true"';
+		}
+		if ( ! empty( $anim['onsplit'] ) ) {
+			$parts[] = 'data-aos-split="true"';
+		}
+
+		return empty( $parts ) ? '' : ' ' . implode( ' ', $parts );
+	}
+
+	/**
+	 * Re-sync parent block innerContent after child normalization.
+	 *
+	 * @param array<string, mixed> $block Parsed block.
+	 * @return array<string, mixed>
+	 */
+	private function sync_greenshift_parent_inner_content( $block ) {
+		if ( empty( $block['blockName'] ) || empty( $block['innerBlocks'] ) || empty( $block['innerContent'] ) ) {
+			return $block;
+		}
+
+		$open_index  = null;
+		$close_index = null;
+		foreach ( $block['innerContent'] as $idx => $chunk ) {
+			if ( is_string( $chunk ) && null === $open_index ) {
+				$open_index = $idx;
+			} elseif ( is_string( $chunk ) ) {
+				$close_index = $idx;
+			}
+		}
+
+		if ( null === $open_index || null === $close_index ) {
+			return $block;
+		}
+
+		$inner_serialized = '';
+		foreach ( $block['innerBlocks'] as $inner_block ) {
+			$inner_serialized .= serialize_block( $inner_block );
+		}
+
+		$open_tag  = $block['innerContent'][ $open_index ];
+		$close_tag = $block['innerContent'][ $close_index ];
+
+		$block['innerHTML']                = $open_tag . $inner_serialized . $close_tag;
+		$block['innerContent'][ $open_index ]  = $open_tag;
+		$block['innerContent'][ $close_index ] = $close_tag;
+
+		return $block;
+	}
+
+	/**
+	 * Build HTML attributes for a Greenshift element save() tag from block attrs.
+	 *
+	 * @param array<string, mixed> $attrs Block attributes.
+	 * @param string               $id    Block id (gsbp-*).
+	 * @return string HTML attribute string including leading space.
+	 */
+	private function get_greenshift_element_tag_attributes( $attrs, $id ) {
+		$parts = array();
+
+		$animation_attrs = trim( $this->get_greenshift_animation_attributes( $attrs ) );
+		if ( '' !== $animation_attrs ) {
+			$parts[] = ltrim( $animation_attrs );
+		}
+
+		if ( ! empty( $attrs['href'] ) ) {
+			$parts[] = 'href="' . esc_url( $attrs['href'] ) . '"';
+		}
+
+		if ( ! empty( $attrs['dynamicAttributes'] ) && is_array( $attrs['dynamicAttributes'] ) ) {
+			foreach ( $attrs['dynamicAttributes'] as $dynamic_attr ) {
+				if ( empty( $dynamic_attr['name'] ) || ! is_string( $dynamic_attr['name'] ) ) {
+					continue;
+				}
+				$name  = $dynamic_attr['name'];
+				$value = isset( $dynamic_attr['value'] ) ? (string) $dynamic_attr['value'] : '';
+				if ( '' === $value ) {
+					$parts[] = esc_attr( $name );
+				} else {
+					$parts[] = esc_attr( $name ) . '="' . esc_attr( $value ) . '"';
+				}
+			}
+		}
+
+		$class = $this->build_greenshift_element_class( $attrs, $id );
+		if ( '' !== $class ) {
+			$parts[] = 'class="' . esc_attr( $class ) . '"';
+		}
+
+		if ( 'img' === strtolower( (string) ( $attrs['tag'] ?? 'div' ) ) ) {
+			if ( ! empty( $attrs['originalWidth'] ) ) {
+				$parts[] = 'width="' . esc_attr( (string) $attrs['originalWidth'] ) . '"';
+			}
+			if ( ! empty( $attrs['originalHeight'] ) ) {
+				$parts[] = 'height="' . esc_attr( (string) $attrs['originalHeight'] ) . '"';
+			}
+			$parts[] = 'loading="lazy"';
+		}
+
+		return empty( $parts ) ? '' : ' ' . implode( ' ', $parts );
+	}
+
+	/**
+	 * Build Greenshift element class list to match editor save() output.
+	 *
+	 * @param array<string, mixed> $attrs Block attributes.
+	 * @param string               $id    Block id (gsbp-*).
+	 * @return string
+	 */
+	private function build_greenshift_element_class( $attrs, $id ) {
+		$classes = array();
+
+		if ( ! empty( $attrs['dynamicGClasses'] ) && is_array( $attrs['dynamicGClasses'] ) ) {
+			foreach ( $attrs['dynamicGClasses'] as $dynamic_class ) {
+				if ( ! empty( $dynamic_class['value'] ) && is_string( $dynamic_class['value'] ) ) {
+					$classes[] = $dynamic_class['value'];
+				}
+			}
+		}
+
+		if ( ! empty( $attrs['className'] ) && is_string( $attrs['className'] ) ) {
+			$classes[] = $attrs['className'];
+		}
+
+		if ( $id && $this->greenshift_element_needs_local_class( $attrs ) ) {
+			$classes[] = $id;
+		}
+
+		$classes = array_values( array_unique( array_filter( array_map( 'trim', $classes ) ) ) );
+
+		return implode( ' ', $classes );
+	}
+
+	/**
+	 * Whether Greenshift save() appends the local id class to the element tag.
+	 *
+	 * @param array<string, mixed> $attrs Block attributes.
+	 * @return bool
+	 */
+	private function greenshift_element_needs_local_class( $attrs ) {
+		if ( ! empty( $attrs['styleAttributes'] ) ) {
+			return true;
+		}
+		if ( ! empty( $attrs['enableScrollButtons'] ) ) {
+			return true;
+		}
+		if ( ! empty( $attrs['localStyles'] ) ) {
+			return true;
+		}
+		if ( ! empty( $attrs['animation'] ) && is_array( $attrs['animation'] ) ) {
+			return true;
+		}
+		if ( ! empty( $attrs['positionImage'] ) || ! empty( $attrs['vAlign'] ) || ! empty( $attrs['scale'] ) ) {
+			return true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Rebuild iconbox save() shell, including optional container link wrapper.
+	 *
+	 * @param array<string, mixed> $attrs Block attributes.
+	 * @param string               $id    Block id (gsbp-*).
+	 * @return string
+	 */
+	private function build_greenshift_iconbox_shell( $attrs, $id ) {
+		$outer   = '<div class="' . esc_attr( $this->greenshift_block_class( 'greenshift-blocks/iconbox', 'gspb_iconBox gspb_iconBox-id-' . $id ) ) . '" id="gspb_iconBox-id-' . esc_attr( $id ) . '">';
+		$wrapper = '<div class="gspb_iconBox__wrapper" style="display:inline-flex"></div>';
+		$link    = ! empty( $attrs['containerLink'] ) ? (string) $attrs['containerLink'] : '';
+
+		if ( '' === $link ) {
+			return $outer . $wrapper . '</div>';
+		}
+
+		$rel_parts = array( 'noopener' );
+		if ( ! empty( $attrs['linkNoFollow'] ) ) {
+			$rel_parts[] = 'nofollow';
+		}
+		if ( ! empty( $attrs['linkSponsored'] ) ) {
+			$rel_parts[] = 'sponsored';
+		}
+
+		$anchor = '<a class="gspb-containerlink" href="' . esc_url( $link ) . '"';
+		if ( ! empty( $attrs['linkNewWindow'] ) ) {
+			$anchor .= ' target="_blank"';
+		}
+		if ( ! empty( $attrs['linkTitle'] ) ) {
+			$anchor .= ' title="' . esc_attr( (string) $attrs['linkTitle'] ) . '"';
+		}
+		$anchor .= ' rel="' . esc_attr( implode( ' ', $rel_parts ) ) . '">';
+
+		return $outer . $anchor . $wrapper . '</a></div>';
+	}
+
+	/**
+	 * Rebuild minimal save() shell for Greenshift leaf blocks (iconbox, svgshape, etc.).
+	 *
+	 * @param array<string, mixed> $block Parsed block.
+	 * @return array<string, mixed>|null Updated block or null when unsupported.
+	 */
+	private function rebuild_greenshift_leaf_shell( $block ) {
+		if ( empty( $block['blockName'] ) || ! empty( $block['innerBlocks'] ) ) {
+			return null;
+		}
+
+		$attrs = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
+		$id    = ! empty( $attrs['id'] ) ? (string) $attrs['id'] : '';
+
+		if ( '' === $id ) {
+			return null;
+		}
+
+		if ( 'greenshift-blocks/text' === $block['blockName'] ) {
+			$text_id     = 'gspb_text-id-' . $id;
+			$content     = isset( $attrs['textContent'] ) ? (string) $attrs['textContent'] : '';
+			$anim_attrs  = $this->get_greenshift_animation_attributes( $attrs );
+			$html        = '<div id="' . esc_attr( $text_id ) . '" class="' . esc_attr( $this->greenshift_block_class( 'greenshift-blocks/text', 'gspb_text gspb_text-id-' . $id . ' ' ) ) . '"' . $anim_attrs . '>' . esc_html( $content ) . '</div>';
+
+			$block['innerHTML']    = $html;
+			$block['innerContent'] = array( $html );
+			return $block;
+		}
+
+		if ( 'greenshift-blocks/svgshape' === $block['blockName'] ) {
+			$existing_html = isset( $block['innerHTML'] ) ? $block['innerHTML'] : '';
+			$svg_markup    = $this->extract_greenshift_svg_markup( $existing_html );
+			$html          = '<div class="' . esc_attr( $this->greenshift_block_class( 'greenshift-blocks/svgshape', 'gspb_svgBox gspb_svgBox-id-' . $id ) ) . '" id="gspb_svgBox-id-' . esc_attr( $id ) . '">' . $svg_markup . '</div>';
+
+			$block['innerHTML']    = $html;
+			$block['innerContent'] = array( $html );
+			return $block;
+		}
+
+		if ( 'greenshift-blocks/iconbox' === $block['blockName'] ) {
+			$html                  = $this->build_greenshift_iconbox_shell( $attrs, $id );
+			$block['innerHTML']    = $html;
+			$block['innerContent'] = array( $html );
+			return $block;
+		}
+
+		$shells = array();
+
+		if ( 'greenshift-blocks/heading' === $block['blockName'] ) {
+			$heading_tag = ! empty( $attrs['headingTag'] ) ? strtolower( (string) $attrs['headingTag'] ) : 'h2';
+			$heading_id  = 'gspb_heading-id-' . $id;
+			$content     = isset( $attrs['headingContent'] ) ? (string) $attrs['headingContent'] : '';
+			$anim_attrs  = $this->get_greenshift_animation_attributes( $attrs );
+			$html        = '<' . $heading_tag . ' id="' . esc_attr( $heading_id ) . '" class="' . esc_attr( $this->greenshift_block_class( 'greenshift-blocks/heading', 'gspb_heading gspb_heading-id-' . $id . ' ' ) ) . '"' . $anim_attrs . '>' . esc_html( $content ) . '</' . $heading_tag . '>';
+
+			$block['innerHTML']    = $html;
+			$block['innerContent'] = array( $html );
+			return $block;
+		}
+
+		if ( 'greenshift-blocks/counter' === $block['blockName'] ) {
+			$start    = isset( $attrs['start'] ) ? (string) $attrs['start'] : '0';
+			$end      = isset( $attrs['end'] ) ? (string) $attrs['end'] : '100';
+			$duration = isset( $attrs['duration'] ) ? (string) $attrs['duration'] : '10';
+			$postfix  = isset( $attrs['postfix'] ) ? (string) $attrs['postfix'] : '';
+			$prefix   = isset( $attrs['prefix'] ) ? (string) $attrs['prefix'] : '';
+			$label    = isset( $attrs['label'] ) ? (string) $attrs['label'] : '';
+			$html     = '<div class="' . esc_attr( $this->greenshift_block_class( 'greenshift-blocks/counter', 'gs-counterwrap gspb_counter-id-' . $id ) ) . '"><div class="gs-counterdiv"><div class="gs-counter" data-start="' . esc_attr( $start ) . '" data-end="' . esc_attr( $end ) . '" data-duration="' . esc_attr( $duration ) . '"';
+			if ( '' !== $postfix ) {
+				$html .= ' data-postfix="' . esc_attr( $postfix ) . '"';
+			}
+			if ( '' !== $prefix ) {
+				$html .= ' data-prefix="' . esc_attr( $prefix ) . '"';
+			}
+			$html .= '>' . esc_html( $start ) . '</div>';
+			if ( '' !== $label ) {
+				$html .= '<div class="gs-counterlabel">' . esc_html( $label ) . '</div>';
+			}
+			$html .= '</div></div>';
+
+			$block['innerHTML']    = $html;
+			$block['innerContent'] = array( $html );
+			return $block;
+		}
+
+		if ( ! isset( $shells[ $block['blockName'] ] ) ) {
+			return null;
+		}
+
+		$html                  = $shells[ $block['blockName'] ];
+		$block['innerHTML']    = $html;
+		$block['innerContent'] = array( $html );
+
+		return $block;
 	}
 
 	/**
@@ -2424,8 +2924,20 @@ class SaykoAI_Starter_Sites_Import {
 			return false;
 		}
 
-		// Greenshift blocks store rendered output in attributes; WXR exports stale inner HTML.
+		// Element blocks are rebuilt to match save(); other Greenshift leaf blocks drop stale HTML.
+		if ( 'greenshift-blocks/element' === $block['blockName'] ) {
+			return false;
+		}
+
 		if ( 0 === strpos( $block['blockName'], 'greenshift-blocks/' ) ) {
+			if ( $this->greenshift_block_has_known_leaf_rebuild( $block['blockName'] ) ) {
+				return true;
+			}
+
+			if ( $this->greenshift_block_preserves_export_html( $block['blockName'] ) ) {
+				return false;
+			}
+
 			return true;
 		}
 
@@ -2439,6 +2951,266 @@ class SaykoAI_Starter_Sites_Import {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Greenshift leaf blocks rebuilt to minimal save() shells during import.
+	 *
+	 * @param string $block_name Block name.
+	 * @return bool
+	 */
+	private function greenshift_block_has_known_leaf_rebuild( $block_name ) {
+		return in_array(
+			$block_name,
+			array(
+				'greenshift-blocks/iconbox',
+				'greenshift-blocks/svgshape',
+				'greenshift-blocks/heading',
+				'greenshift-blocks/counter',
+				'greenshift-blocks/text',
+			),
+			true
+		);
+	}
+
+	/**
+	 * Greenshift leaf blocks whose save() output is built from attrs (keep WXR HTML).
+	 *
+	 * @param string $block_name Block name.
+	 * @return bool
+	 */
+	private function greenshift_block_preserves_export_html( $block_name ) {
+		return in_array(
+			$block_name,
+			array(
+				'greenshift-blocks/iconlist',
+				'greenshift-blocks/social-share',
+			),
+			true
+		);
+	}
+
+	/**
+	 * Extract the first SVG fragment from Greenshift block HTML.
+	 *
+	 * @param string $html Block inner HTML.
+	 * @return string
+	 */
+	private function extract_greenshift_svg_markup( $html ) {
+		if ( ! is_string( $html ) || '' === $html ) {
+			return '';
+		}
+
+		if ( ! preg_match( '/<svg\b[\s\S]*?<\/svg>/i', $html, $matches ) ) {
+			return '';
+		}
+
+		return $this->normalize_wxr_html_markup( $matches[0] );
+	}
+
+	/**
+	 * Merge save()-compatible attributes onto exported SVG markup.
+	 *
+	 * Keeps geometry/path content from export while applying editor class/animation attrs.
+	 *
+	 * @param string $svg_markup      Exported SVG element.
+	 * @param string $save_attributes Attribute string from save() (leading space included).
+	 * @return string
+	 */
+	private function merge_greenshift_svg_save_attributes( $svg_markup, $save_attributes ) {
+		if ( '' === $svg_markup || ! preg_match( '/^<svg\b([^>]*)>([\s\S]*)<\/svg>$/i', $svg_markup, $matches ) ) {
+			return $svg_markup;
+		}
+
+		$existing_attrs = $matches[1];
+		$inner          = $matches[2];
+		$preserve       = array(
+			'viewbox',
+			'width',
+			'height',
+			'xmlns',
+			'preserveaspectratio',
+			'fill',
+			'stroke',
+			'version',
+			'x',
+			'y',
+			'data-style',
+		);
+
+		$merged = '<svg' . $save_attributes;
+
+		if ( preg_match_all( '/\b([a-zA-Z_:][\w:.-]*)\s*=\s*(["\'])(.*?)\2/', $existing_attrs, $attr_matches, PREG_SET_ORDER ) ) {
+			foreach ( $attr_matches as $attr_match ) {
+				$name = strtolower( $attr_match[1] );
+				if ( 'class' === $name ) {
+					continue;
+				}
+				if ( in_array( $name, $preserve, true ) && false === stripos( $merged, $attr_match[1] . '=' ) ) {
+					$merged .= ' ' . $attr_match[1] . '="' . esc_attr( $attr_match[3] ) . '"';
+				}
+			}
+		}
+
+		return $merged . '>' . $inner . '</svg>';
+	}
+
+	/**
+	 * Drop pre-rendered inner HTML for dynamic blocks without a rebuild shell.
+	 *
+	 * @param array<string, mixed> $block Parsed block.
+	 * @return array<string, mixed>
+	 */
+	private function clear_dynamic_block_inner_html( $block ) {
+		$block['innerHTML']    = '';
+		$block['innerContent'] = array( '' );
+		return $block;
+	}
+
+	/**
+	 * Rebuild Greenshift wrapper blocks that contain inner blocks (accordion, etc.).
+	 *
+	 * @param array<string, mixed> $block Parsed block.
+	 * @return array<string, mixed>|null
+	 */
+	private function rebuild_greenshift_wrapper_block( $block ) {
+		if ( empty( $block['blockName'] ) || empty( $block['innerBlocks'] ) ) {
+			return null;
+		}
+
+		switch ( $block['blockName'] ) {
+			case 'greenshift-blocks/accordion':
+				return $this->rebuild_greenshift_accordion_block( $block );
+			case 'greenshift-blocks/accordionitem':
+				return $this->rebuild_greenshift_accordionitem_block( $block );
+			default:
+				return null;
+		}
+	}
+
+	/**
+	 * Re-serialize a Greenshift wrapper using save()-compatible open/close tags.
+	 *
+	 * @param array<string, mixed> $block Parsed block.
+	 * @param string               $open   Opening wrapper HTML.
+	 * @param string               $close  Closing wrapper HTML.
+	 * @return array<string, mixed>
+	 */
+	private function reserialize_greenshift_wrapper_block( $block, $open, $close ) {
+		$inner_serialized = '';
+		foreach ( $block['innerBlocks'] as $inner_block ) {
+			$inner_serialized .= serialize_block( $inner_block );
+		}
+
+		$block['innerHTML'] = $open . $inner_serialized . $close;
+
+		$inner_content = array( $open );
+		for ( $i = 0, $n = count( $block['innerBlocks'] ); $i < $n; $i++ ) {
+			$inner_content[] = null;
+		}
+		$inner_content[]       = $close;
+		$block['innerContent'] = $inner_content;
+
+		return $block;
+	}
+
+	/**
+	 * Rebuild accordion wrapper markup to match editor save() output.
+	 *
+	 * @param array<string, mixed> $block Parsed block.
+	 * @return array<string, mixed>|null
+	 */
+	private function rebuild_greenshift_accordion_block( $block ) {
+		$attrs = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
+		$id    = ! empty( $attrs['id'] ) ? (string) $attrs['id'] : '';
+
+		if ( '' === $id ) {
+			return null;
+		}
+
+		$classes = $this->greenshift_block_class( 'greenshift-blocks/accordion', 'gs-accordion gspb_accordion-id-' . $id );
+		if ( ! empty( $attrs['toggleone'] ) ) {
+			$classes .= ' togglelogic';
+		}
+
+		$open  = '<div class="' . esc_attr( $classes ) . '" id="gspb_accordion-id-' . esc_attr( $id ) . '">';
+		$close = '</div>';
+
+		return $this->reserialize_greenshift_wrapper_block( $block, $open, $close );
+	}
+
+	/**
+	 * Rebuild accordion item wrapper markup to match editor save() output.
+	 *
+	 * @param array<string, mixed> $block Parsed block.
+	 * @return array<string, mixed>|null
+	 */
+	private function rebuild_greenshift_accordionitem_block( $block ) {
+		$attrs = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
+		$id    = ! empty( $attrs['id'] ) ? (string) $attrs['id'] : '';
+
+		if ( '' === $id ) {
+			return null;
+		}
+
+		$title_tag = ! empty( $attrs['titleTag'] ) ? strtolower( (string) $attrs['titleTag'] ) : 'h4';
+		$title     = isset( $attrs['title'] ) ? (string) $attrs['title'] : '';
+		$state     = ! empty( $attrs['open'] ) ? 'gsopen' : 'gsclose';
+		$classes   = $this->greenshift_block_class(
+			'greenshift-blocks/accordionitem',
+			'gs-accordion-item gspb_accordionitem-' . $id . ' ' . $state
+		);
+
+		$icon_toggle = '<span class="iconfortoggle">';
+		if ( ! empty( $attrs['enableIcon'] ) ) {
+			$icon_toggle .= $this->build_greenshift_icon_save_markup( $attrs, 'iconBox_icon', 15 );
+		} else {
+			$icon_toggle .= '<span class="gs-iconbefore"></span><span class="gs-iconafter"></span>';
+		}
+		$icon_toggle .= '</span>';
+
+		$open  = '<div class="' . esc_attr( trim( $classes ) ) . '" id="gspb_accordionitem-' . esc_attr( $id ) . '">';
+		$open .= '<div class="gs-accordion-item__title">';
+		$open .= '<' . $title_tag . ' class="gs-accordion-item__heading">' . esc_html( $title ) . '</' . $title_tag . '>';
+		$open .= $icon_toggle;
+		$open .= '</div>';
+		$open .= '<div class="gs-accordion-item__content" id="gspb-accordion-item-content-' . esc_attr( $id ) . '">';
+		$open .= '<div class="gs-accordion-item__text">';
+		$close = '</div></div></div>';
+
+		return $this->reserialize_greenshift_wrapper_block( $block, $open, $close );
+	}
+
+	/**
+	 * Build minimal icon markup for Greenshift save() validation (font/svg/image attrs).
+	 *
+	 * @param array<string, mixed> $attrs          Block attributes.
+	 * @param string               $attribute_name Icon attribute key.
+	 * @param int                  $size           Default icon size.
+	 * @return string
+	 */
+	private function build_greenshift_icon_save_markup( $attrs, $attribute_name, $size = 15 ) {
+		if ( empty( $attrs[ $attribute_name ] ) || ! is_array( $attrs[ $attribute_name ] ) ) {
+			return '<span class="gs-iconbefore"></span><span class="gs-iconafter"></span>';
+		}
+
+		$icon_data = $attrs[ $attribute_name ];
+		$type      = ! empty( $icon_data['type'] ) ? (string) $icon_data['type'] : 'font';
+		$icon      = ! empty( $icon_data['icon'] ) && is_array( $icon_data['icon'] ) ? $icon_data['icon'] : array();
+
+		if ( 'image' === $type && ! empty( $icon['image']['url'] ) ) {
+			$alt = ! empty( $icon['image']['alt'] ) ? (string) $icon['image']['alt'] : '';
+			return '<img src="' . esc_url( $icon['image']['url'] ) . '" alt="' . esc_attr( $alt ) . '" />';
+		}
+
+		if ( ( 'svg' === $type || 'svgimage' === $type ) && ! empty( $icon['svg'] ) && is_string( $icon['svg'] ) ) {
+			$svg = $this->normalize_wxr_html_markup( $icon['svg'] );
+			if ( preg_match( '/<svg\b/i', $svg ) ) {
+				return $svg;
+			}
+		}
+
+		return '<span class="gs-iconbefore"></span><span class="gs-iconafter"></span>';
 	}
 
 	/**
@@ -2541,20 +3313,8 @@ class SaykoAI_Starter_Sites_Import {
 
 			$download_candidates = array_values( array_unique( array_filter( $download_candidates ) ) );
 
-			$this->debug_agent_log(
-				'class-starter-import.php:import_attachment',
-				'download candidates prepared',
-				array(
-					'relative_path' => $relative_path,
-					'images_base'   => $images_base,
-					'candidates'    => $download_candidates,
-				),
-				'H1'
-			);
-
 			$tmp_file   = false;
 			$last_error = null;
-			$used_url   = '';
 			foreach ( $download_candidates as $candidate_url ) {
 				if ( empty( $candidate_url ) ) {
 					continue;
@@ -2562,38 +3322,17 @@ class SaykoAI_Starter_Sites_Import {
 				$attempt = $this->download_demo_image_to_temp( $candidate_url );
 				if ( ! is_wp_error( $attempt ) ) {
 					$tmp_file = $attempt;
-					$used_url = $candidate_url;
 					break;
 				}
 				$last_error = $attempt;
 			}
 
 			if ( false === $tmp_file ) {
-				$this->debug_agent_log(
-					'class-starter-import.php:import_attachment',
-					'download failed for all candidates',
-					array(
-						'relative_path' => $relative_path,
-						'candidates'    => $download_candidates,
-						'error'         => ( $last_error instanceof WP_Error ) ? $last_error->get_error_message() : 'unknown',
-					),
-					'H5'
-				);
 				if ( $last_error instanceof WP_Error ) {
 					return $last_error;
 				}
 				return new WP_Error( 'download_failed', __( 'Could not download attachment.', 'saykoai' ) );
 			}
-
-			$this->debug_agent_log(
-				'class-starter-import.php:import_attachment',
-				'attachment downloaded',
-				array(
-					'relative_path' => $relative_path,
-					'used_url'      => $used_url,
-				),
-				'H5'
-			);
 		}
 
 		$sideload_name = ( '' !== $relative_path ) ? basename( $relative_path ) : basename( $attachment_url );
@@ -2645,17 +3384,23 @@ class SaykoAI_Starter_Sites_Import {
 		$attach_data = wp_generate_attachment_metadata( $attachment_id, $file['file'] );
 		wp_update_attachment_metadata( $attachment_id, $attach_data );
 
+		if ( ! empty( $attachment_url ) ) {
+			update_post_meta( $attachment_id, '_saykoai_demo_original_attachment_url', esc_url_raw( $attachment_url ) );
+		}
+
 		// Import attachment post meta
 		if ( isset( $wp_data->postmeta ) ) {
 			foreach ( $wp_data->postmeta as $meta ) {
 				$key = (string) $meta->meta_key;
-				$value = (string) $meta->meta_value;
-				
-				// Skip _wp_attached_file and _wp_attachment_metadata as they're auto-generated
 				if ( in_array( $key, array( '_wp_attached_file', '_wp_attachment_metadata' ), true ) ) {
 					continue;
 				}
-				
+				if ( in_array( $key, self::$wxr_skip_post_meta_keys, true ) ) {
+					continue;
+				}
+
+				$value = wp_unslash( (string) $meta->meta_value );
+				$value = maybe_unserialize( $value );
 				update_post_meta( $attachment_id, $key, $value );
 			}
 		}
@@ -2977,30 +3722,11 @@ class SaykoAI_Starter_Sites_Import {
 
 		if ( is_wp_error( $download_url ) ) {
 			$this->last_content_download_error = $download_url->get_error_message();
-			$this->debug_agent_log(
-				'class-starter-import.php:download_content_file',
-				'download URL resolve failed',
-				array(
-					'site_key' => $site_key,
-					'error'    => $this->last_content_download_error,
-				),
-				'H2'
-			);
 			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 				error_log( 'SaykoAI Import: ' . $this->last_content_download_error . ' (' . $site_key . ')' );
 			}
 			return false;
 		}
-
-		$this->debug_agent_log(
-			'class-starter-import.php:download_content_file',
-			'download URL resolved',
-			array(
-				'site_key'     => $site_key,
-				'download_url' => $download_url,
-			),
-			'H2'
-		);
 
 		if ( empty( $download_url ) ) {
 			$this->last_content_download_error = __( 'Could not resolve the demo content download URL.', 'saykoai' );
@@ -3052,17 +3778,6 @@ class SaykoAI_Starter_Sites_Import {
 			$this->last_content_download_error = __( 'Downloaded content file is empty.', 'saykoai' );
 			return false;
 		}
-
-		$this->debug_agent_log(
-			'class-starter-import.php:download_content_file',
-			'content downloaded',
-			array(
-				'site_key'    => $site_key,
-				'status_code' => (int) $status_code,
-				'body_length' => strlen( $body ),
-			),
-			'H4'
-		);
 
 		$saved_path = $this->save_to_imports_dir( $site_key . '.xml', $body, $import_dir );
 		if ( false === $saved_path ) {
@@ -3181,15 +3896,6 @@ class SaykoAI_Starter_Sites_Import {
 		self::$upload_dir_filter_active = false;
 
 		if ( empty( $result['error'] ) && ! empty( $result['file'] ) && file_exists( $result['file'] ) ) {
-			$this->debug_agent_log(
-				'class-starter-import.php:save_to_imports_dir',
-				'wp_upload_bits succeeded',
-				array(
-					'filename' => $filename,
-					'file'     => $result['file'],
-				),
-				'H1'
-			);
 			return $result['file'];
 		}
 
@@ -3197,38 +3903,10 @@ class SaykoAI_Starter_Sites_Import {
 			$this->last_content_download_error = $result['error'];
 		}
 
-		$this->debug_agent_log(
-			'class-starter-import.php:save_to_imports_dir',
-			'wp_upload_bits failed',
-			array(
-				'filename' => $filename,
-				'error'    => isset( $result['error'] ) ? $result['error'] : '',
-			),
-			'H1'
-		);
-
 		// Fallback when wp_upload_bits fails (permissions, filters, etc.).
 		if ( $this->write_import_file( $target_path, $body ) ) {
-			$this->debug_agent_log(
-				'class-starter-import.php:save_to_imports_dir',
-				'fallback write_import_file succeeded',
-				array(
-					'target_path' => $target_path,
-				),
-				'H3'
-			);
 			return $target_path;
 		}
-
-		$this->debug_agent_log(
-			'class-starter-import.php:save_to_imports_dir',
-			'fallback write_import_file failed',
-			array(
-				'target_path' => $target_path,
-				'last_error'  => $this->last_content_download_error,
-			),
-			'H3'
-		);
 
 		if ( empty( $this->last_content_download_error ) ) {
 			$this->last_content_download_error = __( 'Could not save the content file to uploads.', 'saykoai' );
@@ -3673,7 +4351,33 @@ class SaykoAI_Starter_Sites_Import {
 	 * @return void
 	 */
 	public function normalize_dynamic_blocks_public( $user_id ) {
-		$this->normalize_dynamic_blocks_in_imported_content( $user_id );
+		unset( $user_id );
+	}
+
+	/**
+	 * @param int $user_id User ID.
+	 * @return void
+	 */
+	public function backfill_attachment_urls_public( $user_id ) {
+		$this->backfill_attachment_urls( $user_id );
+	}
+
+	/**
+	 * @param int $user_id User ID.
+	 * @return void
+	 */
+	public function remap_featured_images_public( $user_id ) {
+		$this->remap_featured_images( $user_id );
+	}
+
+	/**
+	 * Prepare WXR content for import (public wrapper for WP_Importer hook).
+	 *
+	 * @param string $content Raw post content.
+	 * @return string
+	 */
+	public function prepare_wxr_post_content_public( $content ) {
+		return $this->prepare_wxr_post_content( $content );
 	}
 
 	/**
