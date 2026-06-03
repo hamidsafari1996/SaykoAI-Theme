@@ -6,6 +6,41 @@
  */
 
 /**
+ * Whether SaykoAI Engine is available.
+ *
+ * @return bool
+ */
+function saykoai_is_engine_active() {
+	return class_exists( '\SaykoAI\SaykoAIPlugin' ) || class_exists( '\SaykoAI\Engine\Meta\PostPageMeta' );
+}
+
+/**
+ * Whether the theme header should render (requires Engine for per-post meta).
+ *
+ * @return bool
+ */
+function saykoai_should_show_header() {
+	if ( class_exists( '\SaykoAI\Engine\Meta\PostPageMeta' ) ) {
+		return \SaykoAI\Engine\Meta\PostPageMeta::should_show_header();
+	}
+
+	return true;
+}
+
+/**
+ * Whether the theme footer should render (requires Engine for per-post meta).
+ *
+ * @return bool
+ */
+function saykoai_should_show_footer() {
+	if ( class_exists( '\SaykoAI\Engine\Meta\PostPageMeta' ) ) {
+		return \SaykoAI\Engine\Meta\PostPageMeta::should_show_footer();
+	}
+
+	return true;
+}
+
+/**
  * Adds custom classes to the array of body classes.
  *
  * @param array $classes Classes for the body element.
@@ -257,7 +292,7 @@ function saykoai_get_active_header_layout_id() {
 function saykoai_header() {
 
     // Disable header when post / page / layout-template meta asks to hide chrome (includes Gutenberg archives & 404 layout shells).
-    if ( ! \SaykoAI\Engine\Meta\PostPageMeta::should_show_header() ) {
+    if ( ! saykoai_should_show_header() ) {
         return;
     }
 
@@ -373,7 +408,7 @@ function saykoai_get_footer_template() {
  */
 function saykoai_footer() {
 
-    if ( ! \SaykoAI\Engine\Meta\PostPageMeta::should_show_footer() ) {
+    if ( ! saykoai_should_show_footer() ) {
         return;
     }
 

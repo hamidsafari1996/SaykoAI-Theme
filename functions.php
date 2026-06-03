@@ -84,6 +84,7 @@ new SaykoAI_Custom_Fonts();
 if ( is_admin() ) {
 	require SAYKOAI_PATH . '/inc/admin/class-saykoai-admin.php';
 	require SAYKOAI_PATH . '/inc/admin/class-saykoai-plugin-installer.php';
+	require SAYKOAI_PATH . '/inc/admin/starter-sites/class-starter-sites.php';
 }
 
 if ( defined( 'JETPACK__VERSION' ) ) {
