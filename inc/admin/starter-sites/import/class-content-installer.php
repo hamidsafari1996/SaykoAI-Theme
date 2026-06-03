@@ -191,9 +191,6 @@ class SaykoAI_Starter_Content_Installer {
 
 		// Run after Astra Sites (priority 99) to undo extra slashing on imported posts.
 		add_filter( 'wp_import_post_data_processed', array( $this, 'normalize_import_post_data' ), 100 );
-
-		// Run after Elementor Compatibility to keep _elementor_data stored correctly.
-		add_filter( 'wp_import_post_meta', array( $this, 'normalize_import_post_meta' ), 999, 2 );
 	}
 
 	/**
@@ -214,31 +211,6 @@ class SaykoAI_Starter_Content_Installer {
 		}
 
 		return $post;
-	}
-
-	/**
-	 * Ensure Elementor meta survives third-party import filters.
-	 *
-	 * @param array $meta    Post meta from WXR.
-	 * @param int   $post_id Imported post ID.
-	 * @return array
-	 */
-	public function normalize_import_post_meta( $meta, $post_id ) {
-		unset( $post_id );
-
-		if ( ! $this->starter_import_active || ! is_array( $meta ) ) {
-			return $meta;
-		}
-
-		foreach ( $meta as &$meta_item ) {
-			if ( isset( $meta_item['key'] ) && '_elementor_data' === $meta_item['key'] ) {
-				$meta_item['value'] = wp_slash( $meta_item['value'] );
-				break;
-			}
-		}
-		unset( $meta_item );
-
-		return $meta;
 	}
 
 	private function register_import_tracking_filters() {

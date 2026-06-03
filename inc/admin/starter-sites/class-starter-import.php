@@ -123,7 +123,7 @@ class SaykoAI_Starter_Import {
 			wp_send_json_error( array( 'message' => $package->get_error_message() ) );
 		}
 
-		if ( ! SaykoAI_Starter_Demo_Session::store_installing_demo( $package ) ) {
+		if ( ! SaykoAI_Starter_Demo_Session::store_installing_demo( $package, $slug, $name ) ) {
 			wp_send_json_error( array( 'message' => __( 'Could not store the demo package on the server.', 'saykoai' ) ) );
 		}
 
@@ -136,8 +136,6 @@ class SaykoAI_Starter_Import {
 				)
 			);
 		}
-
-		SaykoAI_Starter_Demo_Session::register_current_demo( $slug, $name ? $name : ( isset( $package['site_name'] ) ? $package['site_name'] : $slug ) );
 
 		wp_send_json_success(
 			array(

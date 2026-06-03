@@ -20,6 +20,11 @@ const BUILD_DIR = path.resolve(__dirname, 'inc/build');
 
 const entry = {
     'main': './assets/js/main.js',
+    'starter-sites': './assets/js/starter-sites.js',
+    'admin-plugin-installer': './assets/js/admin-plugin-installer.js',
+    'admin-dashboard': './assets/js/admin-dashboard.js',
+    'slider-control': './assets/js/slider-control.js',
+    'cursor': './assets/js/cursor.js',
     'navigation': './assets/js/navigation.js',
     'customizer-controls': './inc/src/customizer/controls/index.js',
     'customizer-preview': './inc/src/customizer/preview/preview.js',

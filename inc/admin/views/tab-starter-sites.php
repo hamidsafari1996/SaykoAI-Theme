@@ -64,9 +64,10 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 				$name    = $demo['name'];
 				$thumb   = $demo['screenshot'] ? $demo['screenshot'] : $placeholder;
 				$preview = $demo['preview_url'] ? $demo['preview_url'] : $demo['demo_url'];
-				$plugins = wp_json_encode( $demo['plugins'] );
+				$plugins     = wp_json_encode( $demo['plugins'] );
+				$is_installed = SaykoAI_Starter_Demo_Session::is_demo_installed( $slug );
 				?>
-				<li class="saykoai-starter-card group bg-white border border-gray-200 rounded-lg overflow-hidden transition-shadow hover:shadow-lg" data-slug="<?php echo esc_attr( $slug ); ?>" data-name="<?php echo esc_attr( $name ); ?>" data-plugins="<?php echo esc_attr( $plugins ); ?>" data-preview="<?php echo esc_url( $preview ); ?>">
+				<li class="saykoai-starter-card group bg-white border border-gray-200 rounded-lg overflow-hidden transition-shadow hover:shadow-lg" data-slug="<?php echo esc_attr( $slug ); ?>" data-name="<?php echo esc_attr( $name ); ?>" data-plugins="<?php echo esc_attr( $plugins ); ?>" data-preview="<?php echo esc_url( $preview ); ?>" data-installed="<?php echo esc_attr( $is_installed ? '1' : '0' ); ?>">
 					<div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
 						<img class="w-full h-full object-cover block" src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy" />
 						<div class="absolute inset-0 flex items-center justify-center gap-3 bg-slate-900/55 opacity-0 transition-opacity group-hover:opacity-100">
@@ -76,7 +77,7 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 								</a>
 							<?php endif; ?>
 							<button type="button" class="saykoai-starter-open-import <?php echo esc_attr( $starter_btn_primary ); ?>">
-								<?php esc_html_e( 'Import', 'saykoai' ); ?>
+								<?php echo esc_html( $is_installed ? __( 'Modify', 'saykoai' ) : __( 'Import', 'saykoai' ) ); ?>
 							</button>
 						</div>
 					</div>

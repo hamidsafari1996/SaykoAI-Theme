@@ -96,7 +96,7 @@ class SaykoAI_Admin {
 		// Enqueue admin dashboard script
 		wp_enqueue_script(
 			'saykoai-admin-dashboard',
-			get_theme_file_uri( '/assets/js/admin-dashboard.js' ),
+			get_theme_file_uri( '/inc/build/js/admin-dashboard.js' ),
 			array( 'jquery' ),
 			SAYKOAI_VERSION,
 			true
@@ -112,7 +112,7 @@ class SaykoAI_Admin {
 
 			wp_enqueue_script(
 				'saykoai-starter-sites',
-				get_theme_file_uri( '/assets/js/starter-sites.js' ),
+				get_theme_file_uri( '/inc/build/js/starter-sites.js' ),
 				array( 'jquery' ),
 				SAYKOAI_VERSION,
 				true
@@ -144,6 +144,7 @@ class SaykoAI_Admin {
 						'install'              => __( 'Install', 'saykoai' ),
 						'preview'              => __( 'Preview', 'saykoai' ),
 						'import'               => __( 'Import', 'saykoai' ),
+						'modify'               => __( 'Modify', 'saykoai' ),
 						'close'                => __( 'Close', 'saykoai' ),
 						'view_site'            => __( 'View Site', 'saykoai' ),
 						'retry'                => __( 'Try Again', 'saykoai' ),

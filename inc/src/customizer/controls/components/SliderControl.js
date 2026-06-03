@@ -563,7 +563,7 @@ const SliderControl = ({
                 </div>
                 
                 {hideLabel && (
-                    <div className="flex items-center ml-2 bg-white">
+                    <div className="flex items-center ml-2 bg-white border-[1px] border-gray-200 dark:bg-[#4d4e51] dark:border-[#7e7f82]">
                         <input
                             type="number"
                             value={currentValue}

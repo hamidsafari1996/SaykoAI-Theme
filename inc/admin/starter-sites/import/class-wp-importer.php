@@ -861,37 +861,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 			* @param int   $post_exists  Post ID, or 0 if post did not exist.
 			* @param array $post         The post array to be inserted.
 			*/
-			if ($post['post_type'] !== 'brizy-project') {
-				$post_exists = apply_filters( 'wp_import_existing_post', $post_exists, $post );
-			} else {
-				if (class_exists('Brizy_Editor_Project')) {
-					$currentProject        = Brizy_Editor_Project::get();
-					$currentProjectGlobals = $currentProject->getDecodedData();
-					$currentProjectPostId  = $currentProject->getWpPost()->ID;
-					$currentProjectStorage = Brizy_Editor_Storage_Project::instance( $currentProjectPostId );
-
-					$projectMeta = null;
-
-					foreach ( $post['postmeta'] as $meta ) {
-						if ( $meta['key'] == 'brizy-project' ) {
-							$projectMeta = maybe_unserialize( $meta['value'] );
-							break;
-						}
-					}
-
-					if ( $projectMeta && ! empty( $projectMeta['data'] ) ) {
-						// create project data backup
-						$data = $currentProjectStorage->get_storage();
-						update_post_meta( $currentProjectPostId, 'brizy-project-import-backup-' . md5( (string) time() ), $data );
-
-						// WXR stores Brizy project JSON already base64-encoded in meta data.
-						$currentProject->setData( $projectMeta['data'] );
-						$currentProject->saveStorage();
-
-						$post_exists = $currentProjectPostId;
-					}
-				}
-			}
+			$post_exists = apply_filters( 'wp_import_existing_post', $post_exists, $post );
 
 			if ( $post_exists && get_post_type( $post_exists ) == $post['post_type'] ) {
 				printf(

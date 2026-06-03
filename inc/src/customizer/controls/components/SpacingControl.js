@@ -387,7 +387,7 @@ const BaseSpacingControl = ({
                     />
                     <span className='text-[8px] text-gray-500 mt-1 uppercase font-medium'>Left</span>
                 </div>
-                <div className='flex justify-between items-center mb-2.5'>
+                <div className='flex justify-between items-center'>
                 <button 
                     type="button" 
                     className={`w-[30px] h-[30px] flex items-center justify-center link-button transition-colors bg-white border-r border-gray-200 dark:bg-[#4d4e51] dark:border-none dark:text-gray-300`}

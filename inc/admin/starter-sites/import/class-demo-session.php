@@ -104,7 +104,7 @@ class SaykoAI_Starter_Demo_Session {
 		return $dir;
 	}
 
-	public static function store_installing_demo( $demo ) {
+	public static function store_installing_demo( $demo, $slug = '', $name = '' ) {
 		if ( ! is_array( $demo ) ) {
 			return false;
 		}
@@ -117,6 +117,14 @@ class SaykoAI_Starter_Demo_Session {
 			'demo'     => wp_json_encode( $package_meta ),
 			'demo_url' => self::extract_demo_url( $demo ),
 		);
+
+		if ( $slug ) {
+			$storage['slug'] = sanitize_title( $slug );
+		}
+
+		if ( $name ) {
+			$storage['name'] = sanitize_text_field( $name );
+		}
 
 		$dir = self::get_storage_dir();
 
@@ -161,6 +169,41 @@ class SaykoAI_Starter_Demo_Session {
 				'time' => time(),
 			)
 		);
+	}
+
+	/**
+	 * Get the slug of the demo that was last installed successfully.
+	 *
+	 * @return array{slug: string, name: string}
+	 */
+	public static function get_current_demo() {
+		$data = get_option( self::OPTION_CURRENT, array() );
+
+		if ( ! is_array( $data ) || empty( $data['slug'] ) ) {
+			return array(
+				'slug' => '',
+				'name' => '',
+			);
+		}
+
+		return array(
+			'slug' => sanitize_title( $data['slug'] ),
+			'name' => isset( $data['name'] ) ? (string) $data['name'] : '',
+		);
+	}
+
+	/**
+	 * Whether a starter demo has been installed on this site.
+	 *
+	 * @param string $slug Demo slug.
+	 * @return bool
+	 */
+	public static function is_demo_installed( $slug ) {
+		if ( ! $slug ) {
+			return false;
+		}
+
+		return self::get_current_demo()['slug'] === sanitize_title( $slug );
 	}
 
 	public static function is_plugin_active_by_slug( $slug ) {

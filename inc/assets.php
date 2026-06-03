@@ -28,7 +28,7 @@ function saykoai_scripts() {
 
 	wp_enqueue_script(
 		'saykoai-cursor',
-		get_theme_file_uri( '/assets/js/cursor.js' ),
+		get_theme_file_uri( '/inc/build/js/cursor.js' ),
 		array(),
 		SAYKOAI_VERSION,
 		true

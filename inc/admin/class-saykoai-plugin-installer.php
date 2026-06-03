@@ -165,7 +165,7 @@ class SaykoAI_Plugin_Installer {
 		// Enqueue scripts
 		wp_enqueue_script(
 			'saykoai-plugin-installer',
-			get_parent_theme_file_uri( '/assets/js/admin-plugin-installer.js' ),
+			get_parent_theme_file_uri( '/inc/build/js/admin-plugin-installer.js' ),
 			array( 'jquery' ),
 			SAYKOAI_VERSION,
 			true
