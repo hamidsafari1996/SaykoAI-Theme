@@ -21,7 +21,6 @@ if ( ! class_exists( 'WP_Importer' ) ) {
 }
 
 // include WXR file parsers
-require_once dirname( __FILE__ ) . '/class-demo-session.php';
 require_once dirname( __FILE__ ) . '/class-parsers.php';
 
 if ( ! function_exists( 'wp_slash_strings_only' ) ) {
@@ -108,7 +107,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 	var $base_url = '';
 
 	/** Source demo site URL — used to resolve local uploads on Local WP. */
-	var $source_demo_url = '';
+	var $source_site_url = '';
 
 	// mappings from old information to new
 	var $processed_authors = array();
@@ -123,12 +122,6 @@ class SaykoAI_WP_Import extends WP_Importer {
 	var $fetch_attachments = false;
 	var $url_remap = array();
 	var $featured_images = array();
-
-	/** True while fetch_remote_file() is downloading demo media. */
-	var $fetching_remote_file = false;
-
-	/** Whether media-download HTTP filters have been registered. */
-	var $media_download_filters_registered = false;
 
 	/** When true, suppress HTML output and throw exceptions on fatal import errors. */
 	var $silent_mode = false;
@@ -208,7 +201,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				throw new \RuntimeException( $import_data->get_error_message() );
 			}
 
-			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai' ) . '</strong><br />';
+			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'demo-transfer' ) . '</strong><br />';
 			echo esc_html( $import_data->get_error_message() ) . '</p>';
 			$this->footer();
 			die();
@@ -247,8 +240,8 @@ class SaykoAI_WP_Import extends WP_Importer {
 	function import_start( $file ) {
 			/*
 		if ( ! is_file($file) ) {
-			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai' ) . '</strong><br />';
-			echo __( 'The file does not exist, please try again.', 'saykoai' ) . '</p>';
+			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'demo-transfer' ) . '</strong><br />';
+			echo __( 'The file does not exist, please try again.', 'demo-transfer' ) . '</p>';
 			$this->footer();
 			die();
 		}
@@ -261,7 +254,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				throw new \RuntimeException( $import_data->get_error_message() );
 			}
 
-			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai' ) . '</strong><br />';
+			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'demo-transfer' ) . '</strong><br />';
 			echo esc_html( $import_data->get_error_message() ) . '</p>';
 			$this->footer();
 			die();
@@ -297,8 +290,8 @@ class SaykoAI_WP_Import extends WP_Importer {
 		wp_defer_comment_counting( false );
 
 		if ( ! $this->silent_mode ) {
-			echo '<p>' . __( 'All done.', 'saykoai' ) . ' <a href="' . admin_url() . '">' . __( 'Have fun!', 'saykoai' ) . '</a>' . '</p>';
-			echo '<p>' . __( 'Remember to update the passwords and roles of imported users.', 'saykoai' ) . '</p>';
+			echo '<p>' . __( 'All done.', 'demo-transfer' ) . ' <a href="' . admin_url() . '">' . __( 'Have fun!', 'demo-transfer' ) . '</a>' . '</p>';
+			echo '<p>' . __( 'Remember to update the passwords and roles of imported users.', 'demo-transfer' ) . '</p>';
 		}
 
 		do_action( 'import_end' );
@@ -314,17 +307,17 @@ class SaykoAI_WP_Import extends WP_Importer {
 		$file = wp_import_handle_upload();
 
 		if (isset($file['error'])) {
-			echo '<p><strong>' . __('Sorry, there has been an error.', 'saykoai') . '</strong><br />';
+			echo '<p><strong>' . __('Sorry, there has been an error.', 'demo-transfer') . '</strong><br />';
 			echo esc_html($file['error']) . '</p>';
 			return false;
 		} else if (! file_exists($file['file'])) {
-			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai' ) . '</strong><br />';
+			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'demo-transfer' ) . '</strong><br />';
 
 			printf(
 				// translators: %s is the path to the WXR file.
 				__(
 					'The export file could not be found at <code>%s</code>. It is likely that this was caused by a permissions problem.',
-					'saykoai'
+					'demo-transfer'
 				),
 				esc_html($file['file'])
 			);
@@ -335,7 +328,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 		$this->id = (int) $file['id'];
 		$import_data = $this->parse($file['file']);
 		if (is_wp_error($import_data) ) {
-			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai' ) . '</strong><br />';
+			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'demo-transfer' ) . '</strong><br />';
 			echo esc_html( $import_data->get_error_message() ) . '</p>';
 			return false;
 		}
@@ -348,7 +341,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				// translators: %s is the WXR version number.
 				__(
 					'This WXR file (version %s) may not be supported by this version of the importer. Please consider updating.',
-					'saykoai'
+					'demo-transfer'
 				),
 				esc_html($import_data['version'])
 			);
@@ -381,7 +374,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 						// translators: %s is the author's display name.
 						__(
 							'Failed to import author %s. Their posts will be attributed to the current user.',
-							'saykoai'
+							'demo-transfer'
 						),
 						esc_html($post['post_author'])
 					);
@@ -410,18 +403,18 @@ class SaykoAI_WP_Import extends WP_Importer {
 ?>
 <form action="<?php echo admin_url( 'admin.php?import=wordpress&amp;step=2' ); ?>" method="post">
 	<?php wp_nonce_field( 'import-wordpress' ); ?>
-	<input type="hidden" name="import_id" value="<?php echo esc_attr( $this->id ); ?>" />
+	<input type="hidden" name="import_id" value="<?php echo $this->id; ?>" />
 
 <?php if ( ! empty( $this->authors ) ) : ?>
-	<h3><?php _e( 'Assign Authors', 'saykoai' ); ?></h3>
-	<p><?php _e( 'To make it simpler for you to edit and save the imported content, you may want to reassign the author of the imported item to an existing user of this site, such as your primary administrator account.', 'saykoai' ); ?></p>
+	<h3><?php _e( 'Assign Authors', 'demo-transfer' ); ?></h3>
+	<p><?php _e( 'To make it simpler for you to edit and save the imported content, you may want to reassign the author of the imported item to an existing user of this site, such as your primary administrator account.', 'demo-transfer' ); ?></p>
 <?php if ( $this->allow_create_users() ) : ?>
 	<p><?php
 		printf(
 			// translators: %s is the default user role.
 			__(
 				'If a new user is created by WordPress, a new password will be randomly generated and the new user&#8217;s role will be set as %s. Manually changing the new user&#8217;s details will be necessary.',
-				'saykoai'
+				'demo-transfer'
 			),
 			esc_html(get_option('default_role'))
 		);
@@ -435,14 +428,14 @@ class SaykoAI_WP_Import extends WP_Importer {
 <?php endif; ?>
 
 <?php if ( $this->allow_fetch_attachments() ) : ?>
-	<h3><?php _e( 'Import Attachments', 'saykoai' ); ?></h3>
+	<h3><?php _e( 'Import Attachments', 'demo-transfer' ); ?></h3>
 	<p>
 		<input type="checkbox" value="1" name="fetch_attachments" id="import-attachments" />
-		<label for="import-attachments"><?php _e( 'Download and import file attachments', 'saykoai' ); ?></label>
+		<label for="import-attachments"><?php _e( 'Download and import file attachments', 'demo-transfer' ); ?></label>
 	</p>
 <?php endif; ?>
 
-	<p class="submit"><input type="submit" class="button" value="<?php esc_attr_e( 'Submit', 'saykoai' ); ?>" /></p>
+	<p class="submit"><input type="submit" class="button" value="<?php esc_attr_e( 'Submit', 'demo-transfer' ); ?>" /></p>
 </form>
 <?php
 	}
@@ -455,7 +448,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 	 * @param array $author Author information, e.g. login, display name, email
 	 */
 	function author_select( $n, $author ) {
-		_e( 'Import author:', 'saykoai' );
+		_e( 'Import author:', 'demo-transfer' );
 		echo ' <strong>' . esc_html( $author['author_display_name'] );
 		if ( $this->version != '1.0' ) echo ' (' . esc_html( $author['author_login'] ) . ')';
 		echo '</strong><br />';
@@ -466,10 +459,10 @@ class SaykoAI_WP_Import extends WP_Importer {
 		$create_users = $this->allow_create_users();
 		if ( $create_users ) {
 			if ( $this->version != '1.0' ) {
-				_e( 'or create new user with login name:', 'saykoai' );
+				_e( 'or create new user with login name:', 'demo-transfer' );
 				$value = '';
 			} else {
-				_e( 'as a new user:', 'saykoai' );
+				_e( 'as a new user:', 'demo-transfer' );
 				$value = esc_attr( sanitize_user( $author['author_login'], true ) );
 			}
 
@@ -477,15 +470,15 @@ class SaykoAI_WP_Import extends WP_Importer {
 		}
 
 		if ( ! $create_users && $this->version == '1.0' ) {
-			_e( 'assign posts to an existing user:', 'saykoai' );
+			_e( 'assign posts to an existing user:', 'demo-transfer' );
 		} else {
-			_e( 'or assign posts to an existing user:', 'saykoai' );
+			_e( 'or assign posts to an existing user:', 'demo-transfer' );
 		}
 
 		wp_dropdown_users( array(
 			'name'            => "user_map[$n]",
 			'multi'           => true,
-			'show_option_all' => __( '- Select -', 'saykoai' ),
+			'show_option_all' => __( '- Select -', 'demo-transfer' ),
 			'show'            => 'display_name_with_login',
 		) );
 
@@ -542,7 +535,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 						// translators: %s is the author's display name.
 						__(
 							'Failed to create new user for %s. Their posts will be attributed to the current user.',
-							'saykoai'
+							'demo-transfer'
 						),
 						esc_html($this->authors[$old_login]['author_display_name'])
 					);
@@ -604,7 +597,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 			} else {
 				printf(
 					// translators: %s is the category slug.
-					__('Failed to import category %s', 'saykoai'),
+					__('Failed to import category %s', 'demo-transfer'),
 					esc_html($cat['category_nicename'])
 				);
 
@@ -657,7 +650,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 			} else {
 				printf(
 					// translators: %s is the tag name.
-					__('Failed to import post tag %s', 'saykoai'),
+					__('Failed to import post tag %s', 'demo-transfer'),
 					esc_html($tag['tag_name'])
 				);
 
@@ -711,9 +704,14 @@ class SaykoAI_WP_Import extends WP_Importer {
 			$description = isset( $term['term_description'] ) ? $term['term_description'] : '';
 			$termarr = array( 'slug' => $term['slug'], 'description' => $description, 'parent' => intval($parent) );
 
-			if ( ! taxonomy_exists( $term['term_taxonomy'] ) ) {
-				$object_types = $this->get_taxonomy_object_types( $term['term_taxonomy'] );
-				$this->ensure_import_taxonomy( $term['term_taxonomy'], $object_types );
+			if (! taxonomy_exists($term['term_taxonomy'])) {
+				$object_types = $this->get_taxonomy_object_types($term['term_taxonomy']);
+
+				if (empty($object_types)) {
+					$object_types = ['post'];
+				}
+
+				register_taxonomy($term['term_taxonomy'], $object_types);
 			}
 
 			$id = wp_insert_term( $term['term_name'], $term['term_taxonomy'], $termarr );
@@ -725,7 +723,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 					// translators: %1$s is the term taxonomy, %2$s is the term name.
 					__(
 						'Failed to import %1$s %2$s',
-						'saykoai'
+						'demo-transfer'
 					),
 					esc_html($term['term_taxonomy']),
 					esc_html($term['term_name'])
@@ -826,7 +824,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 
 			/*
 			if ( ! post_type_exists( $post['post_type'] ) ) {
-				printf( __( 'Failed to import &#8220;%s&#8221;: Invalid post type %s', 'saykoai' ),
+				printf( __( 'Failed to import &#8220;%s&#8221;: Invalid post type %s', 'demo-transfer' ),
 					esc_html($post['post_title']), esc_html($post['post_type']) );
 				echo '<br />';
 				do_action( 'wp_import_post_exists', $post );
@@ -861,14 +859,46 @@ class SaykoAI_WP_Import extends WP_Importer {
 			* @param int   $post_exists  Post ID, or 0 if post did not exist.
 			* @param array $post         The post array to be inserted.
 			*/
-			$post_exists = apply_filters( 'wp_import_existing_post', $post_exists, $post );
+			if ($post['post_type'] !== 'brizy-project') {
+				$post_exists = apply_filters( 'wp_import_existing_post', $post_exists, $post );
+			} else {
+				if (class_exists('Brizy_Editor_Project')) {
+					$currentProject        = Brizy_Editor_Project::get();
+					$currentProjectGlobals = $currentProject->getDecodedData();
+					$currentProjectPostId  = $currentProject->getWpPost()->ID;
+					$currentProjectStorage = Brizy_Editor_Storage_Project::instance( $currentProjectPostId );
+
+					$projectMeta = null;
+
+					foreach ( $post['postmeta'] as $meta ) {
+						if ( $meta['key'] == 'brizy-project' ) {
+							$projectMeta = maybe_unserialize( $meta['value'] );
+							break;
+						}
+					}
+
+					if ($projectMeta) {
+						$projectData = json_decode( base64_decode( $projectMeta['data'] ) );
+
+						// create project data backup
+						$data = $currentProjectStorage->get_storage();
+						update_post_meta( $currentProjectPostId, 'brizy-project-import-backup-' . md5( time() ), $data );
+						//---------------------------------------------------------
+
+						$currentProject->setDataAsJson( json_encode( $projectData ) );
+						$currentProject->saveStorage();
+
+						$post_exists = $currentProjectPostId;
+					}
+				}
+			}
 
 			if ( $post_exists && get_post_type( $post_exists ) == $post['post_type'] ) {
 				printf(
 					// translators: %1$s is the post type name, %2$s is the post title.
 					__(
 						'%1$s &#8220;%1$s&#8221; already exists.',
-						'saykoai'
+						'demo-transfer'
 					),
 					$post_type_object->labels->singular_name,
 					esc_html($post['post_title'])
@@ -960,7 +990,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 						// translators: %1$s is the post type name, %2$s is the post title.
 						__(
 							'Failed to import %1$s &#8220;%2$s&#8221;',
-							'saykoai'
+							'demo-transfer'
 						),
 						$post_type_object->labels->singular_name,
 						esc_html($post['post_title'])
@@ -1005,7 +1035,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 								// translators: %1$s is the taxonomy name, %2$s is the term name.
 								__(
 									'Failed to import %1$s %2$s',
-									'saykoai'
+									'demo-transfer'
 								),
 								esc_html($taxonomy),
 								esc_html($term['name'])
@@ -1153,7 +1183,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 		if (! $menu_slug) {
 			_e(
 				'Menu item skipped due to missing menu slug',
-				'saykoai'
+				'demo-transfer'
 			);
 
 			echo '<br />';
@@ -1167,7 +1197,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				// translators: %s is the menu slug.
 				__(
 					'Menu item skipped due to invalid menu slug: %s',
-					'saykoai'
+					'demo-transfer'
 				),
 				esc_html($menu_slug)
 			);
@@ -1258,9 +1288,9 @@ class SaykoAI_WP_Import extends WP_Importer {
 	function process_attachment( $post, $url ) {
 		if ( ! $this->fetch_attachments )
 			return new WP_Error( 'attachment_processing_error',
-				__( 'Fetching attachments is not enabled', 'saykoai' ) );
+				__( 'Fetching attachments is not enabled', 'demo-transfer' ) );
 
-		// if the URL is absolute, but does not contain address, then upload it assuming the WXR base URL
+		// if the URL is absolute, but does not contain address, then upload it assuming base_site_url
 		if ( preg_match( '|^/[\w\W]+$|', $url ) )
 			$url = rtrim( $this->base_url, '/' ) . $url;
 
@@ -1274,7 +1304,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 		if ( $info = wp_check_filetype( $upload['file'] ) )
 			$post['post_mime_type'] = $info['type'];
 		else
-			return new WP_Error( 'attachment_processing_error', __('Invalid file type', 'saykoai') );
+			return new WP_Error( 'attachment_processing_error', __('Invalid file type', 'demo-transfer') );
 
 		$post['guid'] = $upload['url'];
 
@@ -1308,8 +1338,10 @@ class SaykoAI_WP_Import extends WP_Importer {
 	function fetch_remote_file( $url, $post ) {
 		$url = html_entity_decode( trim( $url ), ENT_QUOTES, 'UTF-8' );
 
-		$this->register_media_download_filters();
-		$this->fetching_remote_file = true;
+		// Allow downloads from local/private hosts (e.g. .local sites in Local WP).
+		add_filter( 'https_ssl_verify', '__return_false' );
+		add_filter( 'http_request_reject_unsafe_urls', '__return_false', 999 );
+		add_filter( 'http_request_host_is_external', '__return_true', 999 );
 
 		$path     = wp_parse_url( $url, PHP_URL_PATH );
 		$file_name = $path ? basename( $path ) : basename( $url );
@@ -1321,7 +1353,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 		$upload = wp_upload_bits( $file_name, 0, '', $post['upload_date'] );
 
 		if ( $upload['error'] ) {
-			$this->fetching_remote_file = false;
+			$this->remove_media_download_filters();
 			return new WP_Error( 'upload_dir_error', $upload['error'] );
 		}
 
@@ -1351,26 +1383,26 @@ class SaykoAI_WP_Import extends WP_Importer {
 
 		if ( ! $downloaded ) {
 			@unlink( $upload['file'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-			$this->fetching_remote_file = false;
+			$this->remove_media_download_filters();
 
-			$error_message = __( 'Remote server did not respond', 'saykoai' );
+			$error_message = __( 'Remote server did not respond', 'demo-transfer' );
 
 			if ( is_wp_error( $remote_response ) ) {
 				$error_message = $remote_response->get_error_message();
 			} elseif ( $remote_response ) {
 				$error_message = sprintf(
 					/* translators: %d: HTTP status code */
-					__( 'Remote server returned HTTP %d', 'saykoai' ),
+					__( 'Remote server returned HTTP %d', 'demo-transfer' ),
 					(int) wp_remote_retrieve_response_code( $remote_response )
 				);
 			} elseif ( $local_file ) {
-				$error_message = __( 'Could not copy attachment from local uploads directory', 'saykoai' );
+				$error_message = __( 'Could not copy attachment from local uploads directory', 'demo-transfer' );
 			}
 
 			return new WP_Error( 'import_file_error', $error_message );
 		}
 
-		$this->fetching_remote_file = false;
+		$this->remove_media_download_filters();
 
 		$headers = is_wp_error( $remote_response ) ? [] : wp_remote_retrieve_headers( $remote_response );
 		$filesize = filesize( $upload['file'] );
@@ -1384,7 +1416,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 
 			return new WP_Error(
 				'import_file_error',
-				__( 'Remote file is incorrect size', 'saykoai' )
+				__( 'Remote file is incorrect size', 'demo-transfer' )
 			);
 		}
 
@@ -1393,7 +1425,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 
 			return new WP_Error(
 				'import_file_error',
-				__( 'Zero size file downloaded', 'saykoai' )
+				__( 'Zero size file downloaded', 'demo-transfer' )
 			);
 		}
 
@@ -1406,7 +1438,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				'import_file_error',
 				sprintf(
 					/* translators: %s: maximum file size */
-					__( 'Remote file is too large, limit is %s', 'saykoai' ),
+					__( 'Remote file is too large, limit is %s', 'demo-transfer' ),
 					size_format( $max_size )
 				)
 			);
@@ -1454,8 +1486,8 @@ class SaykoAI_WP_Import extends WP_Importer {
 
 		$sources = [];
 
-		if ( ! empty( $this->source_demo_url ) ) {
-			$sources[] = $this->source_demo_url;
+		if ( ! empty( $this->source_site_url ) ) {
+			$sources[] = $this->source_site_url;
 		}
 
 		if ( ! empty( $this->base_url ) ) {
@@ -1468,8 +1500,8 @@ class SaykoAI_WP_Import extends WP_Importer {
 			$sources[] = ( isset( $parsed['scheme'] ) ? $parsed['scheme'] : 'http' ) . '://' . $parsed['host'];
 		}
 
-		foreach ( array_unique( $sources ) as $demo_url ) {
-			$content_dir = $this->resolve_peer_site_content_dir( $demo_url );
+		foreach ( array_unique( $sources ) as $site_url ) {
+			$content_dir = $this->resolve_peer_site_content_dir( $site_url );
 
 			if ( ! $content_dir ) {
 				continue;
@@ -1488,11 +1520,11 @@ class SaykoAI_WP_Import extends WP_Importer {
 	/**
 	 * Map a site URL to its wp-content directory on Local WP sibling installs.
 	 *
-	 * @param string $demo_url Site home URL.
+	 * @param string $site_url Site home URL.
 	 * @return string|false
 	 */
-	function resolve_peer_site_content_dir( $demo_url ) {
-		$parsed = wp_parse_url( $demo_url );
+	function resolve_peer_site_content_dir( $site_url ) {
+		$parsed = wp_parse_url( $site_url );
 		$host   = isset( $parsed['host'] ) ? $parsed['host'] : '';
 
 		if ( ! $host ) {
@@ -1514,65 +1546,9 @@ class SaykoAI_WP_Import extends WP_Importer {
 		return false;
 	}
 
-	/**
-	 * Register HTTP filters scoped to demo media downloads.
-	 *
-	 * Filters stay registered but only take effect while $fetching_remote_file is true.
-	 */
-	function register_media_download_filters() {
-		if ( $this->media_download_filters_registered ) {
-			return;
-		}
-
-		add_filter( 'https_ssl_verify', array( $this, 'disable_ssl_verify_for_import' ) );
-		add_filter( 'http_request_reject_unsafe_urls', array( $this, 'allow_unsafe_urls_for_import' ), 999 );
-		add_filter( 'http_request_host_is_external', array( $this, 'allow_local_hosts_for_import' ), 999, 3 );
-
-		$this->media_download_filters_registered = true;
-	}
-
-	/**
-	 * Allow downloads from local/private hosts during demo import only.
-	 *
-	 * @param bool $reject Whether to reject the URL.
-	 * @return bool
-	 */
-	function allow_unsafe_urls_for_import( $reject ) {
-		if ( $this->fetching_remote_file ) {
-			return false;
-		}
-
-		return $reject;
-	}
-
-	/**
-	 * Treat local demo hosts as reachable during demo import only.
-	 *
-	 * @param bool   $is_external Whether the host is external.
-	 * @param string $host        Request host.
-	 * @param string $url         Request URL.
-	 * @return bool
-	 */
-	function allow_local_hosts_for_import( $is_external, $host = '', $url = '' ) {
-		if ( $this->fetching_remote_file ) {
-			return true;
-		}
-
-		return $is_external;
-	}
-
-	/**
-	 * Disable SSL verification during demo media download only.
-	 *
-	 * @param bool $verify Whether to verify SSL certificates.
-	 * @return bool
-	 */
-	function disable_ssl_verify_for_import( $verify ) {
-		if ( $this->fetching_remote_file ) {
-			return false;
-		}
-
-		return $verify;
+	function remove_media_download_filters() {
+		remove_filter( 'http_request_reject_unsafe_urls', '__return_false', 999 );
+		remove_filter( 'http_request_host_is_external', '__return_true', 999 );
 	}
 
 	/**
@@ -1664,7 +1640,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 	// Display import page title
 	function header() {
 		echo '<div class="wrap">';
-		echo '<h2>' . __( 'Import WordPress', 'saykoai' ) . '</h2>';
+		echo '<h2>' . __( 'Import WordPress', 'demo-transfer' ) . '</h2>';
 
 		$updates = get_plugin_updates();
 		$basename = plugin_basename(__FILE__);
@@ -1678,7 +1654,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				// translators: %s is the new version number.
 				__(
 					'A new version of this importer is available. Please update to version %s to ensure compatibility with newer export files.',
-					'saykoai'
+					'demo-transfer'
 				),
 				$update->update->new_version
 			);
@@ -1697,8 +1673,8 @@ class SaykoAI_WP_Import extends WP_Importer {
 	 */
 	function greet() {
 		echo '<div class="narrow">';
-		echo '<p>'.__( 'Howdy! Upload your WordPress eXtended RSS (WXR) file and we&#8217;ll import the posts, pages, comments, custom fields, categories, and tags into this site.', 'saykoai' ).'</p>';
-		echo '<p>'.__( 'Choose a WXR (.xml) file to upload, then click Upload file and import.', 'saykoai' ).'</p>';
+		echo '<p>'.__( 'Howdy! Upload your WordPress eXtended RSS (WXR) file and we&#8217;ll import the posts, pages, comments, custom fields, categories, and tags into this site.', 'demo-transfer' ).'</p>';
+		echo '<p>'.__( 'Choose a WXR (.xml) file to upload, then click Upload file and import.', 'demo-transfer' ).'</p>';
 		wp_import_upload_form( 'admin.php?import=wordpress&amp;step=1' );
 		echo '</div>';
 	}
@@ -1754,46 +1730,6 @@ class SaykoAI_WP_Import extends WP_Importer {
 	 */
 	function bump_request_timeout( $val ) {
 		return 60;
-	}
-
-	/**
-	 * Register a WXR taxonomy in memory so terms can be imported.
-	 *
-	 * Uses WP_Taxonomy directly instead of register_taxonomy(), which is
-	 * plugin territory and not allowed in themes during Theme Check review.
-	 *
-	 * @param string $taxonomy     Taxonomy slug from the WXR file.
-	 * @param array  $object_types Post types that use the taxonomy.
-	 * @return bool Whether the taxonomy is available for import.
-	 */
-	function ensure_import_taxonomy( $taxonomy, $object_types ) {
-		if ( taxonomy_exists( $taxonomy ) ) {
-			return true;
-		}
-
-		if ( empty( $object_types ) ) {
-			$object_types = array( 'post' );
-		}
-
-		global $wp_taxonomies;
-
-		if ( ! is_array( $wp_taxonomies ) ) {
-			$wp_taxonomies = array();
-		}
-
-		$taxonomy_object = new WP_Taxonomy(
-			$taxonomy,
-			$object_types,
-			array(
-				'label'  => $taxonomy,
-				'public' => false,
-			)
-		);
-
-		$wp_taxonomies[ $taxonomy ] = $taxonomy_object;
-		$taxonomy_object->add_hooks();
-
-		return taxonomy_exists( $taxonomy );
 	}
 
 	/**

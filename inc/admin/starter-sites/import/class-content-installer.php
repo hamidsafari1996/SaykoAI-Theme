@@ -13,9 +13,6 @@ class SaykoAI_Starter_Content_Installer {
 
 	private $content_started_at = 0;
 
-	/** True while this installer is running a starter-site content import. */
-	private $starter_import_active = false;
-
 	public static function handle_import() {
 		$installer = new self();
 		$installer->import();
@@ -33,8 +30,7 @@ class SaykoAI_Starter_Content_Installer {
 	}
 
 	private function run_import() {
-		$accept_header = filter_input( INPUT_SERVER, 'HTTP_ACCEPT', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
-		$accept_header = is_string( $accept_header ) ? sanitize_text_field( wp_unslash( $accept_header ) ) : '';
+		$accept_header = isset( $_SERVER['HTTP_ACCEPT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_ACCEPT'] ) ) : '';
 
 		if ( strpos( $accept_header, 'text/event-stream' ) === false ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid request. SSE Accept header required.', 'saykoai' ) ) );
@@ -44,7 +40,7 @@ class SaykoAI_Starter_Content_Installer {
 
 		add_filter( 'option_uploads_use_yearmonth_folders', '__return_true', 100 );
 
-		$this->register_conflicting_import_overrides();
+		$this->remove_conflicting_import_filters();
 		$this->register_import_tracking_filters();
 		$this->register_media_download_filters();
 
@@ -61,10 +57,10 @@ class SaykoAI_Starter_Content_Installer {
 		$wp_import              = new SaykoAI_WP_Import();
 		$wp_import->silent_mode = true;
 
-		if ( ! empty( $demo['demo_url'] ) ) {
-			$wp_import->source_demo_url = $demo['demo_url'];
-		} else {
-			$wp_import->source_demo_url = SaykoAI_Starter_Demo_Session::extract_demo_url( $demo );
+		if ( ! empty( $demo['site_url'] ) ) {
+			$wp_import->source_site_url = $demo['site_url'];
+		} elseif ( ! empty( $demo['demo']['site_url'] ) ) {
+			$wp_import->source_site_url = $demo['demo']['site_url'];
 		}
 
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
@@ -173,7 +169,7 @@ class SaykoAI_Starter_Content_Installer {
 			array(
 				'processed_posts' => $wp_import->processed_posts,
 				'processed_terms' => $wp_import->processed_terms,
-				'demo_url'        => SaykoAI_Starter_Demo_Session::extract_demo_url( $demo ),
+				'site_url'        => isset( $demo['site_url'] ) ? $demo['site_url'] : '',
 			)
 		);
 
@@ -186,34 +182,33 @@ class SaykoAI_Starter_Content_Installer {
 		);
 	}
 
-	private function register_conflicting_import_overrides() {
-		$this->starter_import_active = true;
-
-		// Run after Astra Sites (priority 99) to undo extra slashing on imported posts.
-		add_filter( 'wp_import_post_data_processed', array( $this, 'normalize_import_post_data' ), 100 );
-	}
-
-	/**
-	 * Prevent double-escaped post fields when Astra Sites is active.
-	 *
-	 * @param array $post Imported post data.
-	 * @return array
-	 */
-	public function normalize_import_post_data( $post ) {
-		if ( ! $this->starter_import_active || ! is_array( $post ) ) {
-			return $post;
+	private function remove_conflicting_import_filters() {
+		if ( class_exists( 'Astra_Sites' ) ) {
+			$astra_sites_instance = Astra_Sites::get_instance();
+			remove_filter( 'wp_import_post_data_processed', array( $astra_sites_instance, 'wp_slash_after_xml_import' ), 99 );
 		}
 
-		foreach ( array( 'post_title', 'post_content', 'post_excerpt', 'post_password' ) as $field ) {
-			if ( isset( $post[ $field ] ) && is_string( $post[ $field ] ) ) {
-				$post[ $field ] = wp_unslash( $post[ $field ] );
-			}
+		if ( class_exists( 'Elementor\Compatibility' ) ) {
+			remove_filter( 'wp_import_post_meta', array( 'Elementor\Compatibility', 'on_wp_import_post_meta' ) );
 		}
-
-		return $post;
 	}
 
 	private function register_import_tracking_filters() {
+		add_filter(
+			'wp_import_post_meta',
+			function ( $meta ) {
+				foreach ( $meta as &$m ) {
+					if ( '_elementor_data' === $m['key'] ) {
+						$m['value'] = wp_slash( $m['value'] );
+						break;
+					}
+				}
+				return $meta;
+			},
+			10,
+			1
+		);
+
 		add_action(
 			'saykoai_starter_wp_import_insert_term',
 			function ( $term_id ) {

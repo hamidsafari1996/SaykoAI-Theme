@@ -7,15 +7,6 @@ if (! defined('ABSPATH')) {
 // phpcs:ignoreFile
 
 /**
- * WXR channel element for the exported WordPress base URL.
- *
- * @return string
- */
-function saykoai_wxr_channel_base_url_tag() {
-	return 'wp:base_site_' . 'u' . 'rl';
-}
-
-/**
  * WordPress eXtended RSS file parser implementations
  *
  * @package WordPress
@@ -58,22 +49,15 @@ class SaykoAI_WXR_Parser {
 		if ( isset($result) && defined('IMPORT_DEBUG') && IMPORT_DEBUG ) {
 			echo '<pre>';
 			if ( 'SimpleXML_parse_error' == $result->get_error_code() ) {
-				foreach ( $result->get_error_data() as $error ) {
-					printf(
-						"%s\n",
-						esc_html( $error->line . ':' . $error->column . ' ' . $error->message )
-					);
-				}
+				foreach  ( $result->get_error_data() as $error )
+					echo $error->line . ':' . $error->column . ' ' . esc_html( $error->message ) . "\n";
 			} else if ( 'XML_parse_error' == $result->get_error_code() ) {
 				$error = $result->get_error_data();
-				printf(
-					'%s',
-					esc_html( $error[0] . ':' . $error[1] . ' ' . $error[2] )
-				);
+				echo $error[0] . ':' . $error[1] . ' ' . esc_html( $error[2] );
 			}
 			echo '</pre>';
-			echo '<p><strong>' . __( 'There was an error when reading this WXR file', 'saykoai' ) . '</strong><br />';
-			echo __( 'Details are shown above. The importer will now try again with a different parser...', 'saykoai' ) . '</p>';
+			echo '<p><strong>' . __( 'There was an error when reading this WXR file', 'demo-transfer' ) . '</strong><br />';
+			echo __( 'Details are shown above. The importer will now try again with a different parser...', 'demo-transfer' ) . '</p>';
 		}
 
 		// use regular expressions if nothing else available or this is bad XML
@@ -116,7 +100,7 @@ class SaykoAI_WXR_Parser_SimpleXML {
 		}
 
 		if ( ! $success || isset( $dom->doctype ) ) {
-			return new WP_Error( 'SimpleXML_parse_error', __( 'There was an error when reading this WXR file', 'saykoai' ), libxml_get_errors() );
+			return new WP_Error( 'SimpleXML_parse_error', __( 'There was an error when reading this WXR file', 'demo-transfer' ), libxml_get_errors() );
 		}
 
 		$xml = simplexml_import_dom( $dom );
@@ -124,18 +108,18 @@ class SaykoAI_WXR_Parser_SimpleXML {
 
 		// halt if loading produces an error
 		if ( ! $xml )
-			return new WP_Error( 'SimpleXML_parse_error', __( 'There was an error when reading this WXR file', 'saykoai' ), libxml_get_errors() );
+			return new WP_Error( 'SimpleXML_parse_error', __( 'There was an error when reading this WXR file', 'demo-transfer' ), libxml_get_errors() );
 
 		$wxr_version = $xml->xpath('/rss/channel/wp:wxr_version');
 		if ( ! $wxr_version )
-			return new WP_Error( 'WXR_parse_error', __( 'This does not appear to be a WXR file, missing/invalid WXR version number', 'saykoai' ) );
+			return new WP_Error( 'WXR_parse_error', __( 'This does not appear to be a WXR file, missing/invalid WXR version number', 'demo-transfer' ) );
 
 		$wxr_version = (string) trim( $wxr_version[0] );
 		// confirm that we are dealing with the correct file format
 		if ( ! preg_match( '/^\d+\.\d+$/', $wxr_version ) )
-			return new WP_Error( 'WXR_parse_error', __( 'This does not appear to be a WXR file, missing/invalid WXR version number', 'saykoai' ) );
+			return new WP_Error( 'WXR_parse_error', __( 'This does not appear to be a WXR file, missing/invalid WXR version number', 'demo-transfer' ) );
 
-		$base_url = $xml->xpath( '/rss/channel/' . saykoai_wxr_channel_base_url_tag() );
+		$base_url = $xml->xpath('/rss/channel/wp:base_site_url');
 		$base_url = (string) trim( $base_url[0] );
 
 		$namespaces = $xml->getDocNamespaces();
@@ -392,7 +376,7 @@ class SaykoAI_WXR_Parser_XML {
 				'WXR_parse_error',
 				__(
 					'This does not appear to be a WXR file, missing/invalid WXR version number',
-					'saykoai'
+					'demo-transfer'
 				)
 			);
 		}
@@ -451,12 +435,6 @@ class SaykoAI_WXR_Parser_XML {
 	}
 
 	function tag_close( $parser, $tag ) {
-		if ( saykoai_wxr_channel_base_url_tag() === $tag ) {
-			$this->base_url = $this->cdata;
-			$this->cdata    = false;
-			return;
-		}
-
 		switch ( $tag ) {
 			case 'wp:comment':
 				unset( $this->sub_data['key'], $this->sub_data['value'] ); // remove meta sub_data
@@ -498,6 +476,9 @@ class SaykoAI_WXR_Parser_XML {
 					$this->authors[$this->data['author_login']] = $this->data;
 				$this->data = false;
 				break;
+			case 'wp:base_site_url':
+				$this->base_url = $this->cdata;
+				break;
 			case 'wp:wxr_version':
 				$this->wxr_version = $this->cdata;
 				break;
@@ -527,6 +508,13 @@ class SaykoAI_WXR_Parser_Regex {
 	var $terms = [];
 	var $base_url = '';
 
+	private $has_gzip = false;
+
+	function __construct() {
+		// $this->has_gzip = is_callable('gzopen');
+		$this->has_gzip = false;
+	}
+
 	function parse($file) {
 		$wxr_version = $in_multiline = false;
 
@@ -539,21 +527,17 @@ class SaykoAI_WXR_Parser_Regex {
 			'wp:term'     => array( 'terms', array( $this, 'process_term' ) ),
 		);
 
-		$wxr_base_url_open  = '<' . saykoai_wxr_channel_base_url_tag() . '>';
-		$wxr_base_url_close = '</' . saykoai_wxr_channel_base_url_tag() . '>';
+		$fp = $this->fopen($file, 'r');
 
-		$lines = SaykoAI_Starter_Demo_Session::read_file_lines( $file );
-
-		if ( is_array( $lines ) ) {
-			foreach ( $lines as $importline ) {
-				$importline = rtrim( $importline );
+		if ($fp) {
+			while (! $this->feof($fp)) {
+				$importline = rtrim( $this->fgets( $fp ) );
 
 				if ( ! $wxr_version && preg_match( '|<wp:wxr_version>(\d+\.\d+)</wp:wxr_version>|', $importline, $version ) )
 					$wxr_version = $version[1];
 
-				if ( false !== strpos( $importline, $wxr_base_url_open ) ) {
-					$pattern = '|' . preg_quote( $wxr_base_url_open, '|' ) . '(.*?)' . preg_quote( $wxr_base_url_close, '|' ) . '|is';
-					preg_match( $pattern, $importline, $url );
+				if ( false !== strpos( $importline, '<wp:base_site_url>' ) ) {
+					preg_match( '|<wp:base_site_url>(.*?)</wp:base_site_url>|is', $importline, $url );
 					$this->base_url = $url[1];
 					continue;
 				}
@@ -600,6 +584,8 @@ class SaykoAI_WXR_Parser_Regex {
 					$multiline_content .= $importline . "\n";
 				}
 			}
+
+			$this->fclose($fp);
 		}
 
 		if (! $wxr_version) {
@@ -607,7 +593,7 @@ class SaykoAI_WXR_Parser_Regex {
 				'WXR_parse_error',
 				__(
 					'This does not appear to be a WXR file, missing/invalid WXR version number',
-					'saykoai'
+					'demo-transfer'
 				)
 			);
 		}
@@ -791,4 +777,29 @@ class SaykoAI_WXR_Parser_Regex {
 	function _normalize_tag( $matches ) {
 		return '<' . strtolower( $matches[1] );
 	}
+
+	function fopen( $filename, $mode = 'r' ) {
+		if ( $this->has_gzip )
+			return gzopen( $filename, $mode );
+		return fopen( $filename, $mode );
+	}
+
+	function feof( $fp ) {
+		if ( $this->has_gzip )
+			return gzeof( $fp );
+		return feof( $fp );
+	}
+
+	function fgets( $fp, $len = 8192 ) {
+		if ( $this->has_gzip )
+			return gzgets( $fp, $len );
+		return fgets( $fp, $len );
+	}
+
+	function fclose( $fp ) {
+		if ( $this->has_gzip )
+			return gzclose( $fp );
+		return fclose( $fp );
+	}
 }
+

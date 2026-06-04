@@ -63,7 +63,7 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 				$slug    = $demo['slug'];
 				$name    = $demo['name'];
 				$thumb   = $demo['screenshot'] ? $demo['screenshot'] : $placeholder;
-				$preview = $demo['preview_url'] ? $demo['preview_url'] : $demo['demo_url'];
+				$preview = $demo['preview_url'] ? $demo['preview_url'] : $demo['site_url'];
 				$plugins     = wp_json_encode( $demo['plugins'] );
 				$is_installed = SaykoAI_Starter_Demo_Session::is_demo_installed( $slug );
 				?>

@@ -173,7 +173,7 @@ class SaykoAI_Starter_API {
 			'plugins'     => $plugins,
 			'screenshot'  => isset( $demo['screenshot'] ) ? esc_url_raw( $demo['screenshot'] ) : '',
 			'preview_url' => isset( $demo['preview_url'] ) ? esc_url_raw( $demo['preview_url'] ) : '',
-			'demo_url'    => esc_url_raw( SaykoAI_Starter_Demo_Session::extract_demo_url( $demo ) ),
+			'site_url'    => isset( $demo['site_url'] ) ? esc_url_raw( $demo['site_url'] ) : '',
 		);
 	}
 }

@@ -31,46 +31,29 @@ class SaykoAI_Starter_Finish_Actions {
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 
-		self::register_installed_demo( $demo );
-
 		SaykoAI_Starter_Demo_Session::clear_installing_demo();
 
 		wp_send_json_success( array( 'home_url' => home_url( '/' ) ) );
 	}
 
-	private static function register_installed_demo( $demo ) {
-		$slug = isset( $demo['slug'] ) ? (string) $demo['slug'] : '';
-		$name = isset( $demo['name'] ) ? (string) $demo['name'] : '';
-
-		if ( ! $slug && ! empty( $demo['demo']['slug'] ) ) {
-			$slug = (string) $demo['demo']['slug'];
-		}
-
-		if ( ! $name && ! empty( $demo['demo']['site_name'] ) ) {
-			$name = (string) $demo['demo']['site_name'];
-		}
-
-		if ( ! $slug ) {
-			return;
-		}
-
-		SaykoAI_Starter_Demo_Session::register_current_demo( $slug, $name ? $name : $slug );
-	}
-
 	private static function replace_urls( $demo ) {
-		$source_url = SaykoAI_Starter_Demo_Session::extract_demo_url( $demo );
+		$source_url = isset( $demo['site_url'] ) ? $demo['site_url'] : '';
+
+		if ( empty( $source_url ) && ! empty( $demo['demo']['site_url'] ) ) {
+			$source_url = $demo['demo']['site_url'];
+		}
 
 		if ( empty( $source_url ) ) {
 			return;
 		}
 
 		$from = untrailingslashit( trim( $source_url ) );
-		$to   = untrailingslashit( home_url() );
+		$to   = untrailingslashit( get_site_url() );
 
 		global $wpdb;
 
 		$from_menu = trailingslashit( $source_url );
-		$to_menu   = trailingslashit( home_url() );
+		$to_menu   = trailingslashit( get_site_url() );
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$wpdb->query(

@@ -283,18 +283,23 @@ class SaykoAI_Starter_Plugins_Installer {
 			);
 		}
 
-		if ( ! function_exists( 'wp_upload_bits' ) ) {
+		if ( ! function_exists( 'wp_tempnam' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
 
-		$temp_name = sanitize_file_name( $slug ) . '-' . wp_generate_password( 12, false ) . '.zip';
-		$upload    = wp_upload_bits( $temp_name, null, $body );
+		$temp_file = wp_tempnam( $slug . '.zip' );
 
-		if ( ! empty( $upload['error'] ) || empty( $upload['file'] ) ) {
+		if ( ! $temp_file ) {
+			return new WP_Error( 'plugin_skipped', __( 'Could not create a temporary file for plugin installation.', 'saykoai' ) );
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		if ( false === file_put_contents( $temp_file, $body ) ) {
+			wp_delete_file( $temp_file );
 			return new WP_Error( 'plugin_skipped', __( 'Could not save the downloaded plugin package.', 'saykoai' ) );
 		}
 
-		return $upload['file'];
+		return $temp_file;
 	}
 
 	private function activate_plugin( $slug ) {
@@ -311,7 +316,7 @@ class SaykoAI_Starter_Plugins_Installer {
 			);
 		}
 
-		if ( SaykoAI_Starter_Demo_Session::is_plugin_file_active( $plugin_file ) ) {
+		if ( is_plugin_active( $plugin_file ) ) {
 			return true;
 		}
 
