@@ -6,6 +6,10 @@
 #   - push tags v* (e.g. v1.0.0): build and publish GitHub Release with ZIP
 #
 # Output: saykoai-{version}.zip with folder saykoai/ (ThemeForest / WordPress layout)
+#
+# Note: The SaykoAI admin dashboard (page=saykoai-dashboard) lives in the
+# saykoai-engine plugin, not in this theme. npm run build compiles front-end,
+# customizer, and editor assets only (see webpack.config.js).
 
 name: Build SaykoAI Theme
 
@@ -81,6 +85,7 @@ jobs:
       - name: Build theme assets
         run: |
           if [ -f package.json ] && node -e "const p=require('./package.json'); process.exit(p.scripts&&p.scripts.build?0:1)"; then
+            echo "Building front-end, customizer, and editor assets (admin dashboard is in saykoai-engine)…"
             npm run build
           else
             echo "No npm build script — skipping asset build"
@@ -157,6 +162,10 @@ jobs:
             echo "::error::inc/build/ is empty. Run npm run build before packaging."
             missing=1
           fi
+          if [ -d "$THEME/inc/admin" ]; then
+            echo "::error::inc/admin/ must not ship with the theme (admin dashboard moved to saykoai-engine)."
+            missing=1
+          fi
           exit $missing
 
       - name: Create ThemeForest ZIP archive
@@ -200,6 +209,7 @@ jobs:
             echo "| ZIP | \`${{ env.zip_name }}\` |"
             echo "| Theme slug | \`${{ env.THEME_SLUG }}\` |"
             echo "| PHP tests | ${{ steps.php-tests.outputs.ran == 'true' && 'ran' || 'skipped' }} |"
+            echo "| Admin dashboard | saykoai-engine plugin (not in theme ZIP) |"
             echo ""
             echo "### ThemeForest layout"
             echo "\`\`\`"

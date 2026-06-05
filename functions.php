@@ -76,16 +76,7 @@ require SAYKOAI_PATH . '/inc/customizer/live-preview/editor-styles.php';
 require SAYKOAI_PATH . '/inc/theme-json-palette.php';
 
 require SAYKOAI_PATH . '/inc/classes/class-saykoai-font-manager.php';
-require SAYKOAI_PATH . '/inc/admin/class-saykoai-custom-fonts.php';
 require SAYKOAI_PATH . '/inc/font-loading-config.php';
-
-new SaykoAI_Custom_Fonts();
-
-if ( is_admin() ) {
-	require SAYKOAI_PATH . '/inc/admin/class-saykoai-admin.php';
-	require SAYKOAI_PATH . '/inc/admin/class-saykoai-plugin-installer.php';
-	require SAYKOAI_PATH . '/inc/admin/starter-sites/class-starter-sites.php';
-}
 
 if ( defined( 'JETPACK__VERSION' ) ) {
 	require SAYKOAI_PATH . '/inc/jetpack.php';

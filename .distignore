@@ -88,6 +88,9 @@ coverage/
 *.spec.ts
 *.spec.tsx
 
+# Admin dashboard assets (provided by saykoai-engine plugin)
+assets/css/backend/
+
 # React / JS source (compiled output lives in inc/build/)
 inc/src/
 

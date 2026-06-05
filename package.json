@@ -51,16 +51,14 @@
     "webpack-cli": "^5.1.4"
   },
   "scripts": {
-    "build:admin-css": "npx tailwindcss -i assets/css/backend/admin.css -o assets/css/backend/admin-min.css --minify",
     "build:scss": "webpack --mode=production --env scss-only",
     "build:webpack": "webpack --mode=production",
     "build:styles": "npm run build:scss",
-    "build": "npm run build:admin-css && npm run build:webpack",
-    "watch:admin-css": "npx tailwindcss -i assets/css/backend/admin.css -o assets/css/backend/admin-min.css --watch --minify",
+    "build": "npm run build:webpack",
     "watch:scss": "webpack --mode=development --watch --env scss-only",
     "watch:webpack": "webpack --mode=development --watch",
     "watch:styles": "npm run watch:scss",
-    "watch": "concurrently \"npm run watch:admin-css\" \"npm run watch:webpack\"",
+    "watch": "npm run watch:webpack",
     "dev": "npm run watch",
     "lint:css": "wp-scripts lint-style 'assets/**/*.css'",
     "lint:js": "wp-scripts lint-js 'assets/js/*.js' 'js/*.js' 'src/**/*.js'",

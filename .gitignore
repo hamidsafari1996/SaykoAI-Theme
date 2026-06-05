@@ -18,9 +18,6 @@ dist-package/
 clean-saykoai/
 *.map
 
-# Minified assets produced by npm run build (regenerated in CI)
-assets/css/backend/admin-min.css
-
 # ============================================
 # Logs, temp, and databases
 # ============================================
