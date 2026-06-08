@@ -100,10 +100,12 @@ class SaykoAI_Font_Manager {
             $fonts[$name] = $name;
         }
         
-        // Add custom uploaded fonts
-        $custom_fonts = SaykoAI_Custom_Fonts::get_font_families();
-        if (!empty($custom_fonts)) {
-            $fonts = array_merge($fonts, $custom_fonts);
+        // Add custom uploaded fonts (provided by SaykoAI Engine when active).
+        if ( class_exists( 'SaykoAI_Custom_Fonts' ) ) {
+            $custom_fonts = SaykoAI_Custom_Fonts::get_font_families();
+            if ( ! empty( $custom_fonts ) ) {
+                $fonts = array_merge( $fonts, $custom_fonts );
+            }
         }
         
         return $fonts;

@@ -3,7 +3,6 @@ module.exports = {
   content: [
     './*.php',
     './template-parts/**/*.php',
-    './admin/**/*.php',
     './inc/**/*.php',
     './inc/src/customizer/controls/components/**/*.{js,jsx,ts,tsx}',
     './assets/js/**/*.js'

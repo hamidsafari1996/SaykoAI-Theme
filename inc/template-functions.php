@@ -8,10 +8,12 @@
 /**
  * Whether SaykoAI Engine is available.
  *
+ * Uses the plugin bootstrap class (Theme Check–compliant; do not use is_plugin_active() in themes).
+ *
  * @return bool
  */
 function saykoai_is_engine_active() {
-	return class_exists( '\SaykoAI\SaykoAIPlugin' ) || class_exists( '\SaykoAI\Engine\Meta\PostPageMeta' );
+	return class_exists( '\SaykoAI\Engine\Bootstrap' );
 }
 
 /**

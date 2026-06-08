@@ -19,6 +19,7 @@ const sassLoaderOptions = {
 const BUILD_DIR = path.resolve(__dirname, 'inc/build');
 
 const entry = {
+    'admin-plugin-installer': './assets/js/admin-plugin-installer.js',
     'main': './assets/js/main.js',
     'slider-control': './assets/js/slider-control.js',
     'cursor': './assets/js/cursor.js',

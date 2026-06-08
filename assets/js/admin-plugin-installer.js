@@ -1,0 +1,199 @@
+/**
+ * SaykoAI Engine plugin installer (wp-admin notice).
+ */
+( function ( $ ) {
+	'use strict';
+
+	$( document ).ready( function () {
+		var $notice = $( '#saykoai-engine-notice' );
+
+		if ( ! $notice.length ) {
+			return;
+		}
+
+		$notice.on(
+			'click',
+			'.saykoai-install-engine, .saykoai-activate-engine',
+			function ( e ) {
+				e.preventDefault();
+
+				var $button = $( this );
+				var $buttonText = $button.find( '.button-text' );
+				var $buttonSpinner = $button.find( '.button-spinner' );
+				var action = $button.data( 'action' );
+				var originalText = $buttonText.text();
+
+				$button.prop( 'disabled', true );
+				var loadingText =
+					action === 'install'
+						? saykoaiPluginInstaller.i18n.installing
+						: saykoaiPluginInstaller.i18n.activating;
+				$buttonText.text( loadingText ).show();
+				$buttonSpinner.show();
+
+				if ( action === 'install' ) {
+					installPlugin(
+						$button,
+						$buttonText,
+						$buttonSpinner,
+						originalText
+					);
+				} else if ( action === 'activate' ) {
+					activatePlugin(
+						$button,
+						$buttonText,
+						$buttonSpinner,
+						originalText
+					);
+				}
+			}
+		);
+
+		$notice.on(
+			'click',
+			'.saykoai-dismiss-notice, .notice-dismiss',
+			function ( e ) {
+				e.preventDefault();
+
+				$.ajax( {
+					url: saykoaiPluginInstaller.ajax_url,
+					type: 'POST',
+					data: {
+						action: 'saykoai_dismiss_engine_notice',
+						nonce: saykoaiPluginInstaller.nonce,
+					},
+					success: function () {
+						$notice.fadeOut( 300, function () {
+							$( this ).remove();
+						} );
+					},
+				} );
+			}
+		);
+
+		function installPlugin(
+			$button,
+			$buttonText,
+			$buttonSpinner,
+			originalText
+		) {
+			$.ajax( {
+				url: saykoaiPluginInstaller.ajax_url,
+				type: 'POST',
+				data: {
+					action: 'saykoai_install_engine_plugin',
+					nonce: saykoaiPluginInstaller.nonce,
+				},
+				success: function ( response ) {
+					if ( response.success ) {
+						if ( response.data && response.data.installed ) {
+							$button
+								.removeClass( 'saykoai-install-engine' )
+								.addClass( 'saykoai-activate-engine' );
+							$button.data( 'action', 'activate' );
+							$buttonText
+								.text( saykoaiPluginInstaller.i18n.activating )
+								.show();
+
+							activatePlugin(
+								$button,
+								$buttonText,
+								$buttonSpinner,
+								originalText
+							);
+						} else {
+							reloadPage();
+						}
+					} else {
+						showError(
+							$button,
+							$buttonText,
+							$buttonSpinner,
+							originalText,
+							response.data && response.data.message
+								? response.data.message
+								: saykoaiPluginInstaller.i18n.error_install
+						);
+					}
+				},
+				error: function () {
+					showError(
+						$button,
+						$buttonText,
+						$buttonSpinner,
+						originalText,
+						saykoaiPluginInstaller.i18n.error_install
+					);
+				},
+			} );
+		}
+
+		function activatePlugin(
+			$button,
+			$buttonText,
+			$buttonSpinner,
+			originalText
+		) {
+			$.ajax( {
+				url: saykoaiPluginInstaller.ajax_url,
+				type: 'POST',
+				data: {
+					action: 'saykoai_activate_engine_plugin',
+					nonce: saykoaiPluginInstaller.nonce,
+				},
+				success: function ( response ) {
+					if ( response.success ) {
+						reloadPage();
+					} else {
+						showError(
+							$button,
+							$buttonText,
+							$buttonSpinner,
+							originalText,
+							response.data && response.data.message
+								? response.data.message
+								: saykoaiPluginInstaller.i18n.error_activate
+						);
+					}
+				},
+				error: function () {
+					showError(
+						$button,
+						$buttonText,
+						$buttonSpinner,
+						originalText,
+						saykoaiPluginInstaller.i18n.error_activate
+					);
+				},
+			} );
+		}
+
+		function reloadPage() {
+			window.location.reload();
+		}
+
+		function showError(
+			$button,
+			$buttonText,
+			$buttonSpinner,
+			originalText,
+			message
+		) {
+			$buttonText.text( originalText ).show();
+			$buttonSpinner.hide();
+			$button.prop( 'disabled', false );
+
+			var $errorMsg = $(
+				'<p class="error-message saykoai-notice-error-message"></p>'
+			).text( message );
+			$button.closest( '.notice' ).find( '.error-message' ).remove();
+			$button.closest( 'div' ).after( $errorMsg );
+
+			setTimeout( function () {
+				$errorMsg.fadeOut( 300, function () {
+					$( this ).remove();
+				} );
+			}, 5000 );
+		}
+	} );
+} )( jQuery );

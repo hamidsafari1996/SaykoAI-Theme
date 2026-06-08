@@ -64,950 +64,62 @@ msgstr ""
 msgid "Back to top"
 msgstr ""
 
-#: inc/admin/class-saykoai-admin.php:50
-msgid "SaykoAI Dashboard"
-msgstr ""
-
 #. Theme Name of the plugin/theme
 #. Author of the plugin/theme
-#: inc/admin/class-saykoai-admin.php:51
-#: inc/admin/class-saykoai-plugin-installer.php:122
-msgid "SaykoAI"
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:65 inc/admin/class-saykoai-admin.php:66
-msgid "Dashboard"
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:113
-#: inc/admin/views/tab-starter-sites.php:412
-msgid "Importing..."
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:114
-#: inc/admin/class-saykoai-plugin-installer.php:176
-#: inc/admin/views/tab-starter-sites.php:319
-#: inc/admin/views/tab-starter-sites.php:413
-#: inc/admin/views/tab-starter-sites.php:439
-#: inc/admin/views/tab-starter-sites.php:629
-msgid "Installing..."
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:115
-#: inc/admin/class-saykoai-plugin-installer.php:177
-#: inc/admin/views/tab-starter-sites.php:414
-msgid "Activating..."
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:116
-#: inc/admin/views/tab-starter-sites.php:415
-msgid "Import complete!"
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:117
-#: inc/admin/views/tab-starter-sites.php:416
-msgid "Import failed. Please try again."
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:118
-#: inc/admin/class-saykoai-plugin-installer.php:179
-#: inc/admin/views/tab-starter-sites.php:417
-msgid "An error occurred. Please try again."
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:128
-msgid "Unauthorized"
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:139
-msgid "Invalid option"
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:161
-msgid "Home"
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:162
-msgid "Starter Sites"
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:163 inc/admin/views/tab-extensions.php:20
-msgid "Extensions"
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:164
-msgid "Useful Plugins"
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:165
-msgid "Changelog"
-msgstr ""
-
-#: inc/admin/class-saykoai-admin.php:198
-msgid ""
-"The most innovative, intuitive and lightning fast WordPress theme. Build "
-"your next web project visually, in no time."
-msgstr ""
-
 #. translators: %s: tab name
-#: inc/admin/class-saykoai-admin.php:254
 #, php-format
 msgid "View file for \"%s\" tab not found."
 msgstr ""
 
-#: inc/admin/class-saykoai-plugin-installer.php:115
-msgid "Activate SaykoAI Engine"
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:115
-msgid "Install & Activate SaykoAI Engine"
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:125
-msgid "Thanks for installing SaykoAI, you rock!"
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:127
-msgid "We strongly recommend you to activate the SaykoAI Engine plugin."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:128
-msgid ""
-"This way you will have access to custom extensions, demo templates and many "
-"other awesome features."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:137
-msgid "Why you need SaykoAI Engine?"
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:142
-msgid "Dismiss this notice."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:178
-msgid "Plugin installed and activated successfully!"
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:180
-msgid "Failed to install plugin. Please try again."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:181
-msgid "Failed to activate plugin. Please try again."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:309
-msgid "You do not have permission to install plugins."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:314
-#: inc/admin/class-saykoai-plugin-installer.php:398
-#: inc/admin/class-saykoai-plugin-installer.php:435
 #: inc/customizer/options/general/manage-options.php:42
 #: inc/customizer/options/general/manage-options.php:75
 #: inc/customizer/options/general/manage-options.php:107
 msgid "Security check failed."
 msgstr ""
 
-#: inc/admin/class-saykoai-plugin-installer.php:319
-msgid "Plugin is already installed."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:328
-msgid "Plugin found locally."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:365
-msgid ""
-"The SaykoAI Engine plugin is not available for automatic installation. "
-"Please install it manually from the plugins directory."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:378
-msgid "Installation failed."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:384
-msgid "Plugin installed successfully."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:393
-msgid "You do not have permission to activate plugins."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:403
-msgid "Plugin is not installed."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:408
-msgid "Plugin is already activated."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:426
-msgid "Plugin activated successfully."
-msgstr ""
-
-#: inc/admin/class-saykoai-plugin-installer.php:439
-msgid "Notice dismissed."
-msgstr ""
-
-#: inc/admin/views/extensions/sections/section-typography-extensions.php:23
-msgid "Typography Extensions"
-msgstr ""
-
-#: inc/admin/views/extensions/sections/section-typography-extensions.php:24
-msgid ""
-"Enable additional locally hosted fonts to appear in the Customizer "
-"typography options. All fonts are served locally from the theme and do not "
-"make external requests."
-msgstr ""
-
-#: inc/admin/views/extensions/sections/section-typography-extensions.php:40
-msgid ""
-"After enabling this option, please refresh the Customizer to load the "
-"extended font list. Font files must exist under assets/fonts/<font-slug>/."
-msgstr ""
-
-#: inc/admin/views/extensions/sections/section-typography-extensions.php:48
-#: inc/admin/views/tab-home.php:32 inc/admin/views/tab-home.php:50
-#: inc/admin/views/tab-home.php:68 inc/admin/views/tab-home.php:86
-#: inc/admin/views/tab-home.php:104 inc/admin/views/tab-home.php:122
-#: inc/admin/views/tab-home.php:140 inc/admin/views/tab-home.php:158
-msgid "Documentation"
-msgstr ""
-
-#: inc/admin/views/extensions/sections/section-typography-extensions.php:55
-#: inc/admin/views/tab-home.php:36 inc/admin/views/tab-home.php:54
-#: inc/admin/views/tab-home.php:72 inc/admin/views/tab-home.php:90
-#: inc/admin/views/tab-home.php:108 inc/admin/views/tab-home.php:126
-#: inc/admin/views/tab-home.php:144 inc/admin/views/tab-home.php:162
-#: inc/admin/views/tab-starter-sites.php:346
-msgid "Customize"
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-api.php:147
-msgid "Site key is required."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-api.php:260
-msgid "Download URL not found for this file type."
-msgstr ""
-
 #. translators: %d: HTTP status code
-#: inc/admin/views/starter-site/class-starter-api.php:363
 #, php-format
 msgid "API request failed with status code %d."
 msgstr ""
 
-#: inc/admin/views/starter-site/class-starter-api.php:376
-msgid "Failed to decode API response."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-card.php:137
-#: inc/admin/views/tab-starter-sites.php:198
-msgid "Popular"
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-card.php:179
-#: inc/admin/views/tab-starter-sites.php:213
-msgid "Preview"
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-card.php:196
-#: inc/admin/views/tab-starter-sites.php:233
-msgid "Import"
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:231
-#: inc/admin/views/starter-site/class-starter-import.php:296
-#: inc/admin/views/starter-site/class-starter-import.php:1591
-msgid "Security check failed. Please refresh the page and try again."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:235
-#: inc/admin/views/starter-site/class-starter-import.php:1471
-#: inc/admin/views/starter-site/class-starter-import.php:1501
-#: inc/admin/views/starter-site/class-starter-import.php:1527
-#: inc/admin/views/starter-site/class-starter-import.php:1553
-#: inc/admin/views/starter-site/class-starter-import.php:1572
-#: inc/admin/views/starter-site/class-starter-import.php:1595
 #: inc/customizer/options/general/manage-options.php:38
 #: inc/customizer/options/general/manage-options.php:71
 #: inc/customizer/options/general/manage-options.php:103
 msgid "Permission denied."
 msgstr ""
 
-#: inc/admin/views/starter-site/class-starter-import.php:244
-#: inc/admin/views/starter-site/class-starter-import.php:1507
-#: inc/admin/views/starter-site/class-starter-import.php:1533
-#: inc/admin/views/starter-site/class-starter-import.php:1601
-msgid "Invalid site key."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:283
-msgid "Import started."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:300
-msgid "Permission denied. You need manage_options capability."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:306
-msgid ""
-"Permission denied. You need install_plugins capability to install plugins."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:312
-#: inc/admin/views/starter-site/class-starter-import.php:405
-msgid "Invalid step."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:320
-msgid "Import session expired. Please start again."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:364
-msgid "Step completed."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:391
-msgid "Content import skipped."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:397
-msgid "Options import skipped."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:420
-msgid "No plugins to install."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:470
 #, php-format
 msgid "XML file not found for site: %s. Please ensure the content file exists."
 msgstr ""
 
-#: inc/admin/views/starter-site/class-starter-import.php:500
-msgid "No options file found. Skipping options import."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:545
-msgid "Import completed successfully."
-msgstr ""
-
 #. translators: %1$s: plugin slug, %2$s: error message
-#: inc/admin/views/starter-site/class-starter-import.php:600
 #, php-format
 msgid "Failed to get plugin information for %1$s: %2$s"
 msgstr ""
 
 #. translators: %s: plugin slug
-#: inc/admin/views/starter-site/class-starter-import.php:612
 #, php-format
 msgid "No download link found for plugin %s"
 msgstr ""
 
 #. translators: %1$s: plugin slug, %2$s: error message
-#: inc/admin/views/starter-site/class-starter-import.php:628
 #, php-format
 msgid "Failed to install plugin %1$s: %2$s"
 msgstr ""
 
 #. translators: %s: plugin slug
-#: inc/admin/views/starter-site/class-starter-import.php:640
 #, php-format
 msgid "Plugin installation failed for %s. Please check file permissions."
 msgstr ""
 
-#: inc/admin/views/starter-site/class-starter-import.php:710
-#: inc/admin/views/starter-site/class-starter-import.php:1175
-msgid "Failed to read XML file."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:718
-#: inc/admin/views/starter-site/class-starter-import.php:1184
-msgid "Invalid XML format."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:725
-msgid "No content items found in XML file."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:767
 #, php-format
 msgid ""
 "Skipped %d additional attachments to prevent timeout. Images will use "
 "original URLs."
 msgstr ""
 
-#: inc/admin/views/starter-site/class-starter-import.php:867
-msgid "Content imported successfully."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:870
 #, php-format
 msgid "Note: %d attachment(s) could not be imported."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:902
-msgid "No attachment URL found."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:996
-#: inc/admin/views/starter-site/class-starter-import.php:1207
-msgid "Failed to read options file."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:1008
-msgid "Invalid JSON format in options file."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:1014
-msgid "Invalid theme modifications data."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:1070
-msgid "Failed to update theme options."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:1103
-msgid "Widgets import not yet implemented."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:1170
-msgid "XML file not found or not readable."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:1202
-msgid "Options file not found or not readable."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:1218
-msgid "Invalid JSON format."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:1477
-msgid "Invalid plugin slug."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:1488
-msgid "Plugin installed and activated successfully."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:1607
-msgid "This demo is not currently installed."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-import.php:1633
-msgid "Demo removed successfully."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-modal.php:130
-#: inc/admin/views/starter-site/class-starter-modal.php:305
-#: inc/admin/views/tab-starter-sites.php:265
-#: inc/admin/views/tab-starter-sites.php:443
-#: inc/admin/views/tab-starter-sites.php:781
-msgid "Import Content"
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-modal.php:134
-#: inc/admin/views/starter-site/class-starter-modal.php:310
-msgid "Close"
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-modal.php:167
-#: inc/admin/views/tab-starter-sites.php:268
-msgid ""
-"This will import posts, pages, comments, navigation menus, custom fields, "
-"terms and custom posts."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-modal.php:171
-#: inc/admin/views/tab-starter-sites.php:271
-#: inc/admin/views/tab-starter-sites.php:671
-msgid "Options"
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-modal.php:172
-#: inc/admin/views/tab-starter-sites.php:275
-#: inc/admin/views/tab-starter-sites.php:669
-msgid "Content"
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-modal.php:181
-#: inc/admin/views/starter-site/class-starter-modal.php:212
-#: inc/admin/views/starter-site/class-starter-modal.php:308
-#: inc/admin/views/tab-starter-sites.php:286
-#: inc/admin/views/tab-starter-sites.php:302
-msgid "Back"
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-modal.php:185
-#: inc/admin/views/starter-site/class-starter-modal.php:307
-#: inc/admin/views/tab-starter-sites.php:293
-msgid "Next"
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-modal.php:202
-#: inc/admin/views/tab-starter-sites.php:299
-msgid ""
-"The following plugins are required for this starter site in order to work "
-"properly."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-modal.php:216
-#: inc/admin/views/starter-site/class-starter-modal.php:309
-#: inc/admin/views/tab-starter-sites.php:309
-#: inc/admin/views/tab-useful-plugins.php:93
-msgid "Install"
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-modal.php:252
-#: inc/admin/views/tab-starter-sites.php:281
-msgid "Clean Install"
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-modal.php:264
-msgid "No plugins required for this starter site."
-msgstr ""
-
-#: inc/admin/views/starter-site/class-starter-modal.php:306
-#: inc/admin/views/tab-starter-sites.php:773
-msgid "Install & Activate Plugins"
-msgstr ""
-
-#: inc/admin/views/tab-changelog.php:19
-msgid ""
-"Live Search shows featured images on posts that do not have a featured image"
-msgstr ""
-
-#: inc/admin/views/tab-changelog.php:20
-msgid ""
-"Single product gallery thumbnails require a double tap the first time the "
-"page is loaded on mobile"
-msgstr ""
-
-#: inc/admin/views/tab-changelog.php:28
-msgid "Search module - better logic for subtype in Rest API"
-msgstr ""
-
-#: inc/admin/views/tab-changelog.php:36
-msgid "Better integration with latest version of Simply Static plugin"
-msgstr ""
-
-#: inc/admin/views/tab-changelog.php:37
-msgid ""
-"Footer logo - make sure tagline doesn't go outside of bounds if it's too long"
-msgstr ""
-
-#: inc/admin/views/tab-changelog.php:38
-msgid "Header elements - add icon visibility option"
-msgstr ""
-
-#: inc/admin/views/tab-changelog.php:39
-msgid "Make sure custom taxonomies can be selected for Related Posts criteria"
-msgstr ""
-
-#: inc/admin/views/tab-changelog.php:40
-msgid ""
-"Make sure customizer reset functionality works properly in visibility option"
-msgstr ""
-
-#: inc/admin/views/tab-changelog.php:41
-msgid ""
-"Paragraph background - change :is() pseudo selector to :where() for a lower "
-"specificity"
-msgstr ""
-
-#: inc/admin/views/tab-changelog.php:42
-msgid "Update WooCommerce tabs.php template to the latest version"
-msgstr ""
-
-#: inc/admin/views/tab-changelog.php:43
-msgid ""
-"WooCommerce cart and checkout blocks - make sure select fields are correctly "
-"styled"
-msgstr ""
-
-#: inc/admin/views/tab-changelog.php:46
-msgid ""
-"Make sure color picker swatch doesn't go out of bounds when located in "
-"popovers"
-msgstr ""
-
-#: inc/admin/views/tab-extensions.php:25
-msgid "Custom Fonts"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:20
-msgid "Customizer Shortcuts"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:25
-msgid "Color Options"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:27
-msgid ""
-"Manage the colour palette, as well as setting colours for different elements "
-"of the website."
-msgstr ""
-
-#: inc/admin/views/tab-home.php:43
-msgid "Typography Options"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:45 inc/admin/views/tab-home.php:117
-msgid "Set the footer type, number of columns, spacing and colors."
-msgstr ""
-
-#: inc/admin/views/tab-home.php:61
-msgid "Header Options"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:63
-msgid ""
-"Configure the header to your liking with an easy to use drag and drop "
-"builder."
-msgstr ""
-
-#: inc/admin/views/tab-home.php:79
-msgid "Footer Options"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:81
-msgid ""
-"Arrange your footer in a way that actually makes sense with our drag and "
-"drop builder."
-msgstr ""
-
-#: inc/admin/views/tab-home.php:97
-msgid "Blog Options"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:99
-msgid ""
-"Adjust your blog roll options in a single place and make it stand out in the "
-"crowd."
-msgstr ""
-
-#: inc/admin/views/tab-home.php:115
-msgid "Posts Options"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:133
-msgid "Page Options"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:135
-msgid "Set the page container width, spacing, sidebar and more."
-msgstr ""
-
-#: inc/admin/views/tab-home.php:151
-msgid "Sidebar Options"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:153
-msgid ""
-"Change the sidebar behaviour and style with a nice set of options that come "
-"in handy."
-msgstr ""
-
-#: inc/admin/views/tab-home.php:173
-msgid "Need help or advice?"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:182
-msgid "Video Tutorials"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:184
-msgid ""
-"Learn how to do just about anything within SaykoAI by following our byte-"
-"sized video tutorials."
-msgstr ""
-
-#: inc/admin/views/tab-home.php:187
-msgid "Watch Tutorials"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:200
-msgid "Knowledge Base"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:202
-msgid ""
-"Dive in deeper with our documentation and learn advanced tips and tricks "
-"about SaykoAI and its components."
-msgstr ""
-
-#: inc/admin/views/tab-home.php:205
-msgid "View Documentation"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:218
-msgid "Support"
-msgstr ""
-
-#: inc/admin/views/tab-home.php:220
-msgid ""
-"If your questions that have not been answered by our documentation or video "
-"tutorials, just drop us a line."
-msgstr ""
-
-#: inc/admin/views/tab-home.php:223
-msgid "Submit a Ticket"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:84
-msgid "Business Pro"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:85
-msgid "Perfect for corporate websites and professional services."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:93
-msgid "Creative Portfolio"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:94
-msgid "Showcase your creative work with this stunning portfolio design."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:102
-msgid "Personal Blog"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:103
-msgid "Clean and minimal blog design for writers and content creators."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:111
-msgid "Online Store"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:112
-msgid "Complete e-commerce solution with WooCommerce integration."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:120
-msgid "Digital Agency"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:121
-msgid "Modern design for digital agencies and marketing companies."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:129
-msgid "Restaurant"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:130
-msgid "Elegant design for restaurants, cafes, and food businesses."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:143
-msgid "Modula - Image Gallery"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:148
-msgid "Stackable - Gutenberg Blocks"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:153
-#: inc/admin/views/tab-useful-plugins.php:64
-msgid "WPForms - Contact Form"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:223
-msgid "Modify"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:320
-#: inc/admin/views/tab-starter-sites.php:440
-msgid "Please wait while we set up your starter site."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:336
-msgid "Successfully Installed!"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:337
-msgid "Your starter site has been imported successfully."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:355
-msgid "View Homepage"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:368
-msgid "Modify Demo"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:372
-msgid "This demo is already installed. What would you like to do?"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:378
-#: inc/admin/views/tab-starter-sites.php:828
-#: inc/admin/views/tab-starter-sites.php:833
-msgid "Remove"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:384
-msgid "Reinstall"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:398
-msgid "Import Started"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:399
-msgid "Your demo site is being imported. This may take a few minutes..."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:646
-msgid "Installation Complete"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:660
-msgid "Installation Complete!"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:660
-msgid "Your starter site is ready!"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:670
-msgid "Plugins"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:672
-msgid "Finishing"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:680
-msgid "Please wait while we process this step..."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:697
-#: inc/admin/views/tab-starter-sites.php:729
-msgid "Installation Failed"
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:806
-msgid ""
-"Are you sure you want to remove this demo? This will delete all imported "
-"content."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:811
-msgid "Removing..."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:827
-msgid "Failed to remove demo."
-msgstr ""
-
-#: inc/admin/views/tab-starter-sites.php:832
-msgid "An error occurred while removing the demo."
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:16
-msgid "Stackable – Gutenberg Blocks"
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:17
-msgid ""
-"A Library of Page Builder Gutenberg Blocks which will reimagine the way you "
-"use the WordPress Block Editor."
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:22
-msgid "JetEngine"
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:23
-msgid ""
-"JetEngine is a dynamic content plugin that lets you build a complex websites "
-"fast and cost-effectively."
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:28
-msgid "Greenshift"
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:29
-msgid ""
-"Greenshift helps you create complex pages and animations without code skills "
-"and directly inside core editor."
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:34
-msgid "Modula – Customizable Gallery Plugin"
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:35
-msgid ""
-"Build stunning lightbox galleries, masonry grids, custom grids with no more "
-"than a few clicks right from the WordPress dashboard."
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:40
-msgid "TranslatePress"
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:41
-msgid ""
-"A better way to translate your WordPress site and go multilingual, directly "
-"from the front-end using a visual translation interface.s."
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:46
-msgid "Brizy Page Builder"
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:47
-msgid ""
-"A new and innovative way of building WordPress pages visually. No designer "
-"or developer skills required. The only tools you'll need to master are "
-"clicks and drags."
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:52
-msgid "Elementor Page Builder"
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:53
-msgid ""
-"The most advanced frontend drag & drop page builder. Create high-end, pixel "
-"perfect websites at record speeds. Any theme, any page, any design."
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:58
-msgid "HubSpot"
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:59
-msgid ""
-"Capture, organize and engage web visitors with free forms, live chat, CRM "
-"(contact management), email marketing, and analytics."
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:65
-msgid ""
-"Drag & Drop online form builder that helps you create beautiful contact "
-"forms with just a few clicks."
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:85
-msgid "Deactivate"
-msgstr ""
-
-#: inc/admin/views/tab-useful-plugins.php:89
-msgid "Download"
 msgstr ""
 
 #: inc/block-support.php:30
@@ -4323,7 +3435,113 @@ msgid ""
 "platforms similar to ChatGPT. It features a block-based architecture with "
 "custom Gutenberg blocks, live Customizer settings powered by React, and deep "
 "integration with Paid Memberships Pro for chat limits and subscription-based "
-"access. The theme includes advanced layout builders, demo importer, "
-"extensible dashboard, and a performance-focused, GDPR-friendly local font "
-"system."
+"access. The theme works with the SaykoAI Engine companion plugin for starter "
+"sites and extensions, and includes a performance-focused, GDPR-friendly local "
+"font system."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:107
+msgid "Activate SaykoAI Engine"
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:108
+msgid "Install & Activate SaykoAI Engine"
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:111
+msgid "SaykoAI Engine must be activated"
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:112
+msgid "SaykoAI Engine must be installed"
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:114
+msgid "The SaykoAI Engine plugin is installed but not active. Activate it to access custom extensions, demo templates, and other theme features."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:115
+msgid "This theme requires the SaykoAI Engine plugin. Install and activate it to access custom extensions, demo templates, and other theme features."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:139
+msgid "Dismiss this notice."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:179
+msgid "Installing..."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:180
+msgid "Activating..."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:181
+msgid "Plugin installed and activated successfully!"
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:182
+msgid "An error occurred. Please try again."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:183
+msgid "Failed to install plugin. Please try again."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:184
+msgid "Failed to activate plugin. Please try again."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:196
+msgid "You do not have permission to install plugins."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:202
+#: inc/class-saykoai-plugin-installer.php:281
+#: inc/class-saykoai-plugin-installer.php:326
+msgid "Security check failed."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:208
+msgid "Plugin is already installed."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:220
+msgid "Plugin found locally."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:239
+msgid "The SaykoAI Engine plugin is not available for automatic installation. Please install it manually from the plugins directory."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:256
+msgid "Installation failed."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:263
+msgid "Plugin installed successfully."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:275
+msgid "You do not have permission to activate plugins."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:285
+msgid "Plugin is not installed."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:291
+msgid "Plugin is already activated."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:311
+msgid "Plugin activated successfully."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:322
+msgid "Permission denied."
+msgstr ""
+
+#: inc/class-saykoai-plugin-installer.php:330
+msgid "Notice dismissed."
 msgstr ""

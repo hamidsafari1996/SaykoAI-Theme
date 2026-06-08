@@ -88,3 +88,27 @@ if ( defined( 'JETPACK__VERSION' ) ) {
 require SAYKOAI_PATH . '/inc/security/customizer-headers.php';
 require SAYKOAI_PATH . '/inc/security/cors-ajax.php';
 require SAYKOAI_PATH . '/inc/block-support.php';
+
+// SaykoAI Engine installer notice (theme handles this when the plugin is not active).
+add_action(
+	'admin_init',
+	static function () {
+		if ( saykoai_is_engine_active() ) {
+			return;
+		}
+
+		require_once SAYKOAI_PATH . '/inc/class-saykoai-plugin-installer.php';
+	},
+	0
+);
+
+add_action(
+	'deactivated_plugin',
+	static function ( $plugin ) {
+		if ( 'saykoai-engine/saykoai-engine.php' === $plugin ) {
+			delete_option( 'saykoai_engine_notice_dismissed' );
+		}
+	},
+	10,
+	1
+);
