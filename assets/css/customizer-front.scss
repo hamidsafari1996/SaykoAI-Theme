@@ -2309,7 +2309,9 @@ span.pmpro_tag.pmpro_tag-success {
                 var(--theme-customizer-header-border-width-tablet, var(--theme-customizer-header-border-width, 0))
             );
         }
-
+        .page-wrapper .widget-area, body.page .page {
+            padding: var(--theme-customizer-pages-content-spacing-mobile, var(--theme-customizer-pages-content-spacing, 5px 5px 5px 5px));
+        }
         #sa-colophon,
         .site-footer,
         footer.sa-site-footer {
@@ -2662,7 +2664,9 @@ span.pmpro_tag.pmpro_tag-success {
             width: auto;
             padding: 0 0 0 16px;
         }
-
+        .page-wrapper .widget-area, body.page .page {
+            padding: var(--theme-customizer-pages-content-spacing-tablet, var(--theme-customizer-pages-content-spacing, 10px 10px 10px 10px));
+        }
         .category-posts-wrapper {
             row-gap: var(--theme-customizer-categories-post-card-spacing-top-tablet, var(--theme-customizer-categories-post-card-spacing-top, 20px));
             column-gap: var(--theme-customizer-categories-post-card-spacing-right-tablet, var(--theme-customizer-categories-post-card-spacing-right, 20px));
