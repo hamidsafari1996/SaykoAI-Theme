@@ -390,7 +390,7 @@ const BaseSpacingControl = ({
                 <div className='flex justify-between items-center'>
                 <button 
                     type="button" 
-                    className={`w-[30px] h-[30px] flex items-center justify-center link-button transition-colors bg-white border-r border-gray-200 dark:bg-[#4d4e51] dark:border-none dark:text-gray-300`}
+                    className={`w-[30px] h-[40px] flex items-center justify-center link-button transition-colors bg-white border-r border-gray-200 dark:bg-[#4d4e51] dark:border-none dark:text-gray-300`}
                     onClick={toggleLinked}
                     title={spacing.linked ? __('Unlink sides', 'saykoai') : __('Link sides', 'saykoai')}
                 >
@@ -400,7 +400,7 @@ const BaseSpacingControl = ({
                 <div className="unit-menu-container flex items-center justify-center link-button transition-colors" style={{ position: 'relative' }}>
                     <button 
                         type="button"
-                        className='flex items-center w-[30px] h-[30px] justify-center px-2 py-1 text-xs cursor-pointer relative bg-white dark:bg-[#4d4e51] dark:border-none dark:text-gray-300'
+                        className='flex items-center w-[30px] h-[40px] justify-center px-2 py-1 text-xs cursor-pointer relative bg-white dark:bg-[#4d4e51] dark:border-none dark:text-gray-300'
                         onClick={() => setUnitMenuOpen(!unitMenuOpen)}
                     >
                         {spacing.unit}
