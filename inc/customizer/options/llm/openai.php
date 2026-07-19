@@ -26,6 +26,63 @@ if ( ! function_exists( 'saykoai_get_available_openai_models' ) ) {
 	}
 }
 
+// Helper function to resolve the OpenAI API key from WordPress core's
+// Connectors API (WordPress 7.0+, Settings > Connectors), instead of a
+// theme_mod. The API key field was removed from Customizer > OpenAI; models
+// and personality remain configured there.
+if ( ! function_exists( 'saykoai_get_openai_api_key' ) ) {
+	/**
+	 * Resolve the OpenAI API key.
+	 *
+	 * Mirrors the resolution order documented for WordPress 7.0's Connectors
+	 * API for api_key-type connectors: environment variable, then PHP
+	 * constant, then the database option the Connectors screen saves to
+	 * (pattern: connectors_ai_{id}_api_key).
+	 *
+	 * NOTE: The Connectors API is new (WordPress 7.0, and marked
+	 * experimental as of Gutenberg 22.7 at the time this was written). The
+	 * exact connector id WordPress core uses for its bundled OpenAI
+	 * connector is expected to be 'openai', but this should be verified
+	 * against the actual installed WordPress/Gutenberg version - if core
+	 * ever exposes a stable helper for reading a connector's raw credential
+	 * (as opposed to wp_get_connector(), which returns connector metadata
+	 * and may mask the key), prefer that over this manual resolution.
+	 *
+	 * @return string API key, or empty string if not configured anywhere.
+	 */
+	function saykoai_get_openai_api_key() {
+		$connectorId = 'openai';
+
+		// 1) Environment variable (highest priority per Connectors API docs)
+		$envKey = getenv( 'OPENAI_API_KEY' );
+		if ( is_string( $envKey ) && $envKey !== '' ) {
+			return $envKey;
+		}
+
+		// 2) PHP constant (define('OPENAI_API_KEY', 'sk-...') in wp-config.php)
+		if ( defined( 'OPENAI_API_KEY' ) && OPENAI_API_KEY !== '' ) {
+			return (string) OPENAI_API_KEY;
+		}
+
+		// 3) Database option saved via the Settings > Connectors screen
+		$dbKey = get_option( "connectors_ai_{$connectorId}_api_key", '' );
+		if ( is_string( $dbKey ) && $dbKey !== '' ) {
+			return $dbKey;
+		}
+
+		// 4) Backward-compat fallback: the old Customizer field, in case this
+		// runs on a site not yet upgraded to WordPress 7.0 / Connectors, or
+		// mid-migration. Remove this fallback once all sites are confirmed
+		// migrated.
+		$legacyKey = get_theme_mod( 'llm_openai_api_key', '' );
+		if ( is_string( $legacyKey ) && $legacyKey !== '' ) {
+			return $legacyKey;
+		}
+
+		return '';
+	}
+}
+
 class SaykoAI_LLM_OpenAI_Customizer {
 	/**
 	 * Available OpenAI models
@@ -41,32 +98,20 @@ class SaykoAI_LLM_OpenAI_Customizer {
 	}
 
 	private function register_controls( $wp_customize ) {
-		$wp_customize->add_section( 'saykoai_llm_openai_section', array(
-            'title'    => __( 'OpenAI', 'saykoai' ),
+        $wp_customize->add_section( 'saykoai_llm_openai_section', array(
+            'title'       => __( 'OpenAI', 'saykoai' ),
             // placed under LLM title
-            'priority' => 11,
-        ) );
-		// Setting: OpenAI API Key
-		$wp_customize->add_setting( 'llm_openai_api_key', array(
-			'default'           => '',
-			'sanitize_callback' => 'sanitize_text_field',
-			'transport'         => 'refresh',
-			'type'              => 'theme_mod',
-		) );
-
-		// Control: API Key (password-style input)
-		$wp_customize->add_control( 'llm_openai_api_key', array(
-			'label'       => __( 'OpenAI API Key', 'saykoai' ),
-			'description' => sprintf(
-				/* translators: %s: link to OpenAI API keys page */
-				__( 'Enter your OpenAI API key. You can create/manage keys %s.', 'saykoai' ),
-				'<a href="' . esc_url( 'https://platform.openai.com/api-keys' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'here', 'saykoai' ) . '</a>'
+            'priority'    => 11,
+            'description' => sprintf(
+				/* translators: %s: link to the Settings > Connectors screen */
+				__( 'The OpenAI API key is configured under Settings > Connectors (introduced in WordPress 7.0), not here. The settings below (models, personality) still apply on top of that connection. %s', 'saykoai' ),
+				'<br><a href="' . esc_url( admin_url('options-connectors.php') ) . '" class="flex justify-center items-center bg-saykoai-green hover:bg-saykoai-green text-gray-50 dark:text-saykoai-dark-gray-2 font-medium px-4 py-2 w-full !not-italic mt-3" target="_top">' . esc_html__('Open Settings > Connectors', 'saykoai') . '</a>'
 			),
-			'section'     => 'saykoai_llm_openai_section',
-			'settings'    => 'llm_openai_api_key',
-			'type'        => 'text',
-			'input_attrs' => array( 'type' => 'password', 'autocomplete' => 'off', 'spellcheck' => 'false' ),
-		) );
+        ) );
+		// NOTE: The OpenAI API key is no longer configured here.
+		// As of WordPress 7.0, API keys are managed centrally via
+		// Settings > Connectors (Connectors API). See
+		// saykoai_get_openai_api_key() below for how the key is resolved.
 
 		// Setting: Selected OpenAI Models (stored as array of model IDs)
 		$wp_customize->add_setting( 'llm_openai_models', array(
