@@ -50,11 +50,18 @@ class SaykoAI_Theme_Engine_Installer {
 		/**
 		 * Filter the SaykoAI Engine plugin download URL.
 		 *
-		 * @param string $url Default REST endpoint on the current site.
+		 * Default points to the SaykoAI demo site's own REST endpoint,
+		 * which is where the plugin ZIP is actually hosted for
+		 * distribution. This must NOT be home_url() - on a customer's own
+		 * site, home_url() resolves to their domain, which has no such
+		 * REST route registered, causing installation to fail with a 404
+		 * once the theme is sold and used outside the original demo site.
+		 *
+		 * @param string $url Default: SaykoAI demo site's plugin endpoint.
 		 */
 		return apply_filters(
 			'saykoai_engine_plugin_download_url',
-			home_url( '/wp-json/demo-transfer/v1/plugins/saykoai-engine' )
+			'https://saykoai.site/demo/wp-json/demo-transfer/v1/plugins/saykoai-engine'
 		);
 	}
 
