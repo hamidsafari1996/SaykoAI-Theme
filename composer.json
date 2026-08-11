@@ -31,6 +31,13 @@
     "config": {
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-mh9b-91zm-m1gy": "wp-coding-standards/wpcs is a dev-only linting/code-sniffing tool pulled in via wptrt/wpthemereview. It never ships to production or runs on live sites, so this advisory poses no runtime risk to the theme. Revisit if wptrt/wpthemereview releases a version compatible with a patched wpcs."
+                }
+            }
         }
     },
     "support": {
