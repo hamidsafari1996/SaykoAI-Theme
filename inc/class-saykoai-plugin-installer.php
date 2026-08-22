@@ -238,6 +238,10 @@ class SaykoAI_Theme_Engine_Installer {
 			require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 		}
 
+		if ( ! class_exists( 'WP_Ajax_Upgrader_Skin' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
+		}
+
 		$download_url = esc_url_raw( $this->get_download_url() );
 
 		if ( '' === $download_url ) {
@@ -252,15 +256,35 @@ class SaykoAI_Theme_Engine_Installer {
 			);
 		}
 
-		$upgrader       = new Plugin_Upgrader();
+		// Use WP_Ajax_Upgrader_Skin (not the default Plugin_Upgrader_Skin) because the
+		// default skin echoes raw HTML/CSS feedback during install(). In an AJAX request
+		// that stray output lands in the response body before wp_send_json_success() runs,
+		// corrupting the JSON payload the client tries to parse - jQuery then falls into
+		// the ajax `error:` callback even though the plugin was actually installed on disk,
+		// which is why a first click reports failure but a second click "succeeds" (it's
+		// just detecting the plugin files from the first, silently-successful install).
+		$skin     = new WP_Ajax_Upgrader_Skin();
+		$upgrader = new Plugin_Upgrader( $skin );
+
 		$install_result = $upgrader->install( $download_url );
+
+		// Belt-and-suspenders: discard any output the skin or a third-party hook may
+		// still have produced, so wp_send_json_* always emits clean, parseable JSON.
+		while ( ob_get_level() ) {
+			ob_end_clean();
+		}
 
 		if ( is_wp_error( $install_result ) ) {
 			wp_send_json_error( array( 'message' => $install_result->get_error_message() ), 500 );
 		}
 
 		if ( ! $install_result ) {
-			wp_send_json_error( array( 'message' => __( 'Installation failed.', 'saykoai' ) ), 500 );
+			$errors  = $skin->get_errors();
+			$message = ( is_wp_error( $errors ) && $errors->has_errors() )
+				? $errors->get_error_message()
+				: __( 'Installation failed.', 'saykoai' );
+
+			wp_send_json_error( array( 'message' => $message ), 500 );
 		}
 
 		wp_clean_plugins_cache();
@@ -308,6 +332,13 @@ class SaykoAI_Theme_Engine_Installer {
 		wp_clean_plugins_cache();
 
 		$result = activate_plugin( self::PLUGIN_SLUG );
+
+		// Discard any stray output from third-party activation hooks before responding,
+		// so a noisy dependent plugin can't corrupt this AJAX response the same way the
+		// unset Plugin_Upgrader skin did for installation above.
+		while ( ob_get_level() ) {
+			ob_end_clean();
+		}
 
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 500 );
