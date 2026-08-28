@@ -1,8 +1,8 @@
 <?php
 /**
- * SaykoAI Engine plugin installer notice and AJAX handlers.
+ * SaykoAI Companion plugin installer notice and AJAX handlers.
  *
- * Shown in wp-admin when the SaykoAI Engine plugin is not active.
+ * Shown in wp-admin when the SaykoAI Companion plugin is not active.
  *
  * @package SaykoAI
  */
@@ -12,11 +12,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Handles installation and activation of the SaykoAI Engine plugin.
+ * Handles installation and activation of the SaykoAI Companion plugin.
  */
 class SaykoAI_Theme_Engine_Installer {
 
-	const PLUGIN_SLUG            = 'saykoai-engine/saykoai-engine.php';
+	const PLUGIN_SLUG            = 'saykoai-companion/saykoai-companion.php';
 	const NOTICE_DISMISSED_OPTION = 'saykoai_engine_notice_dismissed';
 	const THEME_ACTIVATED_OPTION  = 'saykoai_theme_activated';
 
@@ -42,13 +42,13 @@ class SaykoAI_Theme_Engine_Installer {
 	}
 
 	/**
-	 * Plugin download URL for the SaykoAI Engine ZIP.
+	 * Plugin download URL for the SaykoAI Companion ZIP.
 	 *
 	 * @return string
 	 */
 	public function get_download_url() {
 		/**
-		 * Filter the SaykoAI Engine plugin download URL.
+		 * Filter the SaykoAI Companion plugin download URL.
 		 *
 		 * Default points to the SaykoAI demo site's own REST endpoint,
 		 * which is where the plugin ZIP is actually hosted for
@@ -61,7 +61,7 @@ class SaykoAI_Theme_Engine_Installer {
 		 */
 		return apply_filters(
 			'saykoai_engine_plugin_download_url',
-			'https://saykoai.site/demo/wp-json/demo-transfer/v1/plugins/saykoai-engine'
+			'https://saykoai.site/demo/wp-json/demo-transfer/v1/plugins/saykoai-companion'
 		);
 	}
 
@@ -81,7 +81,7 @@ class SaykoAI_Theme_Engine_Installer {
 			return true;
 		}
 
-		return file_exists( WP_PLUGIN_DIR . '/saykoai-engine/saykoai-engine.php' );
+		return file_exists( WP_PLUGIN_DIR . '/saykoai-companion/saykoai-companion.php' );
 	}
 
 	/**
@@ -111,18 +111,18 @@ class SaykoAI_Theme_Engine_Installer {
 
 		$is_installed = $this->is_plugin_installed();
 		$action_text  = $is_installed
-			? __( 'Activate SaykoAI Engine', 'saykoai' )
-			: __( 'Install & Activate SaykoAI Engine', 'saykoai' );
+			? __( 'Activate SaykoAI Companion', 'saykoai' )
+			: __( 'Install & Activate SaykoAI Companion', 'saykoai' );
 		$action_class = $is_installed ? 'saykoai-activate-engine' : 'saykoai-install-engine';
 		$notice_title = $is_installed
-			? __( 'SaykoAI Engine must be activated', 'saykoai' )
-			: __( 'SaykoAI Engine must be installed', 'saykoai' );
+			? __( 'SaykoAI Companion must be activated', 'saykoai' )
+			: __( 'SaykoAI Companion must be installed', 'saykoai' );
 		$notice_description = $is_installed
-			? __( 'The SaykoAI Engine plugin is installed but not active. Activate it to access custom extensions, demo templates, and other theme features.', 'saykoai' )
-			: __( 'This theme requires the SaykoAI Engine plugin. Install and activate it to access custom extensions, demo templates, and other theme features.', 'saykoai' );
+			? __( 'The SaykoAI Companion plugin is installed but not active. Activate it to access custom extensions, demo templates, and other theme features.', 'saykoai' )
+			: __( 'This theme requires the SaykoAI Companion plugin. Install and activate it to access custom extensions, demo templates, and other theme features.', 'saykoai' );
 		$logo_url     = get_parent_theme_file_uri( '/assets/images/saykologo.svg' );
 		?>
-		<div class="notice notice-warning is-dismissible saykoai-engine-notice" id="saykoai-engine-notice">
+		<div class="notice notice-warning is-dismissible saykoai-companion-notice" id="saykoai-companion-notice">
 			<div class="saykoai-notice-content">
 				<div class="saykoai-notice-icon">
 					<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'SaykoAI', 'saykoai' ); ?>" />
@@ -162,8 +162,8 @@ class SaykoAI_Theme_Engine_Installer {
 		}
 
 		wp_enqueue_style(
-			'saykoai-engine-notice',
-			get_parent_theme_file_uri( '/assets/css/saykoai-engine-notice.css' ),
+			'saykoai-companion-notice',
+			get_parent_theme_file_uri( '/assets/css/saykoai-companion-notice.css' ),
 			array(),
 			SAYKOAI_VERSION
 		);
@@ -195,7 +195,7 @@ class SaykoAI_Theme_Engine_Installer {
 	}
 
 	/**
-	 * AJAX: install the SaykoAI Engine plugin from the configured download URL.
+	 * AJAX: install the SaykoAI Companion plugin from the configured download URL.
 	 */
 	public function ajax_install_plugin() {
 		if ( ! current_user_can( 'install_plugins' ) ) {
@@ -218,7 +218,7 @@ class SaykoAI_Theme_Engine_Installer {
 			);
 		}
 
-		$plugin_path = WP_PLUGIN_DIR . '/saykoai-engine/saykoai-engine.php';
+		$plugin_path = WP_PLUGIN_DIR . '/saykoai-companion/saykoai-companion.php';
 
 		if ( file_exists( $plugin_path ) ) {
 			wp_clean_plugins_cache();
@@ -248,7 +248,7 @@ class SaykoAI_Theme_Engine_Installer {
 			wp_send_json_error(
 				array(
 					'message' => __(
-						'The SaykoAI Engine plugin is not available for automatic installation. Please install it manually from the plugins directory.',
+						'The SaykoAI Companion plugin is not available for automatic installation. Please install it manually from the plugins directory.',
 						'saykoai'
 					),
 				),
@@ -298,7 +298,7 @@ class SaykoAI_Theme_Engine_Installer {
 	}
 
 	/**
-	 * AJAX: activate the SaykoAI Engine plugin.
+	 * AJAX: activate the SaykoAI Companion plugin.
 	 */
 	public function ajax_activate_plugin() {
 		if ( ! current_user_can( 'activate_plugins' ) ) {

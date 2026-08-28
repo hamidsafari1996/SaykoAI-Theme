@@ -22,7 +22,7 @@ get_header(); ?>
 				$search_gutenberg_done = function_exists( 'saykoai_render_categories_gutenberg_archive' ) ? saykoai_render_categories_gutenberg_archive( $show_title ) : false;
 				if ( ! $search_gutenberg_done ) :
 				if ( $show_title ) : ?>
-					<h1 class="page-title search-title"><?php printf( esc_html__( '%s', 'saykoai' ), '' . esc_html( get_search_query() ) . '' ); ?></h1>
+					<h1 class="page-title search-title"><?php echo esc_html( get_search_query() ); ?></h1>
 				<?php endif; ?>
 
 			<div class="<?php echo esc_attr(implode(' ', $layout_classes)); ?>" data-layout="<?php echo esc_attr($layout); ?>">

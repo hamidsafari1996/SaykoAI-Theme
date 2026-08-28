@@ -23,7 +23,7 @@ SaykoAI allows you to create professional AI-powered websites similar to ChatGPT
 • 6+ Custom Gutenberg Blocks for AI content
 • Paid Memberships Pro Integration (membership levels & chat limits)
 • Light / Dark Mode Support
-• One Click Demo Import (via SaykoAI Engine plugin)
+• One Click Demo Import (via SaykoAI Companion plugin)
 • Side Panel, Mobile Menu, and advanced navigation
 • Optimized for performance and SEO
 
@@ -31,7 +31,7 @@ SaykoAI allows you to create professional AI-powered websites similar to ChatGPT
 
 1. Upload the saykoai.zip file through Appearance > Themes > Add New > Upload Theme
 2. Activate SaykoAI
-3. Install and activate the required **SaykoAI Engine** companion plugin
+3. Install and activate the required **SaykoAI Companion** companion plugin
 4. Import demo content from SaykoAI → Starter Sites
 
 == Documentation ==

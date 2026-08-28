@@ -1,11 +1,11 @@
 /**
- * SaykoAI Engine plugin installer (wp-admin notice).
+ * SaykoAI Companion plugin installer (wp-admin notice).
  */
 ( function ( $ ) {
 	'use strict';
 
 	$( document ).ready( function () {
-		var $notice = $( '#saykoai-engine-notice' );
+		var $notice = $( '#saykoai-companion-notice' );
 
 		if ( ! $notice.length ) {
 			return;

@@ -107,7 +107,11 @@ class SaykoAI_PMPro_General_Customizer {
 		if ( ! empty( $membership_levels ) ) {
 			foreach ( $membership_levels as $level ) {
 				$level_id   = isset( $level->id ) ? $level->id : 0;
-				$level_name = isset( $level->name ) ? $level->name : sprintf( __( 'Level %d', 'saykoai' ), $level_id );
+				$level_name = isset( $level->name ) ? $level->name : sprintf(
+					// translators: %d is the numeric ID of the membership level.
+					__( 'Level %d', 'saykoai' ),
+					$level_id
+				);
 				$level_name_escaped = esc_html( $level_name );
 
 				// Setting for allowed requests per level
@@ -125,7 +129,11 @@ class SaykoAI_PMPro_General_Customizer {
 					$setting_id,
 					array(
 						'label'       => $level_name_escaped,
-						'description' => sprintf( esc_html__( 'Set the allowed number of requests for %s members.', 'saykoai' ), $level_name_escaped ),
+						'description' => sprintf(
+							// translators: %s is the membership level name.
+							esc_html__( 'Set the allowed number of requests for %s members.', 'saykoai' ),
+							$level_name_escaped
+						),
 						'section'     => 'saykoai_pmpro_general_section',
 						'min'         => 0,
 						'max'         => 999999,

@@ -6,14 +6,14 @@
  */
 
 /**
- * Whether SaykoAI Engine is available.
+ * Whether SaykoAI Companion is available.
  *
  * Uses the plugin bootstrap class (Theme Check–compliant; do not use is_plugin_active() in themes).
  *
  * @return bool
  */
 function saykoai_is_engine_active() {
-	return class_exists( '\SaykoAI\Engine\Bootstrap' );
+	return class_exists( '\SaykoAI\Companion\Bootstrap' );
 }
 
 /**
@@ -22,8 +22,8 @@ function saykoai_is_engine_active() {
  * @return bool
  */
 function saykoai_should_show_header() {
-	if ( class_exists( '\SaykoAI\Engine\Meta\PostPageMeta' ) ) {
-		return \SaykoAI\Engine\Meta\PostPageMeta::should_show_header();
+	if ( class_exists( '\SaykoAI\Companion\Meta\PostPageMeta' ) ) {
+		return \SaykoAI\Companion\Meta\PostPageMeta::should_show_header();
 	}
 
 	return true;
@@ -35,8 +35,8 @@ function saykoai_should_show_header() {
  * @return bool
  */
 function saykoai_should_show_footer() {
-	if ( class_exists( '\SaykoAI\Engine\Meta\PostPageMeta' ) ) {
-		return \SaykoAI\Engine\Meta\PostPageMeta::should_show_footer();
+	if ( class_exists( '\SaykoAI\Companion\Meta\PostPageMeta' ) ) {
+		return \SaykoAI\Companion\Meta\PostPageMeta::should_show_footer();
 	}
 
 	return true;
@@ -1174,7 +1174,13 @@ function saykoai_single_post_layout() {
     echo get_avatar( $author_id, 56, '', get_the_author() );
     echo '<div class="sa-single-author-info">';
     echo '<span class="sa-single-author-name">' . esc_html( get_the_author() ) . '</span>';
-    echo '<span class="sa-single-reading-time">' . esc_html( sprintf( _n( '%d min read', '%d mins read', $minutes, 'saykoai' ), $minutes ) ) . '</span>';
+    echo '<span class="sa-single-reading-time">' . esc_html(
+        sprintf(
+            // translators: %d is the estimated reading time in minutes.
+            _n( '%d min read', '%d mins read', $minutes, 'saykoai' ),
+            $minutes
+        )
+    ) . '</span>';
     echo '</div>';
     echo '</div>';
     echo '<div class="sa-single-meta-right">';
@@ -1706,7 +1712,7 @@ function saykoai_render_categories_gutenberg_archive( $show_title ) {
                 echo '<p class="archive-description author-description">' . esc_html( $desc ) . '</p>';
             }
         } elseif ( is_search() ) {
-            echo '<h1 class="page-title search-title">' . sprintf( esc_html__( '%s', 'saykoai' ), '' . esc_html( get_search_query() ) . '' ) . '</h1>';
+            echo '<h1 class="page-title search-title">' . esc_html( get_search_query() ) . '</h1>';
         } elseif ( is_home() ) {
             saykoai_render_blog_archive_header();
         } elseif ( is_category() ) {
