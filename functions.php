@@ -82,15 +82,32 @@ require_once SAYKOAI_PATH . '/inc/security/cors-ajax.php';
 require_once SAYKOAI_PATH . '/inc/block-support.php';
 
 // SaykoAI Companion Installer Notice
-add_action( 'admin_init', function() {
-    if ( function_exists( 'saykoai_is_engine_active' ) && saykoai_is_engine_active() ) {
-        return;
-    }
-    require_once SAYKOAI_PATH . '/inc/class-saykoai-plugin-installer.php';
-}, 0 );
+add_action(
+	'plugins_loaded',
+	static function () {
+		if ( ! is_admin() ) {
+			return;
+		}
 
-add_action( 'deactivated_plugin', function( $plugin ) {
-    if ( 'saykoai-companion/saykoai-companion.php' === $plugin ) {
-        delete_option( 'saykoai_engine_notice_dismissed' );
-    }
-}, 10, 1 );
+		if ( function_exists( 'saykoai_is_engine_active' ) && saykoai_is_engine_active() ) {
+			return;
+		}
+
+		require_once SAYKOAI_PATH . '/inc/class-saykoai-plugin-installer.php';
+	},
+	20
+);
+
+add_action(
+	'deactivated_plugin',
+	static function ( $plugin ) {
+		if (
+			'saykoai-companion/saykoai-companion.php' === $plugin
+			|| 'saykoai-engine/saykoai-engine.php' === $plugin
+		) {
+			delete_option( 'saykoai_engine_notice_dismissed' );
+		}
+	},
+	10,
+	1
+);

@@ -304,6 +304,30 @@ class SaykoAI_Theme_Engine_Installer {
 	}
 
 	/**
+	 * Resolve the installer script URL, preferring built assets with a source fallback.
+	 *
+	 * The production ZIP ships compiled files in inc/build/. When testing from a raw
+	 * checkout without running npm run build, assets/js/admin-plugin-installer.js is
+	 * still bundled via .distignore rules and can be used as a fallback.
+	 *
+	 * @return string
+	 */
+	private function get_installer_script_url() {
+		$candidates = array(
+			'/inc/build/js/admin-plugin-installer.js',
+			'/assets/js/admin-plugin-installer.js',
+		);
+
+		foreach ( $candidates as $relative_path ) {
+			if ( file_exists( get_parent_theme_file_path( $relative_path ) ) ) {
+				return get_parent_theme_file_uri( $relative_path );
+			}
+		}
+
+		return get_parent_theme_file_uri( '/assets/js/admin-plugin-installer.js' );
+	}
+
+	/**
 	 * Enqueue notice styles and installer script.
 	 *
 	 * @param string $hook Current admin page hook.
@@ -324,7 +348,7 @@ class SaykoAI_Theme_Engine_Installer {
 
 		wp_enqueue_script(
 			'saykoai-plugin-installer',
-			get_parent_theme_file_uri( '/inc/build/js/admin-plugin-installer.js' ),
+			$this->get_installer_script_url(),
 			array( 'jquery' ),
 			SAYKOAI_VERSION,
 			true
