@@ -1,11 +1,10 @@
 === SaykoAI ===
-Contributors: hamid
-Theme URI: https://saykoai.com
+Contributors: hamidsafari
+Theme URI: https://saykoai.site
 Author: Hamid
-Author URI: https://saykoai.com
 Tags: ai, chatgpt, artificial-intelligence, saas, llm, openai, customizer, react, gutenberg, membership, dark-mode, one-click-demo, modern, multipurpose, ai-chatbot, elementor-compatible
 Requires at least: 6.0
-Tested up to: 6.6
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GNU General Public License v2 or later
@@ -23,7 +22,7 @@ SaykoAI allows you to create professional AI-powered websites similar to ChatGPT
 • 6+ Custom Gutenberg Blocks for AI content
 • Paid Memberships Pro Integration (membership levels & chat limits)
 • Light / Dark Mode Support
-• One Click Demo Import (via SaykoAI Companion plugin)
+• Optional One Click Demo Import via the free SaykoAI Companion plugin
 • Side Panel, Mobile Menu, and advanced navigation
 • Optimized for performance and SEO
 
@@ -70,3 +69,8 @@ This theme relies on the following third-party assets and open-source packages:
 = Trademarks & Logos =
 * All third-party logos and trademarks (including Docker, GitHub, GitLab, Jenkins, AWS, and Azure) used in the theme demo are the property of their respective owners. 
 * These logos are used strictly for editorial/demonstration purposes to show compatibility and are not included as sellable assets in the main download package.
+
+== Copyright ==
+
+SaykoAI WordPress Theme, Copyright 2026 Hamid Safari
+SaykoAI is distributed under the terms of the GNU GPL v2 (or later)

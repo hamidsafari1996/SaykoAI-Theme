@@ -13,7 +13,7 @@
 
 		$notice.on(
 			'click',
-			'.saykoai-install-engine, .saykoai-activate-engine',
+			'.saykoai-install-companion, .saykoai-activate-companion',
 			function ( e ) {
 				e.preventDefault();
 
@@ -88,8 +88,8 @@
 					if ( response.success ) {
 						if ( response.data && response.data.installed ) {
 							$button
-								.removeClass( 'saykoai-install-engine' )
-								.addClass( 'saykoai-activate-engine' );
+								.removeClass( 'saykoai-install-companion' )
+								.addClass( 'saykoai-activate-companion' );
 							$button.data( 'action', 'activate' );
 							$buttonText
 								.text( saykoaiPluginInstaller.i18n.activating )

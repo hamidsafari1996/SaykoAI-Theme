@@ -20,18 +20,27 @@ $header_sticky = get_theme_mod( 'header_sticky_enabled', false );
                 </a>
             </div>
             <nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'saykoai' ); ?>">
-                <button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"><?php esc_html_e( 'Menu', 'saykoai' ); ?></button>
-                <?php
-                wp_nav_menu(
-                    array(
-                        'theme_location' => 'menu-1',
-                        'menu_id'        => 'primary-menu',
-                        'menu_class'     => 'primary-menu',
-                        'container'      => false,
-                        'fallback_cb'    => 'saykoai_default_menu',
-                    )
-                );
-                ?>
+                <button class="menu-toggle" aria-controls="primary-menu-panel" aria-expanded="false" aria-label="<?php esc_attr_e( 'Open menu', 'saykoai' ); ?>">
+                    <span class="menu-toggle-bar" aria-hidden="true"></span>
+                    <span class="menu-toggle-bar" aria-hidden="true"></span>
+                </button>
+                <div class="menu-overlay" hidden></div>
+                <div id="primary-menu-panel" class="menu-panel">
+                    <button type="button" class="menu-close" aria-label="<?php esc_attr_e( 'Close menu', 'saykoai' ); ?>">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <?php
+                    wp_nav_menu(
+                        array(
+                            'theme_location' => 'menu-1',
+                            'menu_id'        => 'primary-menu',
+                            'menu_class'     => 'primary-menu',
+                            'container'      => false,
+                            'fallback_cb'    => 'saykoai_default_menu',
+                        )
+                    );
+                    ?>
+                </div>
             </nav><!-- #site-navigation -->
         </div>
     </div>

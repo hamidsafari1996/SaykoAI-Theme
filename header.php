@@ -28,5 +28,11 @@ if ( function_exists( 'wp_body_open' ) ) {
 	saykoai_body_open_shim();
 }
 ?>
+
+<!-- Skip to Content Link -->
+<a class="skip-link screen-reader-text" href="#sa-main-content">
+    Skip to content
+</a>
+
 <?php saykoai_header(); ?>
 <div id="sa-page" class="sa-site">

@@ -16,9 +16,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class SaykoAI_Theme_Engine_Installer {
 
-	const PLUGIN_SLUG            = 'saykoai-companion/saykoai-companion.php';
+	const PLUGIN_SLUG             = 'saykoai-companion/saykoai-companion.php';
+	const LEGACY_PLUGIN_SLUG      = 'saykoai-engine/saykoai-engine.php';
 	const NOTICE_DISMISSED_OPTION = 'saykoai_engine_notice_dismissed';
 	const THEME_ACTIVATED_OPTION  = 'saykoai_theme_activated';
+	const HOSTED_PLUGINS_API      = 'https://saykoai.site/demo/wp-json/demo-transfer/v1/plugins';
+	const DOWNLOAD_SLUGS          = array( 'saykoai-companion', 'saykoai-engine' );
 
 	/**
 	 * Constructor.
@@ -44,25 +47,182 @@ class SaykoAI_Theme_Engine_Installer {
 	/**
 	 * Plugin download URL for the SaykoAI Companion ZIP.
 	 *
+	 * Resolves the hosted package from the demo-transfer catalog when possible,
+	 * then falls back through known slugs (companion, legacy engine).
+	 *
 	 * @return string
 	 */
 	public function get_download_url() {
+		$resolved = $this->resolve_download_url();
+
 		/**
 		 * Filter the SaykoAI Companion plugin download URL.
 		 *
-		 * Default points to the SaykoAI demo site's own REST endpoint,
-		 * which is where the plugin ZIP is actually hosted for
-		 * distribution. This must NOT be home_url() - on a customer's own
-		 * site, home_url() resolves to their domain, which has no such
-		 * REST route registered, causing installation to fail with a 404
-		 * once the theme is sold and used outside the original demo site.
-		 *
-		 * @param string $url Default: SaykoAI demo site's plugin endpoint.
+		 * @param string $url Resolved download URL.
 		 */
-		return apply_filters(
-			'saykoai_engine_plugin_download_url',
-			'https://saykoai.site/demo/wp-json/demo-transfer/v1/plugins/saykoai-companion'
+		$url = apply_filters( 'saykoai_companion_plugin_download_url', $resolved );
+
+		/**
+		 * Back-compat filter from the SaykoAI Engine era.
+		 *
+		 * @param string $url Resolved download URL.
+		 */
+		return apply_filters( 'saykoai_engine_plugin_download_url', $url );
+	}
+
+	/**
+	 * Resolve a working download URL for the companion plugin package.
+	 *
+	 * @return string
+	 */
+	private function resolve_download_url() {
+		$catalog = $this->get_hosted_plugins_catalog();
+
+		foreach ( self::DOWNLOAD_SLUGS as $slug ) {
+			if ( isset( $catalog[ $slug ] ) && $this->is_plugin_package_available( $catalog[ $slug ] ) ) {
+				return $catalog[ $slug ];
+			}
+		}
+
+		foreach ( self::DOWNLOAD_SLUGS as $slug ) {
+			$url = untrailingslashit( self::HOSTED_PLUGINS_API ) . '/' . $slug;
+
+			if ( $this->is_plugin_package_available( $url ) ) {
+				return $url;
+			}
+		}
+
+		return untrailingslashit( self::HOSTED_PLUGINS_API ) . '/saykoai-companion';
+	}
+
+	/**
+	 * Fetch the demo host plugin catalog (slug => download URL).
+	 *
+	 * @return array<string, string>
+	 */
+	private function get_hosted_plugins_catalog() {
+		$response = wp_remote_get(
+			self::HOSTED_PLUGINS_API,
+			array(
+				'timeout'   => 15,
+				'sslverify' => false,
+				'headers'   => array(
+					'Accept' => 'application/json',
+				),
+			)
 		);
+
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return array();
+		}
+
+		$data = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $data ) ) {
+			return array();
+		}
+
+		$catalog = array();
+
+		foreach ( $data as $plugin ) {
+			if ( ! is_array( $plugin ) || empty( $plugin['slug'] ) ) {
+				continue;
+			}
+
+			$slug = sanitize_key( $plugin['slug'] );
+
+			if ( ! $slug ) {
+				continue;
+			}
+
+			$catalog[ $slug ] = ! empty( $plugin['download_url'] )
+				? esc_url_raw( $plugin['download_url'] )
+				: untrailingslashit( self::HOSTED_PLUGINS_API ) . '/' . $slug;
+		}
+
+		return $catalog;
+	}
+
+	/**
+	 * Whether a remote URL serves a plugin ZIP (not a JSON error page).
+	 *
+	 * @param string $url Download URL.
+	 * @return bool
+	 */
+	private function is_plugin_package_available( $url ) {
+		$url = esc_url_raw( $url );
+
+		if ( '' === $url ) {
+			return false;
+		}
+
+		$response = wp_remote_get(
+			$url,
+			array(
+				'timeout'   => 15,
+				'sslverify' => false,
+				'headers'   => array(
+					'Range' => 'bytes=0-3',
+				),
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return false;
+		}
+
+		$code = (int) wp_remote_retrieve_response_code( $response );
+
+		if ( 200 !== $code && 206 !== $code ) {
+			return false;
+		}
+
+		$content_type = strtolower( (string) wp_remote_retrieve_header( $response, 'content-type' ) );
+
+		if ( false !== strpos( $content_type, 'json' ) ) {
+			return false;
+		}
+
+		if ( false !== strpos( $content_type, 'zip' ) || false !== strpos( $content_type, 'octet-stream' ) ) {
+			return true;
+		}
+
+		$body = wp_remote_retrieve_body( $response );
+
+		return is_string( $body ) && 0 === strpos( $body, 'PK' );
+	}
+
+	/**
+	 * Installed plugin basename (supports legacy Engine folder/slug).
+	 *
+	 * @return string
+	 */
+	public function get_plugin_basename() {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		$all_plugins = get_plugins();
+
+		foreach ( array( self::PLUGIN_SLUG, self::LEGACY_PLUGIN_SLUG ) as $slug ) {
+			if ( isset( $all_plugins[ $slug ] ) ) {
+				return $slug;
+			}
+		}
+
+		$candidates = array(
+			'saykoai-companion/saykoai-companion.php',
+			'saykoai-engine/saykoai-engine.php',
+			'saykoai-engine/saykoai-companion.php',
+		);
+
+		foreach ( $candidates as $relative_path ) {
+			if ( file_exists( WP_PLUGIN_DIR . '/' . $relative_path ) ) {
+				return $relative_path;
+			}
+		}
+
+		return '';
 	}
 
 	/**
@@ -71,17 +231,7 @@ class SaykoAI_Theme_Engine_Installer {
 	 * @return bool
 	 */
 	public function is_plugin_installed() {
-		if ( ! function_exists( 'get_plugins' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-
-		$all_plugins = get_plugins();
-
-		if ( isset( $all_plugins[ self::PLUGIN_SLUG ] ) ) {
-			return true;
-		}
-
-		return file_exists( WP_PLUGIN_DIR . '/saykoai-companion/saykoai-companion.php' );
+		return '' !== $this->get_plugin_basename();
 	}
 
 	/**
@@ -95,6 +245,10 @@ class SaykoAI_Theme_Engine_Installer {
 		}
 
 		if ( ! is_admin() ) {
+			return false;
+		}
+
+		if ( get_option( self::NOTICE_DISMISSED_OPTION ) ) {
 			return false;
 		}
 
@@ -113,7 +267,7 @@ class SaykoAI_Theme_Engine_Installer {
 		$action_text  = $is_installed
 			? __( 'Activate SaykoAI Companion', 'saykoai' )
 			: __( 'Install & Activate SaykoAI Companion', 'saykoai' );
-		$action_class = $is_installed ? 'saykoai-activate-engine' : 'saykoai-install-engine';
+		$action_class = $is_installed ? 'saykoai-activate-companion' : 'saykoai-install-companion';
 		$notice_title = $is_installed
 			? __( 'SaykoAI Companion must be activated', 'saykoai' )
 			: __( 'SaykoAI Companion must be installed', 'saykoai' );
@@ -230,6 +384,18 @@ class SaykoAI_Theme_Engine_Installer {
 			);
 		}
 
+		$legacy_plugin_path = WP_PLUGIN_DIR . '/saykoai-engine/saykoai-engine.php';
+
+		if ( file_exists( $legacy_plugin_path ) ) {
+			wp_clean_plugins_cache();
+			wp_send_json_success(
+				array(
+					'message'   => __( 'Plugin found locally.', 'saykoai' ),
+					'installed' => true,
+				)
+			);
+		}
+
 		if ( ! function_exists( 'request_filesystem_credentials' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
@@ -244,11 +410,11 @@ class SaykoAI_Theme_Engine_Installer {
 
 		$download_url = esc_url_raw( $this->get_download_url() );
 
-		if ( '' === $download_url ) {
+		if ( '' === $download_url || ! $this->is_plugin_package_available( $download_url ) ) {
 			wp_send_json_error(
 				array(
 					'message' => __(
-						'The SaykoAI Companion plugin is not available for automatic installation. Please install it manually from the plugins directory.',
+						'The SaykoAI Companion plugin package could not be downloaded. Please install it manually from the plugins directory.',
 						'saykoai'
 					),
 				),
@@ -288,6 +454,18 @@ class SaykoAI_Theme_Engine_Installer {
 		}
 
 		wp_clean_plugins_cache();
+
+		if ( ! $this->is_plugin_installed() ) {
+			wp_send_json_error(
+				array(
+					'message' => __(
+						'The plugin package was downloaded but could not be recognized after installation. Please check wp-content/plugins and activate it manually.',
+						'saykoai'
+					),
+				),
+				500
+			);
+		}
 
 		wp_send_json_success(
 			array(
@@ -331,7 +509,7 @@ class SaykoAI_Theme_Engine_Installer {
 
 		wp_clean_plugins_cache();
 
-		$result = activate_plugin( self::PLUGIN_SLUG );
+		$result = activate_plugin( $this->get_plugin_basename() );
 
 		// Discard any stray output from third-party activation hooks before responding,
 		// so a noisy dependent plugin can't corrupt this AJAX response the same way the
@@ -353,10 +531,10 @@ class SaykoAI_Theme_Engine_Installer {
 	}
 
 	/**
-	 * AJAX: dismiss the engine notice.
+	 * AJAX: dismiss the companion notice.
 	 */
 	public function ajax_dismiss_notice() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'activate_plugins' ) && ! current_user_can( 'install_plugins' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'saykoai' ) ), 403 );
 		}
 
@@ -371,7 +549,7 @@ class SaykoAI_Theme_Engine_Installer {
 
 if ( ! function_exists( 'saykoai_boot_theme_engine_installer' ) ) {
 	/**
-	 * Boot the theme engine installer once per request.
+	 * Boot the theme companion installer once per request.
 	 */
 	function saykoai_boot_theme_engine_installer() {
 		static $booted = false;

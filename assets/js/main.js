@@ -287,6 +287,11 @@
 
         // Mobile Menu Toggle
         mobileMenu: function() {
+            // Default header menu is handled by navigation.js.
+            if (document.querySelector('.sa-header-default .menu-toggle')) {
+                return;
+            }
+
             const menuToggle = document.querySelector('.menu-toggle');
             if (!menuToggle) return;
 
