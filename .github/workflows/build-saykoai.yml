@@ -162,6 +162,10 @@ jobs:
             echo "::error::inc/build/ is empty. Run npm run build before packaging."
             missing=1
           fi
+          if [ ! -f "$THEME/inc/class-saykoai-plugin-installer.php" ]; then
+            echo "::error::Companion installer is missing: inc/class-saykoai-plugin-installer.php"
+            missing=1
+          fi
           if [ ! -f "$THEME/inc/build/js/admin-plugin-installer.js" ] && [ ! -f "$THEME/assets/js/admin-plugin-installer.js" ]; then
             echo "::error::admin-plugin-installer.js is missing from both inc/build/ and assets/js/."
             missing=1

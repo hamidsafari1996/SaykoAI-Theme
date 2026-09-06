@@ -82,21 +82,11 @@ require_once SAYKOAI_PATH . '/inc/security/cors-ajax.php';
 require_once SAYKOAI_PATH . '/inc/block-support.php';
 
 // SaykoAI Companion Installer Notice
-add_action(
-	'plugins_loaded',
-	static function () {
-		if ( ! is_admin() ) {
-			return;
-		}
-
-		if ( function_exists( 'saykoai_is_engine_active' ) && saykoai_is_engine_active() ) {
-			return;
-		}
-
-		require_once SAYKOAI_PATH . '/inc/class-saykoai-plugin-installer.php';
-	},
-	20
-);
+// Load immediately: themes are included after plugins_loaded, so hooking that
+// action from functions.php never runs and the notice would not appear.
+if ( ! function_exists( 'saykoai_is_engine_active' ) || ! saykoai_is_engine_active() ) {
+	require_once SAYKOAI_PATH . '/inc/class-saykoai-plugin-installer.php';
+}
 
 add_action(
 	'deactivated_plugin',
