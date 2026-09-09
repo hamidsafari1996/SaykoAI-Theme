@@ -30,6 +30,20 @@ $breakpoints: (
 		--border-animation-angle: 1turn;
 	}
 }
+/* ===========================================
+   UTILITY CLASSES
+   =========================================== */
+.alignleft { float: left; margin-right: 1em; }
+.alignright { float: right; margin-left: 1em; }
+.aligncenter { display: block; margin-left: auto; margin-right: auto; }
+
+.screen-reader-text {
+	clip: rect(1px, 1px, 1px, 1px);
+	height: 1px;
+	overflow: hidden;
+	position: absolute !important;
+	width: 1px;
+}
 /* Sticky footer layout */
 #sa-page.sa-site {
     min-height: 100vh;
@@ -615,6 +629,10 @@ input[type="reset"].sa-btn:hover,
         position: relative;
     }
 
+    .sub-menu > li {
+        position: relative;
+    }
+
     a {
         display: inline-flex;
         align-items: center;
@@ -622,14 +640,10 @@ input[type="reset"].sa-btn:hover,
         text-decoration: none;
         color: inherit;
         white-space: nowrap;
-
-        &:hover {
-            text-decoration: underline;
-        }
     }
 
     .sub-menu {
-        display: none;
+        display: block;
         position: absolute;
         top: 100%;
         left: 0;
@@ -642,11 +656,17 @@ input[type="reset"].sa-btn:hover,
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
         border: 1px solid var(--theme-customizer-header-border-color, rgba(255, 255, 255, 0.12));
         z-index: 100;
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
 
         .sub-menu {
             top: auto;
-            bottom: 0;
-            left: 100%;
+            bottom: -10px;
+            left: auto;
+            right: 100%;
+            z-index: 101;
         }
 
         a {
@@ -665,7 +685,9 @@ input[type="reset"].sa-btn:hover,
     li:hover > .sub-menu,
     li.focus > .sub-menu,
     li:focus-within > .sub-menu {
-        display: block;
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
     }
 
     .menu-item-has-children > a::after,
@@ -683,7 +705,7 @@ input[type="reset"].sa-btn:hover,
     .sub-menu .menu-item-has-children > a::after,
     .sub-menu .page_item_has_children > a::after {
         margin-left: auto;
-        transform: rotate(-45deg);
+        transform: rotate(135deg);
     }
 
     .submenu-toggle {
@@ -837,19 +859,28 @@ input[type="reset"].sa-btn:hover,
         }
 
         .sub-menu {
-            display: none;
+            display: block;
             position: static;
             width: 100%;
             min-width: 0;
             margin: 0;
-            padding: 0 0 0.5rem 0.85rem;
+            padding: 0;
             box-shadow: none;
             border: 0;
             background: transparent;
+            visibility: hidden;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transition: opacity 0.2s ease, visibility 0.2s ease, max-height 0.25s ease, padding 0.25s ease;
 
             .sub-menu {
                 margin-top: 0;
                 left: auto;
+                right: auto;
+                top: auto;
+                bottom: auto;
             }
 
             a {
@@ -857,15 +888,14 @@ input[type="reset"].sa-btn:hover,
             }
         }
 
-        .menu-item-has-children.submenu-open > .sub-menu,
-        .page_item_has_children.submenu-open > .sub-menu {
-            display: block;
-        }
-
         li:hover > .sub-menu,
         li.focus > .sub-menu,
         li:focus-within > .sub-menu {
-            display: none;
+            visibility: hidden;
+            opacity: 0;
+            max-height: 0;
+            padding: 0;
+            pointer-events: none;
         }
 
         .menu-item-has-children.submenu-open > .sub-menu,
@@ -876,7 +906,11 @@ input[type="reset"].sa-btn:hover,
         .page_item_has_children.submenu-open.focus > .sub-menu,
         .menu-item-has-children.submenu-open:focus-within > .sub-menu,
         .page_item_has_children.submenu-open:focus-within > .sub-menu {
-            display: block;
+            visibility: visible;
+            opacity: 1;
+            max-height: 40rem;
+            padding: 0 0 0.5rem 0.85rem;
+            pointer-events: auto;
         }
     }
 

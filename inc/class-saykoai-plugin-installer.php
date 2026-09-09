@@ -269,11 +269,11 @@ class SaykoAI_Theme_Engine_Installer {
 			: __( 'Install & Activate SaykoAI Companion', 'saykoai' );
 		$action_class = $is_installed ? 'saykoai-activate-companion' : 'saykoai-install-companion';
 		$notice_title = $is_installed
-			? __( 'SaykoAI Companion must be activated', 'saykoai' )
-			: __( 'SaykoAI Companion must be installed', 'saykoai' );
+			? __( 'Great, and thank you for installing SaykoAI!', 'saykoai' )
+			: __( 'Great, and thank you for installing SaykoAI!', 'saykoai' );
 		$notice_description = $is_installed
-			? __( 'The SaykoAI Companion plugin is installed but not active. Activate it to access custom extensions, demo templates, and other theme features.', 'saykoai' )
-			: __( 'This theme requires the SaykoAI Companion plugin. Install and activate it to access custom extensions, demo templates, and other theme features.', 'saykoai' );
+			? __( 'You’ll now have access to custom plugins, starter sites, and a page builder that lets you customize every part of your website, along with many other exciting features.', 'saykoai' )
+			: __( 'You’ll now have access to custom plugins, starter sites, and a page builder that lets you customize every part of your website, along with many other exciting features.', 'saykoai' );
 		$logo_url     = get_parent_theme_file_uri( '/assets/images/saykologo.svg' );
 		?>
 		<div class="notice notice-warning is-dismissible saykoai-companion-notice" id="saykoai-companion-notice">
