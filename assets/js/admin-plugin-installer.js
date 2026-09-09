@@ -107,14 +107,18 @@
 							reloadPage();
 						}
 					} else {
+						var message =
+							response.data && response.data.coming_soon
+								? saykoaiPluginInstaller.i18n.coming_soon
+								: response.data && response.data.message
+									? response.data.message
+									: saykoaiPluginInstaller.i18n.error_install;
 						showError(
 							$button,
 							$buttonText,
 							$buttonSpinner,
 							originalText,
-							response.data && response.data.message
-								? response.data.message
-								: saykoaiPluginInstaller.i18n.error_install
+							message
 						);
 					}
 				},

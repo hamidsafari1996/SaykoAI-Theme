@@ -18,10 +18,9 @@ class SaykoAI_Theme_Engine_Installer {
 
 	const PLUGIN_SLUG             = 'saykoai-companion/saykoai-companion.php';
 	const LEGACY_PLUGIN_SLUG      = 'saykoai-engine/saykoai-engine.php';
+	const ORG_PLUGIN_SLUG         = 'saykoai-companion';
 	const NOTICE_DISMISSED_OPTION = 'saykoai_engine_notice_dismissed';
 	const THEME_ACTIVATED_OPTION  = 'saykoai_theme_activated';
-	const HOSTED_PLUGINS_API      = 'https://saykoai.site/demo/wp-json/demo-transfer/v1/plugins';
-	const DOWNLOAD_SLUGS          = array( 'saykoai-companion', 'saykoai-engine' );
 
 	/**
 	 * Constructor.
@@ -45,151 +44,55 @@ class SaykoAI_Theme_Engine_Installer {
 	}
 
 	/**
-	 * Plugin download URL for the SaykoAI Companion ZIP.
-	 *
-	 * Resolves the hosted package from the demo-transfer catalog when possible,
-	 * then falls back through known slugs (companion, legacy engine).
+	 * Friendly message when the package is not yet on WordPress.org.
 	 *
 	 * @return string
 	 */
-	public function get_download_url() {
-		$resolved = $this->resolve_download_url();
-
-		/**
-		 * Filter the SaykoAI Companion plugin download URL.
-		 *
-		 * @param string $url Resolved download URL.
-		 */
-		$url = apply_filters( 'saykoai_companion_plugin_download_url', $resolved );
-
-		/**
-		 * Back-compat filter from the SaykoAI Engine era.
-		 *
-		 * @param string $url Resolved download URL.
-		 */
-		return apply_filters( 'saykoai_engine_plugin_download_url', $url );
+	public function get_org_unavailable_message() {
+		return __( 'This feature will soon be available through the official WordPress.org repository.', 'saykoai' );
 	}
 
 	/**
-	 * Resolve a working download URL for the companion plugin package.
+	 * Fetch plugin metadata from the WordPress.org plugin directory.
 	 *
-	 * @return string
+	 * @return object|WP_Error
 	 */
-	private function resolve_download_url() {
-		$catalog = $this->get_hosted_plugins_catalog();
-
-		foreach ( self::DOWNLOAD_SLUGS as $slug ) {
-			if ( isset( $catalog[ $slug ] ) && $this->is_plugin_package_available( $catalog[ $slug ] ) ) {
-				return $catalog[ $slug ];
-			}
+	private function get_org_plugin_api_info() {
+		if ( ! function_exists( 'plugins_api' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
 		}
 
-		foreach ( self::DOWNLOAD_SLUGS as $slug ) {
-			$url = untrailingslashit( self::HOSTED_PLUGINS_API ) . '/' . $slug;
-
-			if ( $this->is_plugin_package_available( $url ) ) {
-				return $url;
-			}
-		}
-
-		return untrailingslashit( self::HOSTED_PLUGINS_API ) . '/saykoai-companion';
-	}
-
-	/**
-	 * Fetch the demo host plugin catalog (slug => download URL).
-	 *
-	 * @return array<string, string>
-	 */
-	private function get_hosted_plugins_catalog() {
-		$response = wp_remote_get(
-			self::HOSTED_PLUGINS_API,
+		return plugins_api(
+			'plugin_information',
 			array(
-				'timeout'   => 15,
-				'sslverify' => false,
-				'headers'   => array(
-					'Accept' => 'application/json',
+				'slug'   => self::ORG_PLUGIN_SLUG,
+				'fields' => array(
+					'short_description' => false,
+					'sections'          => false,
+					'requires'          => false,
+					'rating'            => false,
+					'ratings'           => false,
+					'downloaded'        => false,
+					'last_updated'      => false,
+					'added'             => false,
+					'tags'              => false,
+					'compatibility'     => false,
+					'homepage'          => false,
+					'donate_link'       => false,
 				),
 			)
 		);
-
-		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-			return array();
-		}
-
-		$data = json_decode( wp_remote_retrieve_body( $response ), true );
-
-		if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $data ) ) {
-			return array();
-		}
-
-		$catalog = array();
-
-		foreach ( $data as $plugin ) {
-			if ( ! is_array( $plugin ) || empty( $plugin['slug'] ) ) {
-				continue;
-			}
-
-			$slug = sanitize_key( $plugin['slug'] );
-
-			if ( ! $slug ) {
-				continue;
-			}
-
-			$catalog[ $slug ] = ! empty( $plugin['download_url'] )
-				? esc_url_raw( $plugin['download_url'] )
-				: untrailingslashit( self::HOSTED_PLUGINS_API ) . '/' . $slug;
-		}
-
-		return $catalog;
 	}
 
 	/**
-	 * Whether a remote URL serves a plugin ZIP (not a JSON error page).
+	 * Whether SaykoAI Companion is listed on WordPress.org with a download link.
 	 *
-	 * @param string $url Download URL.
 	 * @return bool
 	 */
-	private function is_plugin_package_available( $url ) {
-		$url = esc_url_raw( $url );
+	public function is_wordpress_org_available() {
+		$api = $this->get_org_plugin_api_info();
 
-		if ( '' === $url ) {
-			return false;
-		}
-
-		$response = wp_remote_get(
-			$url,
-			array(
-				'timeout'   => 15,
-				'sslverify' => false,
-				'headers'   => array(
-					'Range' => 'bytes=0-3',
-				),
-			)
-		);
-
-		if ( is_wp_error( $response ) ) {
-			return false;
-		}
-
-		$code = (int) wp_remote_retrieve_response_code( $response );
-
-		if ( 200 !== $code && 206 !== $code ) {
-			return false;
-		}
-
-		$content_type = strtolower( (string) wp_remote_retrieve_header( $response, 'content-type' ) );
-
-		if ( false !== strpos( $content_type, 'json' ) ) {
-			return false;
-		}
-
-		if ( false !== strpos( $content_type, 'zip' ) || false !== strpos( $content_type, 'octet-stream' ) ) {
-			return true;
-		}
-
-		$body = wp_remote_retrieve_body( $response );
-
-		return is_string( $body ) && 0 === strpos( $body, 'PK' );
+		return ! is_wp_error( $api ) && ! empty( $api->download_link );
 	}
 
 	/**
@@ -320,11 +223,12 @@ class SaykoAI_Theme_Engine_Installer {
 			)
 		);
 
-		$is_installed = $this->is_plugin_installed();
-		$action_text  = $is_installed
+		$is_installed   = $this->is_plugin_installed();
+		$org_available  = $this->is_wordpress_org_available();
+		$action_text    = $is_installed
 			? __( 'Activate SaykoAI Companion', 'saykoai' )
 			: __( 'Install & Activate SaykoAI Companion', 'saykoai' );
-		$action_class = $is_installed ? 'saykoai-activate-companion' : 'saykoai-install-companion';
+		$action_class   = $is_installed ? 'saykoai-activate-companion' : 'saykoai-install-companion';
 		$notice_title = __( 'Great, and thank you for installing SaykoAI!', 'saykoai' );
 		$notice_description = __( 'You’ll now have access to custom plugins, starter sites, and a page builder that lets you customize every part of your website, along with many other exciting features.', 'saykoai' );
 		$logo_url     = get_parent_theme_file_uri( '/assets/images/saykologo.svg' );
@@ -357,12 +261,23 @@ class SaykoAI_Theme_Engine_Installer {
 					</p>
 					<?php if ( current_user_can( 'activate_plugins' ) || current_user_can( 'install_plugins' ) ) : ?>
 						<div class="saykoai-notice-actions">
-							<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="<?php echo esc_attr( $is_installed ? 'activate' : 'install' ); ?>">
-								<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
-								<span class="button-spinner">
-									<span class="spinner is-active saykoai-notice-spinner"></span>
-								</span>
-							</button>
+							<?php if ( $is_installed ) : ?>
+								<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="activate">
+									<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
+									<span class="button-spinner">
+										<span class="spinner is-active saykoai-notice-spinner"></span>
+									</span>
+								</button>
+							<?php elseif ( $org_available && current_user_can( 'install_plugins' ) ) : ?>
+								<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="install">
+									<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
+									<span class="button-spinner">
+										<span class="spinner is-active saykoai-notice-spinner"></span>
+									</span>
+								</button>
+							<?php else : ?>
+								<p class="saykoai-notice-coming-soon"><?php echo esc_html( $this->get_org_unavailable_message() ); ?></p>
+							<?php endif; ?>
 						</div>
 					<?php endif; ?>
 				</div>
@@ -447,6 +362,7 @@ class SaykoAI_Theme_Engine_Installer {
 					'error'          => __( 'An error occurred. Please try again.', 'saykoai' ),
 					'error_install'  => __( 'Failed to install plugin. Please try again.', 'saykoai' ),
 					'error_activate' => __( 'Failed to activate plugin. Please try again.', 'saykoai' ),
+					'coming_soon'    => $this->get_org_unavailable_message(),
 				),
 			)
 		);
@@ -512,15 +428,13 @@ class SaykoAI_Theme_Engine_Installer {
 			require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
 		}
 
-		$download_url = esc_url_raw( $this->get_download_url() );
+		$api = $this->get_org_plugin_api_info();
 
-		if ( '' === $download_url || ! $this->is_plugin_package_available( $download_url ) ) {
+		if ( is_wp_error( $api ) || empty( $api->download_link ) ) {
 			wp_send_json_error(
 				array(
-					'message' => __(
-						'The SaykoAI Companion plugin package could not be downloaded. Please install it manually from the plugins directory.',
-						'saykoai'
-					),
+					'message'      => $this->get_org_unavailable_message(),
+					'coming_soon'  => true,
 				),
 				404
 			);
@@ -536,7 +450,7 @@ class SaykoAI_Theme_Engine_Installer {
 		$skin     = new WP_Ajax_Upgrader_Skin();
 		$upgrader = new Plugin_Upgrader( $skin );
 
-		$install_result = $upgrader->install( $download_url );
+		$install_result = $upgrader->install( $api->download_link );
 
 		// Belt-and-suspenders: discard any output the skin or a third-party hook may
 		// still have produced, so wp_send_json_* always emits clean, parseable JSON.

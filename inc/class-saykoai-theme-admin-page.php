@@ -120,7 +120,7 @@ class SaykoAI_Theme_Admin_Page {
 		}
 
 		$docs_url = apply_filters( 'saykoai_theme_docs_url', 'https://saykoai.site/document/' );
-		$support_url = apply_filters( 'saykoai_theme_support_url', 'https://saykoai.site/support/' );
+		$support_url = apply_filters( 'saykoai_theme_support_url', 'https://saykoai.site/contact/' );
 		?>
 		<div class="wrap saykoai-theme-admin">
 			<h1><?php esc_html_e( 'SaykoAI', 'saykoai' ); ?></h1>
