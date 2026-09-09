@@ -133,6 +133,48 @@ select {
   border: .5px solid #e2e4e7 !important;
   border-radius: 0 !important;
 }
+
+.control-section-saykoai-group-title .accordion-section-title::after,
+.saykoai-group-title .accordion-section-title::after,
+.saykoai-option-title .accordion-section-title::after,
+.saykoai-group-divider .accordion-section-title::after {
+  content: none !important;
+  display: none !important;
+}
+
+.control-section-saykoai-group-title .accordion-section-title {
+  cursor: default;
+}
+
+.control-section-saykoai-pro-button,
+.saykoai-pro-button {
+  list-style: none;
+  margin: 0;
+}
+
+.saykoai-pro-button__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 1rem;
+  background: #66c71c;
+  color: #000000;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.3;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+
+  &:hover,
+  &:focus {
+    background: #52a215;
+    color: #fff !important;
+  }
+}
+
 #customize-preview {
   height: initial;
   padding-top: 25px;

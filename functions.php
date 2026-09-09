@@ -88,6 +88,8 @@ if ( ! function_exists( 'saykoai_is_engine_active' ) || ! saykoai_is_engine_acti
 	require_once SAYKOAI_PATH . '/inc/class-saykoai-plugin-installer.php';
 }
 
+require_once SAYKOAI_PATH . '/inc/class-saykoai-theme-admin-page.php';
+
 add_action(
 	'deactivated_plugin',
 	static function ( $plugin ) {

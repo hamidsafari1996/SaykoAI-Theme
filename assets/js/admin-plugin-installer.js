@@ -5,13 +5,13 @@
 	'use strict';
 
 	$( document ).ready( function () {
-		var $notice = $( '#saykoai-companion-notice' );
+		var $installers = $( '.saykoai-companion-installer' );
 
-		if ( ! $notice.length ) {
+		if ( ! $installers.length ) {
 			return;
 		}
 
-		$notice.on(
+		$installers.on(
 			'click',
 			'.saykoai-install-companion, .saykoai-activate-companion',
 			function ( e ) {
@@ -49,11 +49,13 @@
 			}
 		);
 
-		$notice.on(
+		$installers.on(
 			'click',
 			'.saykoai-dismiss-notice, .notice-dismiss',
 			function ( e ) {
 				e.preventDefault();
+
+				var $notice = $( this ).closest( '.saykoai-companion-installer' );
 
 				$.ajax( {
 					url: saykoaiPluginInstaller.ajax_url,
@@ -186,8 +188,8 @@
 			var $errorMsg = $(
 				'<p class="error-message saykoai-notice-error-message"></p>'
 			).text( message );
-			$button.closest( '.notice' ).find( '.error-message' ).remove();
-			$button.closest( 'div' ).after( $errorMsg );
+			$button.closest( '.saykoai-companion-installer' ).find( '.error-message' ).remove();
+			$button.closest( '.saykoai-notice-actions' ).after( $errorMsg );
 
 			setTimeout( function () {
 				$errorMsg.fadeOut( 300, function () {

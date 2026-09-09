@@ -88,10 +88,12 @@ if ( function_exists( 'pmpro_getAllLevels' ) || class_exists( 'PMPro' ) ) {
 
 add_action('customize_register', function($wp_customize) {
 	require get_template_directory() . '/inc/classes/class-saykoai-group-title.php';
+	require get_template_directory() . '/inc/classes/class-saykoai-pro-button.php';
 
 	// Ensure WordPress recognizes our custom section type
 	if (method_exists($wp_customize, 'register_section_type')) {
 		$wp_customize->register_section_type('SaykoAI_Group_Title');
+		$wp_customize->register_section_type('SaykoAI_Pro_Button');
 	}
 
 	$wp_customize->get_setting('blogname')->transport = 'postMessage';
@@ -113,6 +115,34 @@ add_action('customize_register', function($wp_customize) {
 		$wp_customize->remove_section('header_image');
 		$wp_customize->remove_section('colors');
 	}
+
+	// Pro purchase button at the top of General Options
+	$wp_customize->add_section(
+		new SaykoAI_Pro_Button(
+			$wp_customize,
+			'saykoai_pro_button',
+			[
+				'title'           => esc_html__( 'Get SaykoAI Pro', 'saykoai' ),
+				'priority'        => 0,
+				'button_url'      => 'https://saykoai.site/#Pricing',
+				'button_text'     => esc_html__( 'Get SaykoAI Pro', 'saykoai' ),
+				'active_callback' => '__return_true',
+			]
+		)
+	);
+	$wp_customize->add_setting(
+		'saykoai_pro_button_dummy',
+		[
+			'sanitize_callback' => '__return_empty_string',
+		]
+	);
+	$wp_customize->add_control(
+		'saykoai_pro_button_dummy',
+		[
+			'type'    => 'hidden',
+			'section' => 'saykoai_pro_button',
+		]
+	);
 
 	// Register main panels
 	// Root-level non-clickable title above the first page list
@@ -346,10 +376,10 @@ add_action('customize_controls_enqueue_scripts', function() {
 		// Remove the default arrow pseudo-element from our non-clickable title sections
 		wp_add_inline_style(
 			'saykoai-customizer-styles',
-			'.control-section-saykoai-group-title .accordion-section-title::after,\n'
-			. '.saykoai-group-title .accordion-section-title::after,\n'
-			. '.saykoai-option-title .accordion-section-title::after,\n'
-			. '.saykoai-group-divider .accordion-section-title::after { content: none !important; display: none !important; }\n'
+			'.control-section-saykoai-group-title .accordion-section-title::after,'
+			. '.saykoai-group-title .accordion-section-title::after,'
+			. '.saykoai-option-title .accordion-section-title::after,'
+			. '.saykoai-group-divider .accordion-section-title::after { content: none !important; display: none !important; }'
 			. '.control-section-saykoai-group-title .accordion-section-title { cursor: default; }'
 		);
 	}
