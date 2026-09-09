@@ -231,7 +231,40 @@ class SaykoAI_Theme_Engine_Installer {
 	 * @return bool
 	 */
 	public function is_plugin_installed() {
-		return '' !== $this->get_plugin_basename();
+		return self::companion_is_installed();
+	}
+
+	/**
+	 * Whether Companion plugin files exist (static check, no hooks).
+	 *
+	 * @return bool
+	 */
+	public static function companion_is_installed() {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		$all_plugins = get_plugins();
+
+		foreach ( array( self::PLUGIN_SLUG, self::LEGACY_PLUGIN_SLUG ) as $slug ) {
+			if ( isset( $all_plugins[ $slug ] ) ) {
+				return true;
+			}
+		}
+
+		$candidates = array(
+			'saykoai-companion/saykoai-companion.php',
+			'saykoai-engine/saykoai-engine.php',
+			'saykoai-engine/saykoai-companion.php',
+		);
+
+		foreach ( $candidates as $relative_path ) {
+			if ( file_exists( WP_PLUGIN_DIR . '/' . $relative_path ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
@@ -263,20 +296,56 @@ class SaykoAI_Theme_Engine_Installer {
 			return;
 		}
 
+		$this->render_install_box(
+			array(
+				'id'          => 'saykoai-companion-notice',
+				'context'     => 'notice',
+				'dismissible' => true,
+			)
+		);
+	}
+
+	/**
+	 * Render the Companion install prompt markup.
+	 *
+	 * @param array<string, mixed> $args Display arguments.
+	 */
+	public function render_install_box( $args = array() ) {
+		$args = wp_parse_args(
+			$args,
+			array(
+				'id'          => 'saykoai-companion-notice',
+				'context'     => 'notice',
+				'dismissible' => true,
+			)
+		);
+
 		$is_installed = $this->is_plugin_installed();
 		$action_text  = $is_installed
 			? __( 'Activate SaykoAI Companion', 'saykoai' )
 			: __( 'Install & Activate SaykoAI Companion', 'saykoai' );
 		$action_class = $is_installed ? 'saykoai-activate-companion' : 'saykoai-install-companion';
-		$notice_title = $is_installed
-			? __( 'Great, and thank you for installing SaykoAI!', 'saykoai' )
-			: __( 'Great, and thank you for installing SaykoAI!', 'saykoai' );
-		$notice_description = $is_installed
-			? __( 'You’ll now have access to custom plugins, starter sites, and a page builder that lets you customize every part of your website, along with many other exciting features.', 'saykoai' )
-			: __( 'You’ll now have access to custom plugins, starter sites, and a page builder that lets you customize every part of your website, along with many other exciting features.', 'saykoai' );
+		$notice_title = __( 'Great, and thank you for installing SaykoAI!', 'saykoai' );
+		$notice_description = __( 'You’ll now have access to custom plugins, starter sites, and a page builder that lets you customize every part of your website, along with many other exciting features.', 'saykoai' );
 		$logo_url     = get_parent_theme_file_uri( '/assets/images/saykologo.svg' );
+
+		$wrapper_classes = array(
+			'saykoai-companion-notice',
+			'saykoai-companion-installer',
+		);
+
+		if ( 'page' === $args['context'] ) {
+			$wrapper_classes[] = 'saykoai-admin-card';
+		} else {
+			$wrapper_classes[] = 'notice';
+			$wrapper_classes[] = 'notice-warning';
+
+			if ( ! empty( $args['dismissible'] ) ) {
+				$wrapper_classes[] = 'is-dismissible';
+			}
+		}
 		?>
-		<div class="notice notice-warning is-dismissible saykoai-companion-notice" id="saykoai-companion-notice">
+		<div class="<?php echo esc_attr( implode( ' ', $wrapper_classes ) ); ?>" id="<?php echo esc_attr( $args['id'] ); ?>">
 			<div class="saykoai-notice-content">
 				<div class="saykoai-notice-icon">
 					<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'SaykoAI', 'saykoai' ); ?>" />
@@ -286,19 +355,23 @@ class SaykoAI_Theme_Engine_Installer {
 					<p class="saykoai-notice-description">
 						<?php echo esc_html( $notice_description ); ?>
 					</p>
-					<div class="saykoai-notice-actions">
-						<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="<?php echo esc_attr( $is_installed ? 'activate' : 'install' ); ?>">
-							<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
-							<span class="button-spinner">
-								<span class="spinner is-active saykoai-notice-spinner"></span>
-							</span>
-						</button>
-					</div>
+					<?php if ( current_user_can( 'activate_plugins' ) || current_user_can( 'install_plugins' ) ) : ?>
+						<div class="saykoai-notice-actions">
+							<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="<?php echo esc_attr( $is_installed ? 'activate' : 'install' ); ?>">
+								<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
+								<span class="button-spinner">
+									<span class="spinner is-active saykoai-notice-spinner"></span>
+								</span>
+							</button>
+						</div>
+					<?php endif; ?>
 				</div>
 			</div>
-			<button type="button" class="notice-dismiss saykoai-dismiss-notice">
-				<span class="screen-reader-text"><?php esc_html_e( 'Dismiss this notice.', 'saykoai' ); ?></span>
-			</button>
+			<?php if ( 'notice' === $args['context'] && ! empty( $args['dismissible'] ) ) : ?>
+				<button type="button" class="notice-dismiss saykoai-dismiss-notice">
+					<span class="screen-reader-text"><?php esc_html_e( 'Dismiss this notice.', 'saykoai' ); ?></span>
+				</button>
+			<?php endif; ?>
 		</div>
 		<?php
 	}
@@ -346,6 +419,13 @@ class SaykoAI_Theme_Engine_Installer {
 			SAYKOAI_VERSION
 		);
 
+		$this->enqueue_installer_assets();
+	}
+
+	/**
+	 * Enqueue installer JavaScript and localized strings.
+	 */
+	public function enqueue_installer_assets() {
 		wp_enqueue_script(
 			'saykoai-plugin-installer',
 			$this->get_installer_script_url(),
@@ -574,16 +654,19 @@ class SaykoAI_Theme_Engine_Installer {
 if ( ! function_exists( 'saykoai_boot_theme_engine_installer' ) ) {
 	/**
 	 * Boot the theme companion installer once per request.
+	 *
+	 * @return SaykoAI_Theme_Engine_Installer|null
 	 */
 	function saykoai_boot_theme_engine_installer() {
-		static $booted = false;
+		static $installer = null;
 
-		if ( $booted ) {
-			return;
+		if ( $installer instanceof SaykoAI_Theme_Engine_Installer ) {
+			return $installer;
 		}
 
-		$booted = true;
-		new SaykoAI_Theme_Engine_Installer();
+		$installer = new SaykoAI_Theme_Engine_Installer();
+
+		return $installer;
 	}
 
 	saykoai_boot_theme_engine_installer();
