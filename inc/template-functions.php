@@ -177,11 +177,15 @@ function saykoai_get_social_icon($network) {
 }
 
 /**
- * Default menu fallback
+ * Default menu fallback — list pages when no menu is assigned.
  */
 function saykoai_default_menu() {
     echo '<ul id="primary-menu" class="primary-menu">';
-    echo '<li><a href="' . esc_url(admin_url('nav-menus.php')) . '">' . esc_html__('Create a Menu', 'saykoai') . '</a></li>';
+    wp_list_pages(
+        array(
+            'title_li' => '',
+        )
+    );
     echo '</ul>';
 }
 
