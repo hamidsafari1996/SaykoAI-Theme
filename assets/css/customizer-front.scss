@@ -640,6 +640,7 @@ input[type="reset"].sa-btn:hover,
         text-decoration: none;
         color: inherit;
         white-space: nowrap;
+        padding: 0.55rem 0;
     }
 
     ul {
@@ -661,12 +662,23 @@ input[type="reset"].sa-btn:hover,
         pointer-events: none;
         transition: opacity 0.2s ease, visibility 0.2s ease;
 
+        /* Nested flyouts: open to the right, top-aligned with parent submenu */
         ul {
-            top: auto;
-            bottom: -10px;
+            top: -0.5rem; /* cancel parent padding so tops line up */
             left: auto;
-            right: 100%;
+            right: calc(100% + 0.15rem);
+            bottom: auto;
             z-index: 101;
+
+            /* Keep hover path across the small horizontal gap */
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                right: 100%;
+                width: 0.15rem;
+            }
         }
 
         a {
@@ -679,6 +691,20 @@ input[type="reset"].sa-btn:hover,
                 background: rgba(255, 255, 255, 0.06);
                 text-decoration: none;
             }
+        }
+    }
+
+    /* First-level submenu: gap below the top nav */
+    > li > ul {
+        top: calc(100% + 0.75rem);
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 100%;
+            height: 0.75rem;
         }
     }
 
@@ -875,12 +901,20 @@ input[type="reset"].sa-btn:hover,
             pointer-events: none;
             transition: opacity 0.2s ease, visibility 0.2s ease, max-height 0.25s ease, padding 0.25s ease;
 
+            &::before {
+                display: none;
+            }
+
             ul {
                 margin-top: 0;
                 left: auto;
                 right: auto;
                 top: auto;
                 bottom: auto;
+
+                &::before {
+                    display: none;
+                }
             }
 
             a {
