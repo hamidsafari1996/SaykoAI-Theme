@@ -629,7 +629,7 @@ input[type="reset"].sa-btn:hover,
         position: relative;
     }
 
-    .sub-menu > li {
+    ul > li {
         position: relative;
     }
 
@@ -642,7 +642,7 @@ input[type="reset"].sa-btn:hover,
         white-space: nowrap;
     }
 
-    .sub-menu {
+    ul {
         display: block;
         position: absolute;
         top: 100%;
@@ -661,7 +661,7 @@ input[type="reset"].sa-btn:hover,
         pointer-events: none;
         transition: opacity 0.2s ease, visibility 0.2s ease;
 
-        .sub-menu {
+        ul {
             top: auto;
             bottom: -10px;
             left: auto;
@@ -682,9 +682,9 @@ input[type="reset"].sa-btn:hover,
         }
     }
 
-    li:hover > .sub-menu,
-    li.focus > .sub-menu,
-    li:focus-within > .sub-menu {
+    li:hover > ul,
+    li.focus > ul,
+    li:focus-within > ul {
         visibility: visible;
         opacity: 1;
         pointer-events: auto;
@@ -702,8 +702,8 @@ input[type="reset"].sa-btn:hover,
         opacity: 0.75;
     }
 
-    .sub-menu .menu-item-has-children > a::after,
-    .sub-menu .page_item_has_children > a::after {
+    ul .menu-item-has-children > a::after,
+    ul .page_item_has_children > a::after {
         margin-left: auto;
         transform: rotate(135deg);
     }
@@ -858,7 +858,7 @@ input[type="reset"].sa-btn:hover,
             }
         }
 
-        .sub-menu {
+        ul {
             display: block;
             position: static;
             width: 100%;
@@ -875,7 +875,7 @@ input[type="reset"].sa-btn:hover,
             pointer-events: none;
             transition: opacity 0.2s ease, visibility 0.2s ease, max-height 0.25s ease, padding 0.25s ease;
 
-            .sub-menu {
+            ul {
                 margin-top: 0;
                 left: auto;
                 right: auto;
@@ -888,9 +888,9 @@ input[type="reset"].sa-btn:hover,
             }
         }
 
-        li:hover > .sub-menu,
-        li.focus > .sub-menu,
-        li:focus-within > .sub-menu {
+        li:hover > ul,
+        li.focus > ul,
+        li:focus-within > ul {
             visibility: hidden;
             opacity: 0;
             max-height: 0;
@@ -898,14 +898,14 @@ input[type="reset"].sa-btn:hover,
             pointer-events: none;
         }
 
-        .menu-item-has-children.submenu-open > .sub-menu,
-        .page_item_has_children.submenu-open > .sub-menu,
-        .menu-item-has-children.submenu-open:hover > .sub-menu,
-        .page_item_has_children.submenu-open:hover > .sub-menu,
-        .menu-item-has-children.submenu-open.focus > .sub-menu,
-        .page_item_has_children.submenu-open.focus > .sub-menu,
-        .menu-item-has-children.submenu-open:focus-within > .sub-menu,
-        .page_item_has_children.submenu-open:focus-within > .sub-menu {
+        .menu-item-has-children.submenu-open > ul,
+        .page_item_has_children.submenu-open > ul,
+        .menu-item-has-children.submenu-open:hover > ul,
+        .page_item_has_children.submenu-open:hover > ul,
+        .menu-item-has-children.submenu-open.focus > ul,
+        .page_item_has_children.submenu-open.focus > ul,
+        .menu-item-has-children.submenu-open:focus-within > ul,
+        .page_item_has_children.submenu-open:focus-within > ul {
             visibility: visible;
             opacity: 1;
             max-height: 40rem;
