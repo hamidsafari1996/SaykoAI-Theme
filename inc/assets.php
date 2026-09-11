@@ -1,12 +1,26 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-function saykoai_scripts() {
+/**
+ * Static Customizer CSS variable defaults (fresh install fallbacks).
+ */
+function saykoai_enqueue_customizer_variables() {
+	$variables_css_path = get_parent_theme_file_path( '/assets/css/customizer-variables.css' );
 
+	wp_enqueue_style(
+		'saykoai-customizer-variables',
+		get_theme_file_uri( '/assets/css/customizer-variables.css' ),
+		array(),
+		file_exists( $variables_css_path ) ? filemtime( $variables_css_path ) : SAYKOAI_VERSION
+	);
+}
+add_action( 'wp_enqueue_scripts', 'saykoai_enqueue_customizer_variables', 5 );
+
+function saykoai_scripts() {
 	wp_enqueue_style(
 		'saykoai-customizer',
 		get_theme_file_uri( '/inc/build/css/customizer-front.css' ),
-		array( 'saykoai-dynamic-css' ),
+		array( 'saykoai-dynamic-css', 'saykoai-customizer-variables' ),
 		SAYKOAI_VERSION
 	);
 

@@ -271,7 +271,7 @@ class SaykoAI_Typography_Customizer {
         $wp_customize->add_setting('h2_typography', [
             'default'           => json_encode([
                 'font_family' => 'Roboto',
-                'font_weight' => '600',
+                'font_weight' => '700',
                 'font_style' => 'normal',
                 'font_size' => [
                     'desktop' => 36,
@@ -935,37 +935,201 @@ function saykoai_sanitize_fallback_font_family($input) {
 }
 
 /**
+ * Build a responsive typography node for default values.
+ *
+ * @param mixed  $desktop Desktop value.
+ * @param mixed  $tablet  Tablet value.
+ * @param mixed  $mobile  Mobile value.
+ * @param string $unit    CSS unit.
+ * @return array
+ */
+function saykoai_typography_responsive_default( $desktop, $tablet, $mobile, $unit = 'px' ) {
+	return array(
+		'desktop'        => $desktop,
+		'tablet'         => $tablet,
+		'mobile'         => $mobile,
+		'unit'           => $unit,
+		'_is_responsive' => true,
+	);
+}
+
+/**
+ * Registry of default typography values keyed by Customizer setting ID.
+ *
+ * @return array<string, array>
+ */
+function saykoai_get_typography_defaults_registry() {
+	static $registry = null;
+
+	if ( null !== $registry ) {
+		return $registry;
+	}
+
+	$none_transform = array(
+		'group1' => 'none',
+		'group2' => 'none',
+	);
+
+	$registry = array(
+		'base_font_typography'  => array(
+			'font_family'     => 'Roboto',
+			'font_weight'     => '400',
+			'font_style'      => 'normal',
+			'font_size'       => saykoai_typography_responsive_default( 16, 16, 16 ),
+			'line_height'     => saykoai_typography_responsive_default( 1.6, 1.6, 1.6, '' ),
+			'letter_spacing'  => saykoai_typography_responsive_default( 0, 0, 0, 'rem' ),
+			'text_transform'  => $none_transform,
+			'text_decoration' => 'none',
+		),
+		'p_typography'          => array(
+			'font_family'     => 'Roboto',
+			'font_weight'     => '400',
+			'font_style'      => 'normal',
+			'font_size'       => saykoai_typography_responsive_default( 16, 16, 16 ),
+			'line_height'     => saykoai_typography_responsive_default( 1.6, 1.6, 1.6, '' ),
+			'letter_spacing'  => saykoai_typography_responsive_default( 0, 0, 0, 'rem' ),
+			'text_transform'  => $none_transform,
+			'text_decoration' => 'none',
+		),
+		'h1_typography'         => array(
+			'font_family'     => 'Roboto',
+			'font_weight'     => '700',
+			'font_style'      => 'normal',
+			'font_size'       => saykoai_typography_responsive_default( 48, 40, 32 ),
+			'line_height'     => saykoai_typography_responsive_default( 1.1, 1.1, 1.1, '' ),
+			'letter_spacing'  => saykoai_typography_responsive_default( 0, 0, 0, 'rem' ),
+			'text_transform'  => $none_transform,
+			'text_decoration' => 'none',
+		),
+		'h2_typography'         => array(
+			'font_family'     => 'Roboto',
+			'font_weight'     => '700',
+			'font_style'      => 'normal',
+			'font_size'       => saykoai_typography_responsive_default( 36, 32, 28 ),
+			'line_height'     => saykoai_typography_responsive_default( 1.2, 1.2, 1.2, '' ),
+			'letter_spacing'  => saykoai_typography_responsive_default( 0, 0, 0, 'rem' ),
+			'text_transform'  => $none_transform,
+			'text_decoration' => 'none',
+		),
+		'h3_typography'         => array(
+			'font_family'     => 'Roboto',
+			'font_weight'     => '600',
+			'font_style'      => 'normal',
+			'font_size'       => saykoai_typography_responsive_default( 28, 24, 22 ),
+			'line_height'     => saykoai_typography_responsive_default( 1.3, 1.3, 1.3, '' ),
+			'letter_spacing'  => saykoai_typography_responsive_default( 0, 0, 0, 'rem' ),
+			'text_transform'  => $none_transform,
+			'text_decoration' => 'none',
+		),
+		'h4_typography'         => array(
+			'font_family'     => 'Roboto',
+			'font_weight'     => '500',
+			'font_style'      => 'normal',
+			'font_size'       => saykoai_typography_responsive_default( 24, 20, 18 ),
+			'line_height'     => saykoai_typography_responsive_default( 1.4, 1.4, 1.4, '' ),
+			'letter_spacing'  => saykoai_typography_responsive_default( 0, 0, 0, 'rem' ),
+			'text_transform'  => $none_transform,
+			'text_decoration' => 'none',
+		),
+		'h5_typography'         => array(
+			'font_family'     => 'Roboto',
+			'font_weight'     => '500',
+			'font_style'      => 'normal',
+			'font_size'       => saykoai_typography_responsive_default( 20, 18, 16 ),
+			'line_height'     => saykoai_typography_responsive_default( 1.4, 1.4, 1.4, '' ),
+			'letter_spacing'  => saykoai_typography_responsive_default( 0, 0, 0, 'rem' ),
+			'text_transform'  => $none_transform,
+			'text_decoration' => 'none',
+		),
+		'h6_typography'         => array(
+			'font_family'     => 'Roboto',
+			'font_weight'     => '500',
+			'font_style'      => 'normal',
+			'font_size'       => saykoai_typography_responsive_default( 18, 16, 14 ),
+			'line_height'     => saykoai_typography_responsive_default( 1.4, 1.4, 1.4, '' ),
+			'letter_spacing'  => saykoai_typography_responsive_default( 0, 0, 0, 'rem' ),
+			'text_transform'  => $none_transform,
+			'text_decoration' => 'none',
+		),
+		'button_typography'     => array(
+			'font_family'     => 'Roboto',
+			'font_weight'     => '500',
+			'font_style'      => 'normal',
+			'font_size'       => saykoai_typography_responsive_default( 14, 14, 13 ),
+			'line_height'     => saykoai_typography_responsive_default( 1.4, 1.4, 1.4, '' ),
+			'letter_spacing'  => saykoai_typography_responsive_default( 0.5, 0.5, 0.5, 'px' ),
+			'text_transform'  => array(
+				'group1' => 'uppercase',
+				'group2' => 'none',
+			),
+			'text_decoration' => 'none',
+		),
+		'quote_typography'      => array(
+			'font_family'     => 'Roboto',
+			'font_weight'     => '400',
+			'font_style'      => 'italic',
+			'font_size'       => saykoai_typography_responsive_default( 18, 16, 16 ),
+			'line_height'     => saykoai_typography_responsive_default( 1.6, 1.6, 1.6, '' ),
+			'letter_spacing'  => saykoai_typography_responsive_default( 0, 0, 0, 'px' ),
+			'text_transform'  => $none_transform,
+			'text_decoration' => 'none',
+		),
+		'pullquote_typography'  => array(
+			'font_family'     => 'Roboto',
+			'font_weight'     => '300',
+			'font_style'      => 'normal',
+			'font_size'       => saykoai_typography_responsive_default( 24, 20, 18 ),
+			'line_height'     => saykoai_typography_responsive_default( 1.4, 1.4, 1.4, '' ),
+			'letter_spacing'  => saykoai_typography_responsive_default( 1, 0.8, 0.6, 'px' ),
+			'text_transform'  => $none_transform,
+			'text_decoration' => 'none',
+		),
+		'figcaption_typography' => array(
+			'font_family'     => 'Roboto',
+			'font_weight'     => '400',
+			'font_style'      => 'normal',
+			'font_size'       => saykoai_typography_responsive_default( 12, 12, 11 ),
+			'line_height'     => saykoai_typography_responsive_default( 1.4, 1.4, 1.4, '' ),
+			'letter_spacing'  => saykoai_typography_responsive_default( 0.5, 0.5, 0.5, 'px' ),
+			'text_transform'  => $none_transform,
+			'text_decoration' => 'none',
+		),
+	);
+
+	return $registry;
+}
+
+/**
+ * Get default typography data for a Customizer setting.
+ *
+ * @param string $setting_name Customizer setting ID.
+ * @return array|null
+ */
+function saykoai_get_typography_default_data( $setting_name ) {
+	$registry = saykoai_get_typography_defaults_registry();
+
+	return isset( $registry[ $setting_name ] ) ? $registry[ $setting_name ] : null;
+}
+
+/**
+ * Get default typography JSON for a Customizer setting.
+ *
+ * Used when theme_mod is empty on fresh install so front-end CSS variables still output.
+ *
+ * @param string $setting_name Customizer setting ID.
+ * @return string JSON string or empty string.
+ */
+function saykoai_get_default_typography_json( $setting_name ) {
+	$data = saykoai_get_typography_default_data( $setting_name );
+
+	return $data ? wp_json_encode( $data ) : '';
+}
+
+/**
  * Get default base font typography (used when theme_mod is empty on fresh install).
  *
  * @return string JSON-encoded default typography.
  */
 function saykoai_get_default_base_font_typography() {
-	return json_encode( array(
-		'font_family'   => 'Roboto',
-		'font_weight'   => '400',
-		'font_style'    => 'normal',
-		'font_size'     => array(
-			'desktop'         => 16,
-			'tablet'          => 16,
-			'mobile'          => 16,
-			'unit'            => 'px',
-			'_is_responsive'   => true,
-		),
-		'line_height'   => array(
-			'desktop'         => 1.6,
-			'tablet'          => 1.6,
-			'mobile'          => 1.6,
-			'unit'            => '',
-			'_is_responsive'   => true,
-		),
-		'letter_spacing' => array(
-			'desktop'         => 0,
-			'tablet'          => 0,
-			'mobile'          => 0,
-			'unit'            => 'rem',
-			'_is_responsive'   => true,
-		),
-		'text_transform' => array( 'group1' => 'none', 'group2' => 'none' ),
-		'text_decoration' => 'none',
-	) );
+	return saykoai_get_default_typography_json( 'base_font_typography' );
 }

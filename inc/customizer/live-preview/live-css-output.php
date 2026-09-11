@@ -40,8 +40,8 @@ function saykoai_output_dynamic_css() {
         wp_add_inline_style( 'saykoai-dynamic-css', $css );
     }
 }
-// Register early so theme/plugin styles can depend on it; inline content added in wp_head
+// Register early so theme/plugin styles can depend on it; inline content added before front-end CSS enqueues.
 add_action( 'wp_enqueue_scripts', function () {
-    wp_register_style( 'saykoai-dynamic-css', false, array(), null );
+    wp_register_style( 'saykoai-dynamic-css', false, array( 'saykoai-customizer-variables' ), null );
 }, 1 );
-add_action( 'wp_head', 'saykoai_output_dynamic_css', 5 );
+add_action( 'wp_enqueue_scripts', 'saykoai_output_dynamic_css', 8 );

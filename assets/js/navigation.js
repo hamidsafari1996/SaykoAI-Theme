@@ -111,14 +111,14 @@
 			}
 
 			const link = parent.querySelector( ':scope > a' );
-			const submenu = parent.querySelector( ':scope > .sub-menu' );
+			const submenu = parent.querySelector( ':scope > ul' );
 
 			if ( ! link || ! submenu ) {
 				return;
 			}
 
 			if ( ! submenu.id ) {
-				submenu.id = 'sub-menu-' + ( parent.id || Math.random().toString( 36 ).slice( 2, 9 ) );
+				submenu.id = 'submenu-' + ( parent.id || Math.random().toString( 36 ).slice( 2, 9 ) );
 			}
 
 			const toggle = document.createElement( 'button' );

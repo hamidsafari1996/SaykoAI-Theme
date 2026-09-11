@@ -418,9 +418,10 @@ class SaykoAI_Font_Manager {
             'pullquote_typography',
             'figcaption_typography'
         ];
-        $base_font_default = function_exists( 'saykoai_get_default_base_font_typography' ) ? saykoai_get_default_base_font_typography() : '';
         foreach ( $typography_settings as $setting ) {
-            $default = ( 'base_font_typography' === $setting && $base_font_default ) ? $base_font_default : '';
+            $default = function_exists( 'saykoai_get_default_typography_json' )
+                ? saykoai_get_default_typography_json( $setting )
+                : '';
             $typography_data = get_theme_mod( $setting, $default );
             if ( $typography_data ) {
                 $data = is_array( $typography_data ) ? $typography_data : json_decode( $typography_data, true );

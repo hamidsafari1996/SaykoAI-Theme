@@ -42,12 +42,20 @@ function saykoai_get_typography_font_families() {
 		'breadcrumbs_font_typography',
 	);
 
-	$base_default = function_exists( 'saykoai_get_default_base_font_typography' ) ? saykoai_get_default_base_font_typography() : '';
-	$seen        = array();
+	$seen = array();
 
 	foreach ( $setting_ids as $setting_id ) {
-		$default = ( $setting_id === 'base_font_typography' ) ? $base_default : '';
-		$raw     = get_theme_mod( $setting_id, $default );
+		$default = '';
+
+		if ( function_exists( 'saykoai_get_default_typography_json' ) ) {
+			$default = saykoai_get_default_typography_json( $setting_id );
+		}
+
+		if ( '' === $default && 'breadcrumbs_font_typography' === $setting_id && function_exists( 'saykoai_get_default_breadcrumbs_font_typography_json' ) ) {
+			$default = saykoai_get_default_breadcrumbs_font_typography_json();
+		}
+
+		$raw = get_theme_mod( $setting_id, $default );
 		if ( ! $raw ) {
 			continue;
 		}

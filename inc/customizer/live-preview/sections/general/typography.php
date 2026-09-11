@@ -107,10 +107,14 @@ function saykoai_dynamic_css_typography() {
 	);
 
 	foreach ( $typography_settings as $setting_name => $prefix ) {
-		$typography_default = '';
-		if ( 'breadcrumbs_font_typography' === $setting_name && function_exists( 'saykoai_get_default_breadcrumbs_font_typography_json' ) ) {
+		$typography_default = function_exists( 'saykoai_get_default_typography_json' )
+			? saykoai_get_default_typography_json( $setting_name )
+			: '';
+
+		if ( '' === $typography_default && 'breadcrumbs_font_typography' === $setting_name && function_exists( 'saykoai_get_default_breadcrumbs_font_typography_json' ) ) {
 			$typography_default = saykoai_get_default_breadcrumbs_font_typography_json();
 		}
+
 		$typography_data = get_theme_mod( $setting_name, $typography_default );
 		if ( $typography_data ) {
 			$data = is_array( $typography_data ) ? $typography_data : json_decode( $typography_data, true );
