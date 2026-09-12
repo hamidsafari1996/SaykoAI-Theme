@@ -261,7 +261,7 @@ class SaykoAI_Comments_Customizer {
         $wp_customize->add_setting(
             'comments_meta_footer_bg_color',
             array(
-                'default'           => 'transparent',
+                'default'           => 'rgba(0, 0, 0, 0)',
                 'sanitize_callback' => 'saykoai_sanitize_color',
                 'transport'         => 'postMessage',
             )

@@ -66,6 +66,18 @@ function saykoai_dynamic_css_search() {
 	$posts_per_page_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 5;
 	$css .= ' --theme-customizer-search-posts-per-page: ' . get_theme_mod( 'search_posts_per_page', $posts_per_page_default ) . ';';
 
+	foreach ( array(
+		'post-category-color'              => array( 'setting' => 'search_post_category_color', 'default' => $post_category_defaults['color'] ),
+		'post-category-hover-color'        => array( 'setting' => 'search_post_category_hover_color', 'default' => $post_category_defaults['hover_color'] ),
+		'post-category-bg-color'           => array( 'setting' => 'search_post_category_bg_color', 'default' => $post_category_defaults['bg_color'] ),
+		'post-category-bg-hover-color'     => array( 'setting' => 'search_post_category_bg_hover_color', 'default' => $post_category_defaults['bg_hover_color'] ),
+		'post-category-border-style'       => array( 'setting' => 'search_post_category_border_style', 'default' => 'none' ),
+		'post-category-border-color'       => array( 'setting' => 'search_post_category_border_color', 'default' => $post_category_defaults['border_color'] ),
+		'post-category-border-hover-color' => array( 'setting' => 'search_post_category_border_hover_color', 'default' => $post_category_defaults['border_hover_color'] ),
+	) as $var => $config ) {
+		$css .= ' --theme-customizer-search-' . $var . ': ' . get_theme_mod( $config['setting'], $config['default'] ) . ';';
+	}
+
 	$add_search_typography_alias = static function( $name, $value ) use ( &$css ) {
 		if ( is_search() ) {
 			$css .= " --theme-customizer-categories-{$name}: {$value};";

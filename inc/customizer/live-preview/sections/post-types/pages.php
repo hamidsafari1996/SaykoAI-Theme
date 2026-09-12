@@ -29,9 +29,9 @@ function saykoai_dynamic_css_pages() {
 
 	// Content spacing
 	$pages_content_spacing = get_theme_mod( 'pages_content_spacing', json_encode( array(
-		'desktop'        => array( 'top' => 40, 'right' => 40, 'bottom' => 40, 'left' => 40, 'unit' => 'px' ),
-		'tablet'         => array( 'top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'unit' => 'px' ),
-		'mobile'         => array( 'top' => 20, 'right' => 20, 'bottom' => 20, 'left' => 20, 'unit' => 'px' ),
+		'desktop'        => array( 'top' => 40, 'right' => 0, 'bottom' => 40, 'left' => 0, 'unit' => 'px' ),
+		'tablet'         => array( 'top' => 30, 'right' => 0, 'bottom' => 30, 'left' => 0, 'unit' => 'px' ),
+		'mobile'         => array( 'top' => 20, 'right' => 0, 'bottom' => 20, 'left' => 0, 'unit' => 'px' ),
 		'_is_responsive' => true,
 	) ) );
 
@@ -44,20 +44,20 @@ function saykoai_dynamic_css_pages() {
 					$d    = $spacing_data[ $device ];
 					$u    = $d['unit'] ?? 'px';
 					$top  = $d['top'] ?? ( 'desktop' === $device ? 40 : ( 'tablet' === $device ? 30 : 20 ) );
-					$right  = $d['right'] ?? ( 'desktop' === $device ? 40 : ( 'tablet' === $device ? 30 : 20 ) );
+					$right  = $d['right'] ?? 0;
 					$bottom = $d['bottom'] ?? ( 'desktop' === $device ? 40 : ( 'tablet' === $device ? 30 : 20 ) );
-					$left   = $d['left'] ?? ( 'desktop' === $device ? 40 : ( 'tablet' === $device ? 30 : 20 ) );
+					$left   = $d['left'] ?? 0;
 					$css .= " --theme-customizer-pages-content-spacing{$suffix}: {$top}{$u} {$right}{$u} {$bottom}{$u} {$left}{$u};";
 				} else {
-					$val = 'desktop' === $device ? '40px 40px 40px 40px' : ( 'tablet' === $device ? '30px 30px 30px 30px' : '20px 20px 20px 20px' );
+					$val = 'desktop' === $device ? '40px 0 40px 0' : ( 'tablet' === $device ? '30px 0 30px 0' : '20px 0 20px 0' );
 					$css .= " --theme-customizer-pages-content-spacing{$suffix}: {$val};";
 				}
 			}
 		}
 	} else {
-		$css .= ' --theme-customizer-pages-content-spacing: 40px 40px 40px 40px;';
-		$css .= ' --theme-customizer-pages-content-spacing-tablet: 30px 30px 30px 30px;';
-		$css .= ' --theme-customizer-pages-content-spacing-mobile: 20px 20px 20px 20px;';
+		$css .= ' --theme-customizer-pages-content-spacing: 40px 0 40px 0;';
+		$css .= ' --theme-customizer-pages-content-spacing-tablet: 30px 0 30px 0;';
+		$css .= ' --theme-customizer-pages-content-spacing-mobile: 20px 0 20px 0;';
 	}
 
 	// Border radius

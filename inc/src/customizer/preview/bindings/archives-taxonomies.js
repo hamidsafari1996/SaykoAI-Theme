@@ -144,6 +144,30 @@ export function registerArchivesTaxonomiesPreview(wp) {
         });
     });
 
+    const bindArchivePostCategoryColors = (prefix) => {
+        const categoryMap = [
+            [`${prefix}_post_category_color`, `--theme-customizer-${prefix}-post-category-color`, '--theme-customizer-categories-post-category-color'],
+            [`${prefix}_post_category_hover_color`, `--theme-customizer-${prefix}-post-category-hover-color`, '--theme-customizer-categories-post-category-hover-color'],
+            [`${prefix}_post_category_bg_color`, `--theme-customizer-${prefix}-post-category-bg-color`, '--theme-customizer-categories-post-category-bg-color'],
+            [`${prefix}_post_category_bg_hover_color`, `--theme-customizer-${prefix}-post-category-bg-hover-color`, '--theme-customizer-categories-post-category-bg-hover-color'],
+            [`${prefix}_post_category_border_style`, `--theme-customizer-${prefix}-post-category-border-style`, '--theme-customizer-categories-post-category-border-style'],
+            [`${prefix}_post_category_border_color`, `--theme-customizer-${prefix}-post-category-border-color`, '--theme-customizer-categories-post-category-border-color'],
+            [`${prefix}_post_category_border_hover_color`, `--theme-customizer-${prefix}-post-category-border-hover-color`, '--theme-customizer-categories-post-category-border-hover-color'],
+        ];
+
+        categoryMap.forEach(([settingId, prefixVar, categoriesVar]) => {
+            wp.customize(settingId, (value) => {
+                value.bind((newValue) => {
+                    document.documentElement.style.setProperty(prefixVar, newValue);
+                    document.documentElement.style.setProperty(categoriesVar, newValue);
+                });
+            });
+        });
+    };
+
+    bindArchivePostCategoryColors('author');
+    bindArchivePostCategoryColors('search');
+
     // Author Page Title Color
     wp.customize('author_page_title_color', (value) => {
         value.bind((newValue) => {

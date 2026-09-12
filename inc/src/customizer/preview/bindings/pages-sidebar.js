@@ -86,7 +86,7 @@ export function registerPagesSidebarPreview(wp) {
                     if (data.desktop && typeof data.desktop === 'object') {
                         const desktop = data.desktop;
                         const unit = desktop.unit || 'px';
-                        const spacing = `${desktop.top || 40}${unit} ${desktop.right || 40}${unit} ${desktop.bottom || 40}${unit} ${desktop.left || 40}${unit}`;
+                        const spacing = `${desktop.top || 40}${unit} ${desktop.right ?? 0}${unit} ${desktop.bottom || 40}${unit} ${desktop.left ?? 0}${unit}`;
                         document.documentElement.style.setProperty('--theme-customizer-pages-content-spacing', spacing);
                     }
                     
@@ -94,7 +94,7 @@ export function registerPagesSidebarPreview(wp) {
                     if (data.tablet && typeof data.tablet === 'object') {
                         const tablet = data.tablet;
                         const unit = tablet.unit || 'px';
-                        const spacing = `${tablet.top || 30}${unit} ${tablet.right || 30}${unit} ${tablet.bottom || 30}${unit} ${tablet.left || 30}${unit}`;
+                        const spacing = `${tablet.top || 30}${unit} ${tablet.right ?? 0}${unit} ${tablet.bottom || 30}${unit} ${tablet.left ?? 0}${unit}`;
                         document.documentElement.style.setProperty('--theme-customizer-pages-content-spacing-tablet', spacing);
                     }
                     
@@ -102,7 +102,7 @@ export function registerPagesSidebarPreview(wp) {
                     if (data.mobile && typeof data.mobile === 'object') {
                         const mobile = data.mobile;
                         const unit = mobile.unit || 'px';
-                        const spacing = `${mobile.top || 20}${unit} ${mobile.right || 20}${unit} ${mobile.bottom || 20}${unit} ${mobile.left || 20}${unit}`;
+                        const spacing = `${mobile.top || 20}${unit} ${mobile.right ?? 0}${unit} ${mobile.bottom || 20}${unit} ${mobile.left ?? 0}${unit}`;
                         document.documentElement.style.setProperty('--theme-customizer-pages-content-spacing-mobile', spacing);
                     }
                 }

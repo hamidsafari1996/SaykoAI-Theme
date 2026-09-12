@@ -26,7 +26,7 @@ function saykoai_dynamic_css_comments() {
 	$comments_meta_color = get_theme_mod( 'comments_meta_color', '#6b7280' );
 	$css .= " --theme-customizer-comments-meta-color: {$comments_meta_color};";
 
-	$comments_meta_footer_bg_color = get_theme_mod( 'comments_meta_footer_bg_color', 'transparent' );
+	$comments_meta_footer_bg_color = get_theme_mod( 'comments_meta_footer_bg_color', 'rgba(0, 0, 0, 0)' );
 	$css .= ' --theme-customizer-comments-meta-footer-bg-color: ' . esc_attr( $comments_meta_footer_bg_color ) . ';';
 
 	$comments_item_bg_color = get_theme_mod( 'comments_item_bg_color', '#f9fafb' );

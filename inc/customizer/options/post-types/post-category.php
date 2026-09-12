@@ -29,10 +29,10 @@ class SaykoAI_Post_Category_Customizer {
         return function_exists( 'saykoai_get_post_category_defaults' )
             ? saykoai_get_post_category_defaults()
             : array(
-                'color'              => '#66c71c',
-                'hover_color'        => '#52a816',
-                'bg_color'           => '#e26d4d',
-                'bg_hover_color'     => '#c7583a',
+                'color'              => '#ffffff',
+                'hover_color'        => '#ffffff',
+                'bg_color'           => '#67c91d',
+                'bg_hover_color'     => '#52a816',
                 'border_color'       => 'rgba(0, 0, 0, 0)',
                 'border_hover_color' => 'rgba(0, 0, 0, 0)',
             );

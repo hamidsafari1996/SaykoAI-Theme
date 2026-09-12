@@ -78,7 +78,6 @@ body,
     #sa-primary .sa-container,
     .site-main .sa-container {
         width: 100%;
-        max-width: 100%;
         min-width: 0;
     }
     .archive-page{
@@ -1354,7 +1353,7 @@ body.home .site-main .nav-links {
                 align-items: center;
                 gap: 0.75rem;
                 margin-bottom: 0.75rem;
-                background: var(--theme-customizer-comments-meta-footer-bg-color, transparent);
+                background: var(--theme-customizer-comments-meta-footer-bg-color, rgba(0, 0, 0, 0));
             }
 
             .comment-author.vcard,
@@ -1717,14 +1716,16 @@ body:not(.saykoai-width-blocks) .single-chat-wrapper.layout-none .sa-container {
     flex-direction: column;
 }
 
-body:not(.saykoai-width-blocks) .page-wrapper.layout-narrow .sa-container {
+.page-wrapper.layout-narrow .sa-container {
     max-width: 678px;
-    margin: 0 auto;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
 }
 
-.page-wrapper.layout-wide .content-area {
-    max-width: 100%;
-    margin: 0 auto;
+.page-wrapper.layout-wide .sa-container {
+    max-width: none;
+    width: 100%;
 }
 
 
@@ -1850,6 +1851,52 @@ body.page .entry-header .entry-title {
     --theme-customizer-categories-card-spacing: var(--theme-customizer-blog-card-spacing);
     --theme-customizer-categories-card-spacing-tablet: var(--theme-customizer-blog-card-spacing-tablet);
     --theme-customizer-categories-card-spacing-mobile: var(--theme-customizer-blog-card-spacing-mobile);
+}
+
+/* Author listing: map author customizer tokens onto shared categories token names */
+.author-posts-wrapper {
+    --theme-customizer-categories-post-category-color: var(--theme-customizer-author-post-category-color);
+    --theme-customizer-categories-post-category-hover-color: var(--theme-customizer-author-post-category-hover-color);
+    --theme-customizer-categories-post-category-bg-color: var(--theme-customizer-author-post-category-bg-color);
+    --theme-customizer-categories-post-category-bg-hover-color: var(--theme-customizer-author-post-category-bg-hover-color);
+    --theme-customizer-categories-post-category-border-style: var(--theme-customizer-author-post-category-border-style);
+    --theme-customizer-categories-post-category-border-color: var(--theme-customizer-author-post-category-border-color);
+    --theme-customizer-categories-post-category-border-hover-color: var(--theme-customizer-author-post-category-border-hover-color);
+    --theme-customizer-categories-post-category-padding: var(--theme-customizer-author-post-category-padding);
+    --theme-customizer-categories-post-category-padding-tablet: var(--theme-customizer-author-post-category-padding-tablet);
+    --theme-customizer-categories-post-category-padding-mobile: var(--theme-customizer-author-post-category-padding-mobile);
+    --theme-customizer-categories-post-category-spacing: var(--theme-customizer-author-post-category-spacing);
+    --theme-customizer-categories-post-category-spacing-tablet: var(--theme-customizer-author-post-category-spacing-tablet);
+    --theme-customizer-categories-post-category-spacing-mobile: var(--theme-customizer-author-post-category-spacing-mobile);
+    --theme-customizer-categories-post-category-border-width: var(--theme-customizer-author-post-category-border-width);
+    --theme-customizer-categories-post-category-border-width-tablet: var(--theme-customizer-author-post-category-border-width-tablet);
+    --theme-customizer-categories-post-category-border-width-mobile: var(--theme-customizer-author-post-category-border-width-mobile);
+    --theme-customizer-categories-post-category-border-radius: var(--theme-customizer-author-post-category-border-radius);
+    --theme-customizer-categories-post-category-border-radius-tablet: var(--theme-customizer-author-post-category-border-radius-tablet);
+    --theme-customizer-categories-post-category-border-radius-mobile: var(--theme-customizer-author-post-category-border-radius-mobile);
+}
+
+/* Search listing: map search customizer tokens onto shared categories token names */
+.search-posts-wrapper {
+    --theme-customizer-categories-post-category-color: var(--theme-customizer-search-post-category-color);
+    --theme-customizer-categories-post-category-hover-color: var(--theme-customizer-search-post-category-hover-color);
+    --theme-customizer-categories-post-category-bg-color: var(--theme-customizer-search-post-category-bg-color);
+    --theme-customizer-categories-post-category-bg-hover-color: var(--theme-customizer-search-post-category-bg-hover-color);
+    --theme-customizer-categories-post-category-border-style: var(--theme-customizer-search-post-category-border-style);
+    --theme-customizer-categories-post-category-border-color: var(--theme-customizer-search-post-category-border-color);
+    --theme-customizer-categories-post-category-border-hover-color: var(--theme-customizer-search-post-category-border-hover-color);
+    --theme-customizer-categories-post-category-padding: var(--theme-customizer-search-post-category-padding);
+    --theme-customizer-categories-post-category-padding-tablet: var(--theme-customizer-search-post-category-padding-tablet);
+    --theme-customizer-categories-post-category-padding-mobile: var(--theme-customizer-search-post-category-padding-mobile);
+    --theme-customizer-categories-post-category-spacing: var(--theme-customizer-search-post-category-spacing);
+    --theme-customizer-categories-post-category-spacing-tablet: var(--theme-customizer-search-post-category-spacing-tablet);
+    --theme-customizer-categories-post-category-spacing-mobile: var(--theme-customizer-search-post-category-spacing-mobile);
+    --theme-customizer-categories-post-category-border-width: var(--theme-customizer-search-post-category-border-width);
+    --theme-customizer-categories-post-category-border-width-tablet: var(--theme-customizer-search-post-category-border-width-tablet);
+    --theme-customizer-categories-post-category-border-width-mobile: var(--theme-customizer-search-post-category-border-width-mobile);
+    --theme-customizer-categories-post-category-border-radius: var(--theme-customizer-search-post-category-border-radius);
+    --theme-customizer-categories-post-category-border-radius-tablet: var(--theme-customizer-search-post-category-border-radius-tablet);
+    --theme-customizer-categories-post-category-border-radius-mobile: var(--theme-customizer-search-post-category-border-radius-mobile);
 }
 
 /* Categories & Search layouts (shared) */
@@ -2017,6 +2064,32 @@ body.page .entry-header .entry-title {
                 left: 12px;
                 z-index: 2;
                 width: auto;
+                display: inline-flex;
+                align-items: center;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                font-size: 12px;
+                font-weight: 600;
+                line-height: 1.2;
+                color: var(--theme-customizer-categories-post-category-color, #ffffff);
+                background: var(--theme-customizer-categories-post-category-bg-color, #67c91d);
+                padding: var(--theme-customizer-categories-post-category-padding, 6px 10px);
+                margin: var(--theme-customizer-categories-post-category-spacing, 0);
+                border-radius: var(--theme-customizer-categories-post-category-border-radius, 4px);
+                border-style: var(--theme-customizer-categories-post-category-border-style, none);
+                border-width: var(--theme-customizer-categories-post-category-border-width, 0);
+                border-color: var(--theme-customizer-categories-post-category-border-color, rgba(0, 0, 0, 0));
+                transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+                a {
+                    color: inherit;
+                    text-decoration: none;
+                }
+
+                &:hover {
+                    background: var(--theme-customizer-categories-post-category-bg-hover-color, #52a816);
+                    border-color: var(--theme-customizer-categories-post-category-border-hover-color, rgba(0, 0, 0, 0));
+                }
             }
         }
 
@@ -2038,7 +2111,8 @@ body.page .entry-header .entry-title {
             .post-category-inline a {
                 font-weight: 600;
                 text-decoration: none;
-                background: var(--theme-customizer-categories-post-category-bg-color, transparent);
+                color: var(--theme-customizer-categories-post-category-color, #ffffff);
+                background: var(--theme-customizer-categories-post-category-bg-color, #67c91d);
                 border-color: var(--theme-customizer-categories-post-category-border-color, rgba(0, 0, 0, 0));
                 border-radius: var(--theme-customizer-categories-post-category-border-radius, 4px);
                 border-style: var(--theme-customizer-categories-post-category-border-style, none);
@@ -2048,7 +2122,8 @@ body.page .entry-header .entry-title {
                 transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 
                 &:hover {
-                    background: var(--theme-customizer-categories-post-category-bg-hover-color, transparent);
+                    color: var(--theme-customizer-categories-post-category-hover-color, #ffffff);
+                    background: var(--theme-customizer-categories-post-category-bg-hover-color, #52a816);
                     border-color: var(--theme-customizer-categories-post-category-border-hover-color, rgba(0, 0, 0, 0));
                     text-decoration: underline;
                 }
@@ -2155,21 +2230,22 @@ body.page .entry-header .entry-title {
             font-weight: 600;
             line-height: 1.2;
             transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-            background: var(--theme-customizer-categories-post-category-bg-color, rgba(31, 41, 55, 0.85));
+            color: var(--theme-customizer-categories-post-category-color, #ffffff);
+            background: var(--theme-customizer-categories-post-category-bg-color, #67c91d);
 
             &:hover {
-                background: var(--theme-customizer-categories-post-category-bg-hover-color, rgba(17, 24, 39, 0.92));
+                background: var(--theme-customizer-categories-post-category-bg-hover-color, #52a816);
                 border-color: var(--theme-customizer-categories-post-category-border-hover-color, rgba(0, 0, 0, 0));
             }
 
             a {
-                color: var(--theme-customizer-categories-post-category-color, #e26d4d);
+                color: inherit;
                 text-decoration: none;
                 font-size: 0.789rem;
                 font-weight: 700;
                 transition: color 0.2s ease;
                 &:hover {
-                    color: var(--theme-customizer-categories-post-category-hover-color, #c7583a);
+                    color: var(--theme-customizer-categories-post-category-hover-color, #ffffff);
                 }
             }
         }

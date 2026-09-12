@@ -185,9 +185,9 @@ class SaykoAI_Pages_Customizer {
         // Page Content Spacing
         $wp_customize->add_setting('pages_content_spacing', array(
             'default' => json_encode([
-                'desktop' => ['top' => 40, 'right' => 40, 'bottom' => 40, 'left' => 40, 'unit' => 'px'],
-                'tablet' => ['top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'unit' => 'px'],
-                'mobile' => ['top' => 20, 'right' => 20, 'bottom' => 20, 'left' => 20, 'unit' => 'px'],
+                'desktop' => ['top' => 40, 'right' => 0, 'bottom' => 40, 'left' => 0, 'unit' => 'px'],
+                'tablet' => ['top' => 30, 'right' => 0, 'bottom' => 30, 'left' => 0, 'unit' => 'px'],
+                'mobile' => ['top' => 20, 'right' => 0, 'bottom' => 20, 'left' => 0, 'unit' => 'px'],
                 '_is_responsive' => true,
             ]),
             'sanitize_callback' => array('Saykoai_Spacing_Control', 'sanitize_spacing'),

@@ -536,10 +536,10 @@
     --theme-customizer-blog-card-design: editorial;
     --theme-customizer-blog-posts-per-page: 5;
     --theme-customizer-blog-show-title: 0;
-    --theme-customizer-blog-post-category-color: #66c71c;
-    --theme-customizer-blog-post-category-hover-color: #52a816;
-    --theme-customizer-blog-post-category-bg-color: #e26d4d;
-    --theme-customizer-blog-post-category-bg-hover-color: #c7583a;
+    --theme-customizer-blog-post-category-color: #ffffff;
+    --theme-customizer-blog-post-category-hover-color: #ffffff;
+    --theme-customizer-blog-post-category-bg-color: #67c91d;
+    --theme-customizer-blog-post-category-bg-hover-color: #52a816;
     --theme-customizer-blog-read-more-bg-color: #66c71c;
     --theme-customizer-blog-read-more-bg-hover-color: #52a816;
     --theme-customizer-blog-read-more-border-color: #66c71c;
@@ -552,10 +552,10 @@
     --theme-customizer-categories-card-design: editorial;
     --theme-customizer-categories-posts-per-page: 5;
     --theme-customizer-categories-show-title: 0;
-    --theme-customizer-categories-post-category-color: #66c71c;
-    --theme-customizer-categories-post-category-hover-color: #52a816;
-    --theme-customizer-categories-post-category-bg-color: #e26d4d;
-    --theme-customizer-categories-post-category-bg-hover-color: #c7583a;
+    --theme-customizer-categories-post-category-color: #ffffff;
+    --theme-customizer-categories-post-category-hover-color: #ffffff;
+    --theme-customizer-categories-post-category-bg-color: #67c91d;
+    --theme-customizer-categories-post-category-bg-hover-color: #52a816;
     --theme-customizer-categories-read-more-bg-color: #66c71c;
     --theme-customizer-categories-read-more-bg-hover-color: #52a816;
     --theme-customizer-categories-read-more-border-color: #66c71c;
@@ -574,9 +574,9 @@
     --theme-customizer-pages-background-color: #ffffff;
     
     /* Pages Content Spacing (Responsive) */
-    --theme-customizer-pages-content-spacing: 40px 40px 40px 40px;
-    --theme-customizer-pages-content-spacing-tablet: 30px 30px 30px 30px;
-    --theme-customizer-pages-content-spacing-mobile: 20px 20px 20px 20px;
+    --theme-customizer-pages-content-spacing: 40px 0 40px 0;
+    --theme-customizer-pages-content-spacing-tablet: 30px 0 30px 0;
+    --theme-customizer-pages-content-spacing-mobile: 20px 0 20px 0;
 
     /* Pages Border Radius (Responsive) */
     --theme-customizer-pages-border-radius: 8px;
@@ -626,10 +626,10 @@
     --theme-customizer-author-card-spacing-mobile: 10px;
 
     /* Author Post Category */
-    --theme-customizer-author-post-category-color: #66c71c;
-    --theme-customizer-author-post-category-hover-color: #52a816;
-    --theme-customizer-author-post-category-bg-color: #e26d4d;
-    --theme-customizer-author-post-category-bg-hover-color: #c7583a;
+    --theme-customizer-author-post-category-color: #ffffff;
+    --theme-customizer-author-post-category-hover-color: #ffffff;
+    --theme-customizer-author-post-category-bg-color: #67c91d;
+    --theme-customizer-author-post-category-bg-hover-color: #52a816;
 
     /* Author Read More */
     --theme-customizer-author-read-more-bg-color: #66c71c;
@@ -691,10 +691,10 @@
     --theme-customizer-search-card-spacing-mobile: 10px;
 
     /* Search Post Category */
-    --theme-customizer-search-post-category-color: #66c71c;
-    --theme-customizer-search-post-category-hover-color: #52a816;
-    --theme-customizer-search-post-category-bg-color: #e26d4d;
-    --theme-customizer-search-post-category-bg-hover-color: #c7583a;
+    --theme-customizer-search-post-category-color: #ffffff;
+    --theme-customizer-search-post-category-hover-color: #ffffff;
+    --theme-customizer-search-post-category-bg-color: #67c91d;
+    --theme-customizer-search-post-category-bg-hover-color: #52a816;
 
     /* Search Read More */
     --theme-customizer-search-read-more-bg-color: #66c71c;
@@ -747,7 +747,7 @@
     --theme-customizer-comments-count-color: #1f2937;
     --theme-customizer-comments-text-color: #374151;
     --theme-customizer-comments-meta-color: #6b7280;
-    --theme-customizer-comments-meta-footer-bg-color: transparent;
+    --theme-customizer-comments-meta-footer-bg-color: rgba(0, 0, 0, 0);
     --theme-customizer-comments-item-bg-color: #f9fafb;
     --theme-customizer-comments-item-border-color: #e1e8ed;
     --theme-customizer-comments-item-border-width: 1px;
