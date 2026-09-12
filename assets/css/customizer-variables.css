@@ -13,7 +13,7 @@
        =========================================== */
     
     /* Maximum Site Width */
-    --theme-customizer-container-max-width: 1900px;
+    --theme-customizer-container-max-width: 1290px;
     --theme-customizer-container-max-width-tablet: 1024px;
     --theme-customizer-container-max-width-mobile: 700px;
     
@@ -37,6 +37,13 @@
     --theme-customizer-wide-alignment-offset-tablet: 50px;
     --theme-customizer-wide-alignment-offset-mobile: 20px;
     
+    /* Global content element defaults */
+    --theme-customizer-blockquote-border-color: #66c71c;
+    --theme-customizer-table-border-color: #e1e8ed;
+    --theme-customizer-code-background-color: #f2f5f7;
+    --theme-customizer-kbd-background-color: #f2f5f7;
+    --theme-customizer-pre-background-color: #f2f5f7;
+
     /* ===========================================
        COLOR VARIABLES
        =========================================== */
@@ -53,19 +60,19 @@
     --theme-customizer-global-palette-9: #ffffff;
     
     /* Base Colors */
-    --theme-customizer-base-text-color: #333333;
+    --theme-customizer-base-text-color: #3A4F66;
     --theme-customizer-links-color: #0073aa;
     --theme-customizer-links-hover-color: #005177;
     --theme-customizer-text-selection-color: #0073aa;
     --theme-customizer-borders-color: #e1e5e9;
     
     /* Heading Colors */
-    --theme-customizer-h1-color: #1a1a1a;
-    --theme-customizer-h2-color: #1a1a1a;
-    --theme-customizer-h3-color: #1a1a1a;
-    --theme-customizer-h4-color: #1a1a1a;
-    --theme-customizer-h5-color: #1a1a1a;
-    --theme-customizer-h6-color: #1a1a1a;
+    --theme-customizer-h1-color: #192a3d;
+    --theme-customizer-h2-color: #192a3d;
+    --theme-customizer-h3-color: #192a3d;
+    --theme-customizer-h4-color: #192a3d;
+    --theme-customizer-h5-color: #192a3d;
+    --theme-customizer-h6-color: #192a3d;
     
     /* Site Background */
     --theme-customizer-site-background: #ffffff;
@@ -224,6 +231,10 @@
     --theme-customizer-button-letter-spacing-mobile: 0.5px;
     --theme-customizer-button-text-transform: uppercase;
     --theme-customizer-button-text-decoration: none;
+    --theme-customizer-button-bg-color: #66c71c;
+    --theme-customizer-button-bg-hover-color: #52a816;
+    --theme-customizer-button-border-color: #66c71c;
+    --theme-customizer-button-border-hover-color: #52a816;
     
     /* Quote Typography */
     --theme-customizer-quote-font-family: 'System Default', sans-serif;
@@ -519,6 +530,38 @@
     --theme-customizer-sidebar-position: right;
 }
 
+/* Blog Variables */
+:root {
+    --theme-customizer-blog-layout: grid;
+    --theme-customizer-blog-card-design: editorial;
+    --theme-customizer-blog-posts-per-page: 5;
+    --theme-customizer-blog-show-title: 0;
+    --theme-customizer-blog-post-category-color: #66c71c;
+    --theme-customizer-blog-post-category-hover-color: #52a816;
+    --theme-customizer-blog-post-category-bg-color: #e26d4d;
+    --theme-customizer-blog-post-category-bg-hover-color: #c7583a;
+    --theme-customizer-blog-read-more-bg-color: #66c71c;
+    --theme-customizer-blog-read-more-bg-hover-color: #52a816;
+    --theme-customizer-blog-read-more-border-color: #66c71c;
+    --theme-customizer-blog-read-more-border-hover-color: #52a816;
+}
+
+/* Categories Variables (mirrors Blog) */
+:root {
+    --theme-customizer-categories-layout: grid;
+    --theme-customizer-categories-card-design: editorial;
+    --theme-customizer-categories-posts-per-page: 5;
+    --theme-customizer-categories-show-title: 0;
+    --theme-customizer-categories-post-category-color: #66c71c;
+    --theme-customizer-categories-post-category-hover-color: #52a816;
+    --theme-customizer-categories-post-category-bg-color: #e26d4d;
+    --theme-customizer-categories-post-category-bg-hover-color: #c7583a;
+    --theme-customizer-categories-read-more-bg-color: #66c71c;
+    --theme-customizer-categories-read-more-bg-hover-color: #52a816;
+    --theme-customizer-categories-read-more-border-color: #66c71c;
+    --theme-customizer-categories-read-more-border-hover-color: #52a816;
+}
+
 /* Pages Variables */
 :root {
     /* Pages Layout */
@@ -541,13 +584,15 @@
     --theme-customizer-pages-border-radius-mobile: 8px;
 }
 
-/* Author Page Variables (defaults mirror Categories) */
+/* Author Page Variables (defaults mirror Blog) */
  :root {
     /* Author Layout */
-    --theme-customizer-author-layout: normal;
+    --theme-customizer-author-layout: grid;
+    --theme-customizer-author-card-design: editorial;
+    --theme-customizer-author-posts-per-page: 5;
     
     /* Author Toggles */
-    --theme-customizer-author-show-title: 1;
+    --theme-customizer-author-show-title: 0;
     --theme-customizer-author-show-image: 1;
     --theme-customizer-author-show-post-title: 1;
     --theme-customizer-author-show-excerpt: 1;
@@ -580,27 +625,35 @@
     --theme-customizer-author-card-spacing-tablet: 15px;
     --theme-customizer-author-card-spacing-mobile: 10px;
 
+    /* Author Post Category */
+    --theme-customizer-author-post-category-color: #66c71c;
+    --theme-customizer-author-post-category-hover-color: #52a816;
+    --theme-customizer-author-post-category-bg-color: #e26d4d;
+    --theme-customizer-author-post-category-bg-hover-color: #c7583a;
+
     /* Author Read More */
-    --theme-customizer-author-read-more-bg-color: #2563eb;
-    --theme-customizer-author-read-more-bg-hover-color: #1d4ed8;
+    --theme-customizer-author-read-more-bg-color: #66c71c;
+    --theme-customizer-author-read-more-bg-hover-color: #52a816;
     --theme-customizer-author-read-more-text-color: #ffffff;
     --theme-customizer-author-read-more-text-hover-color: #ffffff;
     --theme-customizer-author-read-more-border-style: solid;
     --theme-customizer-author-read-more-border-width: 1px;
-    --theme-customizer-author-read-more-border-color: #2563eb;
-    --theme-customizer-author-read-more-border-hover-color: #1d4ed8;
+    --theme-customizer-author-read-more-border-color: #66c71c;
+    --theme-customizer-author-read-more-border-hover-color: #52a816;
     --theme-customizer-author-read-more-border-radius: 4px;
     --theme-customizer-author-read-more-border-radius-tablet: 4px;
     --theme-customizer-author-read-more-border-radius-mobile: 4px;
  }
 
-/* Search Variables (defaults mirror Categories) */
+/* Search Variables (defaults mirror Blog) */
  :root {
     /* Search Layout */
-    --theme-customizer-search-layout: normal;
+    --theme-customizer-search-layout: grid;
+    --theme-customizer-search-card-design: editorial;
+    --theme-customizer-search-posts-per-page: 5;
     
     /* Search Toggles */
-    --theme-customizer-search-show-title: 1;
+    --theme-customizer-search-show-title: 0;
     --theme-customizer-search-show-image: 1;
     --theme-customizer-search-show-post-title: 1;
     --theme-customizer-search-show-excerpt: 1;
@@ -637,28 +690,35 @@
     --theme-customizer-search-card-spacing-tablet: 15px;
     --theme-customizer-search-card-spacing-mobile: 10px;
 
+    /* Search Post Category */
+    --theme-customizer-search-post-category-color: #66c71c;
+    --theme-customizer-search-post-category-hover-color: #52a816;
+    --theme-customizer-search-post-category-bg-color: #e26d4d;
+    --theme-customizer-search-post-category-bg-hover-color: #c7583a;
+
     /* Search Read More */
-    --theme-customizer-search-read-more-bg-color: #2563eb;
-    --theme-customizer-search-read-more-bg-hover-color: #1d4ed8;
+    --theme-customizer-search-read-more-bg-color: #66c71c;
+    --theme-customizer-search-read-more-bg-hover-color: #52a816;
     --theme-customizer-search-read-more-text-color: #ffffff;
     --theme-customizer-search-read-more-text-hover-color: #ffffff;
     --theme-customizer-search-read-more-border-style: solid;
     --theme-customizer-search-read-more-border-width: 1px;
-    --theme-customizer-search-read-more-border-color: #2563eb;
-    --theme-customizer-search-read-more-border-hover-color: #1d4ed8;
+    --theme-customizer-search-read-more-border-color: #66c71c;
+    --theme-customizer-search-read-more-border-hover-color: #52a816;
     --theme-customizer-search-read-more-border-radius: 4px;
     --theme-customizer-search-read-more-border-radius-tablet: 4px;
     --theme-customizer-search-read-more-border-radius-mobile: 4px;
 
     /* Single Post Variables */
-    --theme-customizer-single-post-content-spacing: 40px;
-    --theme-customizer-single-post-content-spacing-tablet: 30px;
+    --theme-customizer-single-post-content-spacing: 20px;
+    --theme-customizer-single-post-content-spacing-tablet: 20px;
     --theme-customizer-single-post-content-spacing-mobile: 20px;
-    --theme-customizer-single-post-content-padding: 40px 40px 40px 40px;
-    --theme-customizer-single-post-content-padding-tablet: 30px 30px 30px 30px;
-    --theme-customizer-single-post-content-padding-mobile: 20px 20px 20px 20px;
+    --theme-customizer-single-post-content-padding: 20px 0 20px 0;
+    --theme-customizer-single-post-content-padding-tablet: 20px 0 20px 0;
+    --theme-customizer-single-post-content-padding-mobile: 20px 0 20px 0;
     --theme-customizer-single-post-layout: narrow;
     --theme-customizer-single-post-show-title: 1;
+    --theme-customizer-single-post-show-excerpt: 1;
     --theme-customizer-single-post-title-color: #1f2937;
     --theme-customizer-single-post-author-name-color: #1f2937;
     --theme-customizer-single-post-reading-time-color: #1f2937;
@@ -682,6 +742,41 @@
     --theme-customizer-pagination-dots-color: #6c757d;
     --theme-customizer-pagination-dots-font-size: 0.875rem;
  }
+/* Comments Variables */
+:root {
+    --theme-customizer-comments-count-color: #1f2937;
+    --theme-customizer-comments-text-color: #374151;
+    --theme-customizer-comments-meta-color: #6b7280;
+    --theme-customizer-comments-meta-footer-bg-color: transparent;
+    --theme-customizer-comments-item-bg-color: #f9fafb;
+    --theme-customizer-comments-item-border-color: #e1e8ed;
+    --theme-customizer-comments-item-border-width: 1px;
+    --theme-customizer-comments-item-border-radius: 8px;
+    --theme-customizer-comments-side-border-width: 1px;
+    --theme-customizer-comments-side-border-color: #e1e8ed;
+    --theme-customizer-comments-form-label-color: #374151;
+    --theme-customizer-comments-textarea-min-height: 120px;
+    --theme-customizer-comments-area-margin-top: 32px;
+    --theme-customizer-comments-show-avatars: 1;
+    --theme-customizer-comments-show-dates: 1;
+    --theme-customizer-comments-submit-font-color: #ffffff;
+    --theme-customizer-comments-submit-font-hover-color: #ffffff;
+    --theme-customizer-comments-submit-bg-color: #66c71c;
+    --theme-customizer-comments-submit-bg-hover-color: #52a816;
+    --theme-customizer-comments-submit-border-style: solid;
+    --theme-customizer-comments-submit-border-width: 1px;
+    --theme-customizer-comments-submit-border-color: #66c71c;
+    --theme-customizer-comments-submit-border-hover-color: #52a816;
+    --theme-customizer-comments-submit-padding-top: 5px;
+    --theme-customizer-comments-submit-padding-right: 20px;
+    --theme-customizer-comments-submit-padding-bottom: 5px;
+    --theme-customizer-comments-submit-padding-left: 20px;
+    --theme-customizer-comments-submit-border-radius-top: 4px;
+    --theme-customizer-comments-submit-border-radius-right: 4px;
+    --theme-customizer-comments-submit-border-radius-bottom: 4px;
+    --theme-customizer-comments-submit-border-radius-left: 4px;
+}
+
 /* Archive Page Variables */
  :root {
     /* Archive Page Padding */

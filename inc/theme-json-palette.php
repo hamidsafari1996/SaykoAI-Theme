@@ -231,7 +231,7 @@ function saykoai_theme_json_inject_customizer_data( $theme_json ) {
 		}
 		$palette[] = array( 'slug' => 'background', 'color' => $bg_color, 'name' => __( 'Background', 'saykoai' ) );
 		// Text color
-		$text_color = get_theme_mod( 'base_text_color', '#333333' );
+		$text_color = get_theme_mod( 'base_text_color', '#3A4F66' );
 		if ( is_string( $text_color ) && $text_color !== '' ) {
 			$palette[] = array( 'slug' => 'text', 'color' => $text_color, 'name' => __( 'Text', 'saykoai' ) );
 		}
@@ -276,7 +276,7 @@ function saykoai_theme_json_inject_customizer_data( $theme_json ) {
 	$styles_update = array(
 		'color' => array(
 			'background' => $bg_color,
-			'text'       => 'var(--wp--preset--color--text, #333333)',
+			'text'       => 'var(--wp--preset--color--text, #3A4F66)',
 		),
 	);
 	if ( ! empty( $font_families ) ) {

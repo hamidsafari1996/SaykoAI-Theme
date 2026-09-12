@@ -11,6 +11,15 @@ class SaykoAI_Categories_Customizer {
     }
 
     private function register_categories_settings( WP_Customize_Manager $wp_customize ) {
+        $read_more_defaults = function_exists( 'saykoai_get_archive_read_more_color_defaults' )
+            ? saykoai_get_archive_read_more_color_defaults()
+            : array(
+                'bg_color'           => '#66c71c',
+                'bg_hover_color'     => '#52a816',
+                'border_color'       => '#66c71c',
+                'border_hover_color' => '#52a816',
+            );
+
         // Categories Section
         $wp_customize->add_section( 'saykoai_categories_section', array(
             'title'    => __( 'Categories', 'saykoai' ),
@@ -51,7 +60,7 @@ class SaykoAI_Categories_Customizer {
 
         // Show Category Title Toggle
         $wp_customize->add_setting('categories_show_title', array(
-            'default'           => true,
+            'default'           => saykoai_get_archive_show_title_default(),
             'transport'         => 'postMessage',
             'sanitize_callback' => 'wp_validate_boolean',
         ));
@@ -68,7 +77,7 @@ class SaykoAI_Categories_Customizer {
 
         // Category Layout (SVG Radio designs)
         $wp_customize->add_setting('categories_layout', array(
-            'default'           => json_encode(['selected' => 'normal']),
+            'default'           => saykoai_get_archive_layout_default_json(),
             'sanitize_callback' => 'Saykoai_Svg_Radio_Button_Control::sanitize_svg_radio_button',
             'transport'         => 'postMessage',
         ));
@@ -321,7 +330,7 @@ class SaykoAI_Categories_Customizer {
 
         // Post card design (archive / search cards)
         $wp_customize->add_setting( 'categories_card_design', array(
-            'default'           => 'standard',
+            'default'           => saykoai_get_archive_card_design_default(),
             'transport'         => 'refresh',
             'sanitize_callback' => static function ( $value ) {
                 $value = Saykoai_Select_Box_Control::sanitize_select_box( $value );
@@ -349,7 +358,7 @@ class SaykoAI_Categories_Customizer {
 
         // Number of Posts
         $wp_customize->add_setting('categories_posts_per_page', array(
-            'default' => get_option('posts_per_page', 10),
+            'default' => saykoai_get_archive_posts_per_page_default(),
             'transport' => 'refresh', // Requires page refresh to change query
             'sanitize_callback' => array('Saykoai_Number_Input_Control', 'sanitize_number_input'),
         ));
@@ -746,12 +755,12 @@ class SaykoAI_Categories_Customizer {
 
          // Read More Button Background Colors (Two-color button: main and hover)
          $wp_customize->add_setting('categories_read_more_bg_color', [
-             'default'           => '#2563eb',
+             'default'           => $read_more_defaults['bg_color'],
              'sanitize_callback' => 'saykoai_sanitize_color',
              'transport'         => 'postMessage',
          ]);
          $wp_customize->add_setting('categories_read_more_bg_hover_color', [
-             'default'           => '#1d4ed8',
+             'default'           => $read_more_defaults['bg_hover_color'],
              'sanitize_callback' => 'saykoai_sanitize_color',
              'transport'         => 'postMessage',
          ]);
@@ -884,12 +893,12 @@ class SaykoAI_Categories_Customizer {
 
          // Read More Button Border Colors (Two-color button: main and hover)
          $wp_customize->add_setting('categories_read_more_border_color', [
-             'default'           => '#2563eb',
+             'default'           => $read_more_defaults['border_color'],
              'sanitize_callback' => 'saykoai_sanitize_color',
              'transport'         => 'postMessage',
          ]);
          $wp_customize->add_setting('categories_read_more_border_hover_color', [
-             'default'           => '#1d4ed8',
+             'default'           => $read_more_defaults['border_hover_color'],
              'sanitize_callback' => 'saykoai_sanitize_color',
              'transport'         => 'postMessage',
          ]);

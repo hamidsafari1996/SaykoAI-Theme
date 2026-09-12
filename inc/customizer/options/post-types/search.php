@@ -13,6 +13,15 @@ class SaykoAI_Search_Customizer {
 	}
 
 	private function register_search_settings( WP_Customize_Manager $wp_customize ) {
+		$read_more_defaults = function_exists( 'saykoai_get_archive_read_more_color_defaults' )
+			? saykoai_get_archive_read_more_color_defaults()
+			: array(
+				'bg_color'           => '#66c71c',
+				'bg_hover_color'     => '#52a816',
+				'border_color'       => '#66c71c',
+				'border_hover_color' => '#52a816',
+			);
+
 		// Search Section
 		$wp_customize->add_section( 'saykoai_search_section', array(
 			'title'    => __( 'Search', 'saykoai' ),
@@ -49,7 +58,7 @@ class SaykoAI_Search_Customizer {
 
 		// GENERAL TAB
 		$wp_customize->add_setting('search_show_title', array(
-			'default' => true,
+			'default' => saykoai_get_archive_show_title_default(),
 			'transport' => 'postMessage',
 			'sanitize_callback' => 'wp_validate_boolean',
 		));
@@ -64,7 +73,7 @@ class SaykoAI_Search_Customizer {
 		));
 
 		$wp_customize->add_setting('search_layout', array(
-			'default' => json_encode(['selected' => 'normal']),
+			'default' => saykoai_get_archive_layout_default_json(),
 			'sanitize_callback' => 'Saykoai_Svg_Radio_Button_Control::sanitize_svg_radio_button',
 			'transport' => 'postMessage',
 		));
@@ -131,11 +140,11 @@ class SaykoAI_Search_Customizer {
 		$wp_customize->add_control(new Saykoai_Switch_Control($wp_customize,'search_show_reading_time',array('label' => __('Show Post Reading Time','saykoai'),'description' => __('Display estimated reading time for each post.','saykoai'),'section' => 'saykoai_search_section',)));
 		$wp_customize->add_setting('search_read_more_text', array('default' => __('Read More','saykoai'),'transport' => 'postMessage','sanitize_callback' => 'sanitize_text_field',));
 		$wp_customize->add_control('search_read_more_text', array('type' => 'text','section' => 'saykoai_search_section','label' => __('Read More Button Text','saykoai'),'description' => __('Enter the text to display on the Read More button.','saykoai'),'input_attrs' => array('placeholder' => __('Read More','saykoai'),),));
-		$wp_customize->add_setting( 'search_card_design', array('default' => 'standard','transport' => 'refresh','sanitize_callback' => static function ( $value ) { $value = Saykoai_Select_Box_Control::sanitize_select_box( $value ); return in_array( $value, array( 'standard', 'editorial' ), true ) ? $value : 'standard'; },) );
+		$wp_customize->add_setting( 'search_card_design', array('default' => saykoai_get_archive_card_design_default(),'transport' => 'refresh','sanitize_callback' => static function ( $value ) { $value = Saykoai_Select_Box_Control::sanitize_select_box( $value ); return in_array( $value, array( 'standard', 'editorial' ), true ) ? $value : 'standard'; },) );
 		$wp_customize->add_control( new Saykoai_Select_Box_Control($wp_customize,'search_card_design',array('label' => __( 'Post card design', 'saykoai' ),'description' => __( 'Standard matches the current card. Editorial uses the hero card design.', 'saykoai' ),'section' => 'saykoai_search_section','choices' => array('standard' => __( 'Standard (current)', 'saykoai' ),'editorial' => __( 'Editorial (hero card)', 'saykoai' ),),)) );
 
 		// DESIGN TAB
-		$wp_customize->add_setting('search_posts_per_page', array('default' => get_option('posts_per_page', 10),'transport' => 'refresh','sanitize_callback' => array('Saykoai_Number_Input_Control', 'sanitize_number_input'),));
+		$wp_customize->add_setting('search_posts_per_page', array('default' => saykoai_get_archive_posts_per_page_default(),'transport' => 'refresh','sanitize_callback' => array('Saykoai_Number_Input_Control', 'sanitize_number_input'),));
 		$wp_customize->add_control(new Saykoai_Number_Input_Control($wp_customize,'search_posts_per_page',array('label' => __('Number of Posts','saykoai'),'description' => __('Set how many posts to display per page on search pages.','saykoai'),'section' => 'saykoai_search_section','min' => 1,'max' => 50,'step' => 1,'unit' => '',)));
 		$wp_customize->add_setting( 'search_archive_page_padding', ['default' => wp_json_encode( [ 'top' => 6, 'right' => 0, 'bottom' => 6, 'left' => 0, 'linked' => true, 'unit' => 'rem' ] ),'sanitize_callback' => [ 'Saykoai_Spacing_Control', 'sanitize_spacing' ],'transport' => 'postMessage',] );
 		$wp_customize->add_control( new Saykoai_Spacing_Control($wp_customize,'search_archive_page_padding',['label' => __( 'Padding', 'saykoai' ),'description' => __( 'Padding for search page.', 'saykoai' ),'section' => 'saykoai_search_section','units' => [ 'px', 'em', 'rem', '%' ],]) );
@@ -247,8 +256,8 @@ class SaykoAI_Search_Customizer {
 		$wp_customize->add_control(new SaykoAI_Color_Button_Control($wp_customize,'search_border_color',[ 'label' => __('Border Color','saykoai'),'description' => __('Set the border color for post cards.','saykoai'),'section' => 'saykoai_search_section','size' => 26,'default_colors' => function_exists('saykoai_get_global_palette_colors') ? saykoai_get_global_palette_colors() : (function_exists('saykoai_get_global_palette_defaults') ? saykoai_get_global_palette_defaults() : []),'default_gradients' => [],]));
 		$wp_customize->add_setting('search_card_spacing', array('default' => json_encode(['desktop' => ['top' => 20, 'right' => 20, 'bottom' => 20, 'left' => 20, 'unit' => 'px'],'tablet' => ['top' => 15, 'right' => 15, 'bottom' => 15, 'left' => 15, 'unit' => 'px'],'mobile' => ['top' => 10, 'right' => 10, 'bottom' => 10, 'left' => 10, 'unit' => 'px'],'_is_responsive' => true,]),'sanitize_callback' => array('Saykoai_Spacing_Control', 'sanitize_spacing'),'transport' => 'postMessage',));
 		$wp_customize->add_control(new Saykoai_Spacing_Control($wp_customize,'search_card_spacing',array('label' => __('Post Cards Spacing','saykoai'),'description' => __('Set the spacing between post cards.','saykoai'),'section' => 'saykoai_search_section','is_responsive' => true,)));
-		$wp_customize->add_setting('search_read_more_bg_color', ['default' => '#2563eb','sanitize_callback' => 'saykoai_sanitize_color','transport' => 'postMessage',]);
-		$wp_customize->add_setting('search_read_more_bg_hover_color', ['default' => '#1d4ed8','sanitize_callback' => 'saykoai_sanitize_color','transport' => 'postMessage',]);
+		$wp_customize->add_setting('search_read_more_bg_color', ['default' => $read_more_defaults['bg_color'],'sanitize_callback' => 'saykoai_sanitize_color','transport' => 'postMessage',]);
+		$wp_customize->add_setting('search_read_more_bg_hover_color', ['default' => $read_more_defaults['bg_hover_color'],'sanitize_callback' => 'saykoai_sanitize_color','transport' => 'postMessage',]);
 		$wp_customize->add_control(new SaykoAI_Color_Button_Pair_Control($wp_customize,'search_read_more_bg_color_pair',[ 'label' => __('Read More Button Background','saykoai'),'description' => __('Set the normal and hover background colors for the Read More button.','saykoai'),'section' => 'saykoai_search_section','settings' => ['first' => 'search_read_more_bg_color','second' => 'search_read_more_bg_hover_color',],'first_label' => __('Normal','saykoai'),'second_label' => __('Hover','saykoai'),'size' => 26,'default_colors' => function_exists('saykoai_get_global_palette_colors') ? saykoai_get_global_palette_colors() : (function_exists('saykoai_get_global_palette_defaults') ? saykoai_get_global_palette_defaults() : []),'default_gradients' => [],]));
 		$wp_customize->add_setting('search_read_more_text_color', ['default' => '#ffffff','sanitize_callback' => 'saykoai_sanitize_color','transport' => 'postMessage',]);
 		$wp_customize->add_setting('search_read_more_text_hover_color', ['default' => '#ffffff','sanitize_callback' => 'saykoai_sanitize_color','transport' => 'postMessage',]);
@@ -259,8 +268,8 @@ class SaykoAI_Search_Customizer {
 		$wp_customize->add_control(new Saykoai_Select_Box_Control($wp_customize,'search_read_more_border_style',array('label' => __('Read More Button Border Style','saykoai'),'description' => __('Choose the border style for the Read More button.','saykoai'),'section' => 'saykoai_search_section','choices' => array('none' => __('None','saykoai'),'solid' => __('Solid','saykoai'),'dashed' => __('Dashed','saykoai'),'dotted' => __('Dotted','saykoai'),'double' => __('Double','saykoai'),'groove' => __('Groove','saykoai'),'ridge' => __('Ridge','saykoai'),'inset' => __('Inset','saykoai'),'outset' => __('Outset','saykoai'),),)));
 		$wp_customize->add_setting('search_read_more_border_width', array('default' => 1,'transport' => 'postMessage','sanitize_callback' => array('Saykoai_Number_Input_Control', 'sanitize_number_input'),));
 		$wp_customize->add_control(new Saykoai_Number_Input_Control($wp_customize,'search_read_more_border_width',array('label' => __('Read More Button Border Width','saykoai'),'description' => __('Set the border width for the Read More button.','saykoai'),'section' => 'saykoai_search_section','min' => 0,'max' => 10,'step' => 1,'unit' => 'px',)));
-		$wp_customize->add_setting('search_read_more_border_color', ['default' => '#2563eb','sanitize_callback' => 'saykoai_sanitize_color','transport' => 'postMessage',]);
-		$wp_customize->add_setting('search_read_more_border_hover_color', ['default' => '#1d4ed8','sanitize_callback' => 'saykoai_sanitize_color','transport' => 'postMessage',]);
+		$wp_customize->add_setting('search_read_more_border_color', ['default' => $read_more_defaults['border_color'],'sanitize_callback' => 'saykoai_sanitize_color','transport' => 'postMessage',]);
+		$wp_customize->add_setting('search_read_more_border_hover_color', ['default' => $read_more_defaults['border_hover_color'],'sanitize_callback' => 'saykoai_sanitize_color','transport' => 'postMessage',]);
 		$wp_customize->add_control(new SaykoAI_Color_Button_Pair_Control($wp_customize,'search_read_more_border_color_pair',[ 'label' => __('Read More Button Border Colors','saykoai'),'description' => __('Set the normal and hover border colors for the Read More button.','saykoai'),'section' => 'saykoai_search_section','settings' => ['first' => 'search_read_more_border_color','second' => 'search_read_more_border_hover_color',],'first_label' => __('Normal','saykoai'),'second_label' => __('Hover','saykoai'),'size' => 26,'default_colors' => function_exists('saykoai_get_global_palette_colors') ? saykoai_get_global_palette_colors() : (function_exists('saykoai_get_global_palette_defaults') ? saykoai_get_global_palette_defaults() : []),'default_gradients' => [],]));
 
 		// Tabs mapping

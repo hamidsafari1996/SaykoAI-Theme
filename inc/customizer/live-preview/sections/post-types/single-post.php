@@ -25,13 +25,16 @@ function saykoai_dynamic_css_single_post() {
 	$single_post_show_title = get_theme_mod( 'single_post_show_title', true ) ? '1' : '0';
 	$css .= " --theme-customizer-single-post-show-title: {$single_post_show_title};";
 
+	$single_post_show_excerpt = get_theme_mod( 'single_post_show_excerpt', true ) ? '1' : '0';
+	$css .= " --theme-customizer-single-post-show-excerpt: {$single_post_show_excerpt};";
+
 	$single_post_title_color = get_theme_mod( 'single_post_title_color', '#1f2937' );
 	$css .= " --theme-customizer-single-post-title-color: {$single_post_title_color};";
 
 	$single_post_content_spacing = get_theme_mod( 'single_post_content_spacing', json_encode( array(
-		'desktop'        => array( 'top' => 40, 'right' => 40, 'bottom' => 40, 'left' => 40, 'unit' => 'px' ),
-		'tablet'         => array( 'top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'unit' => 'px' ),
-		'mobile'         => array( 'top' => 20, 'right' => 20, 'bottom' => 20, 'left' => 20, 'unit' => 'px' ),
+		'desktop'        => array( 'top' => 20, 'right' => 0, 'bottom' => 20, 'left' => 0, 'unit' => 'px' ),
+		'tablet'         => array( 'top' => 20, 'right' => 0, 'bottom' => 20, 'left' => 0, 'unit' => 'px' ),
+		'mobile'         => array( 'top' => 20, 'right' => 0, 'bottom' => 20, 'left' => 0, 'unit' => 'px' ),
 		'_is_responsive' => true,
 	) ) );
 
@@ -40,7 +43,7 @@ function saykoai_dynamic_css_single_post() {
 		if ( $spacing_data && is_array( $spacing_data ) ) {
 			foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
 				$suffix = 'desktop' === $device ? '' : '-' . $device;
-				$fallback = 'desktop' === $device ? 40 : ( 'tablet' === $device ? 30 : 20 );
+				$fallback = 20;
 
 				if ( isset( $spacing_data[ $device ] ) && is_array( $spacing_data[ $device ] ) ) {
 					$d = $spacing_data[ $device ];
@@ -61,12 +64,12 @@ function saykoai_dynamic_css_single_post() {
 			}
 		}
 	} else {
-		$css .= ' --theme-customizer-single-post-content-spacing: 40px;';
-		$css .= ' --theme-customizer-single-post-content-spacing-tablet: 30px;';
+		$css .= ' --theme-customizer-single-post-content-spacing: 20px;';
+		$css .= ' --theme-customizer-single-post-content-spacing-tablet: 20px;';
 		$css .= ' --theme-customizer-single-post-content-spacing-mobile: 20px;';
-		$css .= ' --theme-customizer-single-post-content-padding: 40px 40px 40px 40px;';
-		$css .= ' --theme-customizer-single-post-content-padding-tablet: 30px 30px 30px 30px;';
-		$css .= ' --theme-customizer-single-post-content-padding-mobile: 20px 20px 20px 20px;';
+		$css .= ' --theme-customizer-single-post-content-padding: 20px 0 20px 0;';
+		$css .= ' --theme-customizer-single-post-content-padding-tablet: 20px 0 20px 0;';
+		$css .= ' --theme-customizer-single-post-content-padding-mobile: 20px 0 20px 0;';
 	}
 
 	return $css;

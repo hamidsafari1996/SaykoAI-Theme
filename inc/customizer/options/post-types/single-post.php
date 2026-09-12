@@ -130,6 +130,23 @@ class SaykoAI_Single_Post_Customizer {
             )
         ));
 
+        // Post Description / Excerpt Display Toggle
+        $wp_customize->add_setting('single_post_show_excerpt', array(
+            'default'           => true,
+            'transport'         => 'postMessage',
+            'sanitize_callback' => 'wp_validate_boolean',
+        ));
+
+        $wp_customize->add_control(new Saykoai_Switch_Control(
+            $wp_customize,
+            'single_post_show_excerpt',
+            array(
+                'label'       => __('Show Post Description', 'saykoai'),
+                'description' => __('Display the post excerpt or short description below the title on single post pages.', 'saykoai'),
+                'section'     => 'saykoai_single_post_section',
+            )
+        ));
+
         // Comments enabled by default for new posts
         $wp_customize->add_setting(
             'single_post_comments_enabled',
@@ -233,9 +250,9 @@ class SaykoAI_Single_Post_Customizer {
         // Content Spacing
         $wp_customize->add_setting('single_post_content_spacing', array(
             'default' => json_encode([
-                'desktop' => ['top' => 40, 'right' => 40, 'bottom' => 40, 'left' => 40, 'unit' => 'px'],
-                'tablet' => ['top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'unit' => 'px'],
-                'mobile' => ['top' => 20, 'right' => 20, 'bottom' => 20, 'left' => 20, 'unit' => 'px'],
+                'desktop' => ['top' => 20, 'right' => 0, 'bottom' => 20, 'left' => 0, 'unit' => 'px'],
+                'tablet' => ['top' => 20, 'right' => 0, 'bottom' => 20, 'left' => 0, 'unit' => 'px'],
+                'mobile' => ['top' => 20, 'right' => 0, 'bottom' => 20, 'left' => 0, 'unit' => 'px'],
                 '_is_responsive' => true,
             ]),
             'sanitize_callback' => array('Saykoai_Spacing_Control', 'sanitize_spacing'),
@@ -257,6 +274,7 @@ class SaykoAI_Single_Post_Customizer {
         Saykoai_React_Tabs_Control::add_control_to_tab('single_post_builder_button', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('saykoai_active_single_post_layout', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('single_post_show_title', 'general');
+        Saykoai_React_Tabs_Control::add_control_to_tab('single_post_show_excerpt', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('single_post_comments_enabled', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('single_post_layout', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('single_post_title_color', 'design');

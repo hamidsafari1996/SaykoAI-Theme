@@ -32,7 +32,8 @@ function saykoai_dynamic_css_comments() {
 	$comments_item_bg_color = get_theme_mod( 'comments_item_bg_color', '#f9fafb' );
 	$css .= " --theme-customizer-comments-item-bg-color: {$comments_item_bg_color};";
 
-	$comments_item_border_color = get_theme_mod( 'comments_item_border_color', '#e5e7eb' );
+	$comments_border_default    = function_exists( 'saykoai_get_comments_border_color_default' ) ? saykoai_get_comments_border_color_default() : '#e1e8ed';
+	$comments_item_border_color = get_theme_mod( 'comments_item_border_color', $comments_border_default );
 	$css .= " --theme-customizer-comments-item-border-color: {$comments_item_border_color};";
 
 	$comments_item_border_width = get_theme_mod(
@@ -108,7 +109,7 @@ function saykoai_dynamic_css_comments() {
 		$css .= ' --theme-customizer-comments-side-border-width: ' . (float) $comments_side_border_width . 'px;';
 	}
 
-	$comments_side_border_color = get_theme_mod( 'comments_side_border_color', '#e5e7eb' );
+	$comments_side_border_color = get_theme_mod( 'comments_side_border_color', $comments_border_default );
 	$css .= ' --theme-customizer-comments-side-border-color: ' . esc_attr( $comments_side_border_color ) . ';';
 
 	$comments_form_label_color = get_theme_mod( 'comments_form_label_color', '#374151' );
@@ -154,8 +155,12 @@ function saykoai_dynamic_css_comments() {
 	// Post Comment submit button.
 	$css .= ' --theme-customizer-comments-submit-font-color: ' . esc_attr( get_theme_mod( 'comments_submit_font_color', '#ffffff' ) ) . ';';
 	$css .= ' --theme-customizer-comments-submit-font-hover-color: ' . esc_attr( get_theme_mod( 'comments_submit_font_hover_color', '#ffffff' ) ) . ';';
-	$css .= ' --theme-customizer-comments-submit-bg-color: ' . esc_attr( get_theme_mod( 'comments_submit_bg_color', '#0073aa' ) ) . ';';
-	$css .= ' --theme-customizer-comments-submit-bg-hover-color: ' . esc_attr( get_theme_mod( 'comments_submit_bg_hover_color', '#005177' ) ) . ';';
+	$submit_bg_defaults = function_exists( 'saykoai_get_comments_submit_bg_defaults' ) ? saykoai_get_comments_submit_bg_defaults() : array(
+		'bg_color'       => '#66c71c',
+		'bg_hover_color' => '#52a816',
+	);
+	$css .= ' --theme-customizer-comments-submit-bg-color: ' . esc_attr( get_theme_mod( 'comments_submit_bg_color', $submit_bg_defaults['bg_color'] ) ) . ';';
+	$css .= ' --theme-customizer-comments-submit-bg-hover-color: ' . esc_attr( get_theme_mod( 'comments_submit_bg_hover_color', $submit_bg_defaults['bg_hover_color'] ) ) . ';';
 	$css .= ' --theme-customizer-comments-submit-border-style: ' . esc_attr( get_theme_mod( 'comments_submit_border_style', 'solid' ) ) . ';';
 
 	$submit_border_width = get_theme_mod( 'comments_submit_border_width', 1 );
@@ -163,10 +168,15 @@ function saykoai_dynamic_css_comments() {
 		$css .= ' --theme-customizer-comments-submit-border-width: ' . (float) $submit_border_width . 'px;';
 	}
 
-	$css .= ' --theme-customizer-comments-submit-border-color: ' . esc_attr( get_theme_mod( 'comments_submit_border_color', '#0073aa' ) ) . ';';
-	$css .= ' --theme-customizer-comments-submit-border-hover-color: ' . esc_attr( get_theme_mod( 'comments_submit_border_hover_color', '#005177' ) ) . ';';
+	$submit_border_defaults = function_exists( 'saykoai_get_comments_submit_border_defaults' ) ? saykoai_get_comments_submit_border_defaults() : array(
+		'border_color'       => '#66c71c',
+		'border_hover_color' => '#52a816',
+	);
+	$css .= ' --theme-customizer-comments-submit-border-color: ' . esc_attr( get_theme_mod( 'comments_submit_border_color', $submit_border_defaults['border_color'] ) ) . ';';
+	$css .= ' --theme-customizer-comments-submit-border-hover-color: ' . esc_attr( get_theme_mod( 'comments_submit_border_hover_color', $submit_border_defaults['border_hover_color'] ) ) . ';';
 
-	saykoai_dynamic_css_append_responsive_sides( $css, get_theme_mod( 'comments_submit_padding', '' ), 'comments-submit-padding' );
+	$submit_padding_default = function_exists( 'saykoai_get_comments_submit_padding_default_json' ) ? saykoai_get_comments_submit_padding_default_json() : '';
+	saykoai_dynamic_css_append_responsive_sides( $css, get_theme_mod( 'comments_submit_padding', $submit_padding_default ), 'comments-submit-padding' );
 	saykoai_dynamic_css_append_responsive_sides( $css, get_theme_mod( 'comments_submit_border_radius', '' ), 'comments-submit-border-radius' );
 
 	return $css;

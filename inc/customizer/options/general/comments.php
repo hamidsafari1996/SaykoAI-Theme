@@ -285,7 +285,7 @@ class SaykoAI_Comments_Customizer {
         $wp_customize->add_setting(
             'comments_item_border_color',
             array(
-                'default'           => '#e5e7eb',
+                'default'           => saykoai_get_comments_border_color_default(),
                 'sanitize_callback' => 'saykoai_sanitize_color',
                 'transport'         => 'postMessage',
             )
@@ -406,7 +406,7 @@ class SaykoAI_Comments_Customizer {
         $wp_customize->add_setting(
             'comments_side_border_color',
             array(
-                'default'           => '#e5e7eb',
+                'default'           => saykoai_get_comments_border_color_default(),
                 'sanitize_callback' => 'saykoai_sanitize_color',
                 'transport'         => 'postMessage',
             )
@@ -547,10 +547,12 @@ class SaykoAI_Comments_Customizer {
             )
         );
 
+        $submit_bg_defaults = saykoai_get_comments_submit_bg_defaults();
+
         $wp_customize->add_setting(
             'comments_submit_bg_color',
             array(
-                'default'           => '#0073aa',
+                'default'           => $submit_bg_defaults['bg_color'],
                 'sanitize_callback' => 'saykoai_sanitize_color',
                 'transport'         => 'postMessage',
             )
@@ -558,7 +560,7 @@ class SaykoAI_Comments_Customizer {
         $wp_customize->add_setting(
             'comments_submit_bg_hover_color',
             array(
-                'default'           => '#005177',
+                'default'           => $submit_bg_defaults['bg_hover_color'],
                 'sanitize_callback' => 'saykoai_sanitize_color',
                 'transport'         => 'postMessage',
             )
@@ -637,10 +639,12 @@ class SaykoAI_Comments_Customizer {
             )
         );
 
+        $submit_border_defaults = saykoai_get_comments_submit_border_defaults();
+
         $wp_customize->add_setting(
             'comments_submit_border_color',
             array(
-                'default'           => '#0073aa',
+                'default'           => $submit_border_defaults['border_color'],
                 'sanitize_callback' => 'saykoai_sanitize_color',
                 'transport'         => 'postMessage',
             )
@@ -648,7 +652,7 @@ class SaykoAI_Comments_Customizer {
         $wp_customize->add_setting(
             'comments_submit_border_hover_color',
             array(
-                'default'           => '#005177',
+                'default'           => $submit_border_defaults['border_hover_color'],
                 'sanitize_callback' => 'saykoai_sanitize_color',
                 'transport'         => 'postMessage',
             )
@@ -678,32 +682,7 @@ class SaykoAI_Comments_Customizer {
         $wp_customize->add_setting(
             'comments_submit_padding',
             array(
-                'default'           => wp_json_encode(
-                    array(
-                        'desktop'        => array(
-                            'top'    => 10,
-                            'right'  => 20,
-                            'bottom' => 10,
-                            'left'   => 20,
-                            'unit'   => 'px',
-                        ),
-                        'tablet'         => array(
-                            'top'    => 10,
-                            'right'  => 18,
-                            'bottom' => 10,
-                            'left'   => 18,
-                            'unit'   => 'px',
-                        ),
-                        'mobile'         => array(
-                            'top'    => 8,
-                            'right'  => 16,
-                            'bottom' => 8,
-                            'left'   => 16,
-                            'unit'   => 'px',
-                        ),
-                        '_is_responsive' => true,
-                    )
-                ),
+                'default'           => saykoai_get_comments_submit_padding_default_json(),
                 'sanitize_callback' => array( 'Saykoai_Spacing_Control', 'sanitize_spacing' ),
                 'transport'         => 'postMessage',
             )

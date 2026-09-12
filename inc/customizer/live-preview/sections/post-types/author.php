@@ -17,18 +17,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 function saykoai_dynamic_css_author() {
 	$css = '';
 
-	$author_layout_raw  = get_theme_mod( 'author_layout', json_encode( array( 'selected' => 'normal' ) ) );
+	$layout_default   = function_exists( 'saykoai_get_archive_layout_default_json' ) ? saykoai_get_archive_layout_default_json() : wp_json_encode( array( 'selected' => 'grid' ) );
+	$author_layout_raw  = get_theme_mod( 'author_layout', $layout_default );
 	$author_layout_data = is_string( $author_layout_raw ) ? json_decode( $author_layout_raw, true ) : $author_layout_raw;
-	$author_layout      = isset( $author_layout_data['selected'] ) ? $author_layout_data['selected'] : 'normal';
+	$author_layout      = isset( $author_layout_data['selected'] ) ? $author_layout_data['selected'] : 'grid';
 	$css .= " --theme-customizer-author-layout: {$author_layout};";
 
-	$author_card_design = get_theme_mod( 'author_card_design', 'standard' );
+	$card_design_default = function_exists( 'saykoai_get_archive_card_design_default' ) ? saykoai_get_archive_card_design_default() : 'editorial';
+	$author_card_design  = get_theme_mod( 'author_card_design', $card_design_default );
 	if ( ! in_array( $author_card_design, array( 'standard', 'editorial' ), true ) ) {
-		$author_card_design = 'standard';
+		$author_card_design = $card_design_default;
 	}
 	$css .= " --theme-customizer-author-card-design: {$author_card_design};";
 
-	$author_show_title = get_theme_mod( 'author_show_title', true ) ? '1' : '0';
+	$show_title_default = function_exists( 'saykoai_get_archive_show_title_default' ) ? saykoai_get_archive_show_title_default() : false;
+	$author_show_title  = get_theme_mod( 'author_show_title', $show_title_default ) ? '1' : '0';
 	$css .= " --theme-customizer-author-show-title: {$author_show_title};";
 
 	$author_show_image      = get_theme_mod( 'author_show_image', true ) ? '1' : '0';
@@ -47,7 +50,8 @@ function saykoai_dynamic_css_author() {
 
 	$author_page_title_color = get_theme_mod( 'author_page_title_color', '#1f2937' );
 	$author_card_bg_color    = get_theme_mod( 'author_card_bg_color', '#ffffff' );
-	$author_posts_per_page   = get_theme_mod( 'author_posts_per_page', get_option( 'posts_per_page', 10 ) );
+	$posts_per_page_default  = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 5;
+	$author_posts_per_page   = get_theme_mod( 'author_posts_per_page', $posts_per_page_default );
 	$css .= " --theme-customizer-author-page-title-color: {$author_page_title_color};";
 	$css .= " --theme-customizer-author-card-bg-color: {$author_card_bg_color};";
 	$css .= " --theme-customizer-author-posts-per-page: {$author_posts_per_page};";
@@ -314,14 +318,20 @@ function saykoai_dynamic_css_author() {
 	}
 
 	// Read more
-	$author_read_more_bg_color         = get_theme_mod( 'author_read_more_bg_color', '#2563eb' );
-	$author_read_more_bg_hover_color   = get_theme_mod( 'author_read_more_bg_hover_color', '#1d4ed8' );
+	$read_more_defaults = function_exists( 'saykoai_get_archive_read_more_color_defaults' ) ? saykoai_get_archive_read_more_color_defaults() : array(
+		'bg_color'           => '#66c71c',
+		'bg_hover_color'     => '#52a816',
+		'border_color'       => '#66c71c',
+		'border_hover_color' => '#52a816',
+	);
+	$author_read_more_bg_color         = get_theme_mod( 'author_read_more_bg_color', $read_more_defaults['bg_color'] );
+	$author_read_more_bg_hover_color   = get_theme_mod( 'author_read_more_bg_hover_color', $read_more_defaults['bg_hover_color'] );
 	$author_read_more_text_color       = get_theme_mod( 'author_read_more_text_color', '#ffffff' );
 	$author_read_more_text_hover_color = get_theme_mod( 'author_read_more_text_hover_color', '#ffffff' );
 	$author_read_more_border_style     = get_theme_mod( 'author_read_more_border_style', 'solid' );
 	$author_read_more_border_width     = get_theme_mod( 'author_read_more_border_width', 1 );
-	$author_read_more_border_color     = get_theme_mod( 'author_read_more_border_color', '#2563eb' );
-	$author_read_more_border_hover     = get_theme_mod( 'author_read_more_border_hover_color', '#1d4ed8' );
+	$author_read_more_border_color     = get_theme_mod( 'author_read_more_border_color', $read_more_defaults['border_color'] );
+	$author_read_more_border_hover     = get_theme_mod( 'author_read_more_border_hover_color', $read_more_defaults['border_hover_color'] );
 
 	$css .= " --theme-customizer-author-read-more-bg-color: {$author_read_more_bg_color};";
 	$css .= " --theme-customizer-author-read-more-bg-hover-color: {$author_read_more_bg_hover_color};";
@@ -382,14 +392,22 @@ function saykoai_dynamic_css_author() {
 	$add_alias( 'date-color', $author_date_color );
 	$add_alias( 'reading-time-color', $author_reading_time_color );
 
+	$post_category_defaults = function_exists( 'saykoai_get_post_category_defaults' ) ? saykoai_get_post_category_defaults() : array(
+		'color'              => '#66c71c',
+		'hover_color'        => '#52a816',
+		'bg_color'           => '#e26d4d',
+		'bg_hover_color'     => '#c7583a',
+		'border_color'       => 'rgba(0, 0, 0, 0)',
+		'border_hover_color' => 'rgba(0, 0, 0, 0)',
+	);
 	foreach ( array(
-		'post-category-color' => array( 'setting' => 'author_post_category_color', 'default' => '#e26d4d' ),
-		'post-category-hover-color' => array( 'setting' => 'author_post_category_hover_color', 'default' => '#c7583a' ),
-		'post-category-bg-color' => array( 'setting' => 'author_post_category_bg_color', 'default' => 'rgba(31, 41, 55, 0.85)' ),
-		'post-category-bg-hover-color' => array( 'setting' => 'author_post_category_bg_hover_color', 'default' => 'rgba(17, 24, 39, 0.92)' ),
-		'post-category-border-style' => array( 'setting' => 'author_post_category_border_style', 'default' => 'none' ),
-		'post-category-border-color' => array( 'setting' => 'author_post_category_border_color', 'default' => 'rgba(0, 0, 0, 0)' ),
-		'post-category-border-hover-color' => array( 'setting' => 'author_post_category_border_hover_color', 'default' => 'rgba(0, 0, 0, 0)' ),
+		'post-category-color'              => array( 'setting' => 'author_post_category_color', 'default' => $post_category_defaults['color'] ),
+		'post-category-hover-color'        => array( 'setting' => 'author_post_category_hover_color', 'default' => $post_category_defaults['hover_color'] ),
+		'post-category-bg-color'           => array( 'setting' => 'author_post_category_bg_color', 'default' => $post_category_defaults['bg_color'] ),
+		'post-category-bg-hover-color'     => array( 'setting' => 'author_post_category_bg_hover_color', 'default' => $post_category_defaults['bg_hover_color'] ),
+		'post-category-border-style'       => array( 'setting' => 'author_post_category_border_style', 'default' => 'none' ),
+		'post-category-border-color'       => array( 'setting' => 'author_post_category_border_color', 'default' => $post_category_defaults['border_color'] ),
+		'post-category-border-hover-color' => array( 'setting' => 'author_post_category_border_hover_color', 'default' => $post_category_defaults['border_hover_color'] ),
 	) as $var => $config ) {
 		$value = get_theme_mod( $config['setting'], $config['default'] );
 		$css .= " --theme-customizer-author-{$var}: {$value};";
@@ -454,13 +472,13 @@ function saykoai_dynamic_css_author() {
 		$css .= ' --theme-customizer-categories-post-card-spacing-left: var(--theme-customizer-author-card-spacing-left);';
 
 		foreach ( array(
-			'post-category-color'              => array( 'setting' => 'author_post_category_color', 'default' => '#e26d4d' ),
-			'post-category-hover-color'        => array( 'setting' => 'author_post_category_hover_color', 'default' => '#c7583a' ),
-			'post-category-bg-color'           => array( 'setting' => 'author_post_category_bg_color', 'default' => 'rgba(31, 41, 55, 0.85)' ),
-			'post-category-bg-hover-color'     => array( 'setting' => 'author_post_category_bg_hover_color', 'default' => 'rgba(17, 24, 39, 0.92)' ),
+			'post-category-color'              => array( 'setting' => 'author_post_category_color', 'default' => $post_category_defaults['color'] ),
+			'post-category-hover-color'        => array( 'setting' => 'author_post_category_hover_color', 'default' => $post_category_defaults['hover_color'] ),
+			'post-category-bg-color'           => array( 'setting' => 'author_post_category_bg_color', 'default' => $post_category_defaults['bg_color'] ),
+			'post-category-bg-hover-color'     => array( 'setting' => 'author_post_category_bg_hover_color', 'default' => $post_category_defaults['bg_hover_color'] ),
 			'post-category-border-style'       => array( 'setting' => 'author_post_category_border_style', 'default' => 'none' ),
-			'post-category-border-color'       => array( 'setting' => 'author_post_category_border_color', 'default' => 'rgba(0, 0, 0, 0)' ),
-			'post-category-border-hover-color' => array( 'setting' => 'author_post_category_border_hover_color', 'default' => 'rgba(0, 0, 0, 0)' ),
+			'post-category-border-color'       => array( 'setting' => 'author_post_category_border_color', 'default' => $post_category_defaults['border_color'] ),
+			'post-category-border-hover-color' => array( 'setting' => 'author_post_category_border_hover_color', 'default' => $post_category_defaults['border_hover_color'] ),
 		) as $var => $config ) {
 			$css .= ' --theme-customizer-categories-' . $var . ': ' . get_theme_mod( $config['setting'], $config['default'] ) . ';';
 		}

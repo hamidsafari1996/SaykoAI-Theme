@@ -17,10 +17,13 @@ function saykoai_enqueue_customizer_variables() {
 add_action( 'wp_enqueue_scripts', 'saykoai_enqueue_customizer_variables', 5 );
 
 function saykoai_scripts() {
+	// Core block styles (alignments, embeds, block layout) on the frontend.
+	wp_enqueue_style( 'wp-block-library' );
+
 	wp_enqueue_style(
 		'saykoai-customizer',
 		get_theme_file_uri( '/inc/build/css/customizer-front.css' ),
-		array( 'saykoai-dynamic-css', 'saykoai-customizer-variables' ),
+		array( 'wp-block-library', 'saykoai-dynamic-css', 'saykoai-customizer-variables' ),
 		SAYKOAI_VERSION
 	);
 

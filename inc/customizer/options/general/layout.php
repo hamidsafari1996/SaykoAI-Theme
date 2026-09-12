@@ -21,7 +21,7 @@ class SaykoAI_Layout_Customizer {
         // Maximum Site Width (px only, responsive)
         $wp_customize->add_setting('maximum_site_width_responsive', array(
             'default' => json_encode([
-                'desktop' => 1900,
+                'desktop' => 1290,
                 'tablet' => 1024,
                 'mobile' => 700,
                 '_is_responsive' => true
@@ -47,7 +47,7 @@ class SaykoAI_Layout_Customizer {
                     'units' => ['px']
                 ],
                 'default' => [
-                    'desktop' => 1900,
+                    'desktop' => 1290,
                     'tablet' => 1024,
                     'mobile' => 700,
                     '_is_responsive' => true

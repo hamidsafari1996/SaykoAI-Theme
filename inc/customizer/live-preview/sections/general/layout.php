@@ -30,7 +30,7 @@ function saykoai_dynamic_css_layout() {
 			$d = saykoai_extract_number( $data['desktop'] ?? null );
 			$t = saykoai_extract_number( $data['tablet'] ?? null );
 			$m = saykoai_extract_number( $data['mobile'] ?? null );
-			if ( $d === false ) { $d = 1900; }
+			if ( $d === false ) { $d = 1290; }
 			if ( $t === false ) { $t = 1024; }
 			if ( $m === false ) { $m = 700; }
 			$d_unit = saykoai_get_control_unit( 'maximum_site_width_responsive', 'px' );
@@ -41,7 +41,7 @@ function saykoai_dynamic_css_layout() {
 			$d = saykoai_extract_number( $data['desktop'] ?? null );
 			$t = saykoai_extract_number( $data['tablet'] ?? null );
 			$m = saykoai_extract_number( $data['mobile'] ?? null );
-			if ( $d === false ) { $d = 1900; }
+			if ( $d === false ) { $d = 1290; }
 			if ( $t === false ) { $t = 1024; }
 			if ( $m === false ) { $m = 700; }
 			$d_unit = saykoai_get_control_unit( 'maximum_site_width_responsive', 'px' );
@@ -50,7 +50,7 @@ function saykoai_dynamic_css_layout() {
 			$css .= " --theme-customizer-container-max-width-mobile: {$m}{$d_unit};";
 		}
 	} else {
-		$css .= ' --theme-customizer-container-max-width: 1900px;';
+		$css .= ' --theme-customizer-container-max-width: 1290px;';
 		$css .= ' --theme-customizer-container-max-width-tablet: 1024px;';
 		$css .= ' --theme-customizer-container-max-width-mobile: 700px;';
 	}
@@ -130,6 +130,9 @@ function saykoai_dynamic_css_layout() {
 			}
 		}
 	}
+
+	$css .= ' --wp--style--global--content-size: var(--theme-customizer-narrow-container-max-width, 800px);';
+	$css .= ' --wp--style--global--wide-size: var(--theme-customizer-container-max-width, 1290px);';
 
 	return $css;
 }

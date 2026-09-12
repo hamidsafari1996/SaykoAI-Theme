@@ -50,10 +50,10 @@ function saykoai_dynamic_css_buttons() {
 	$css .= " --theme-customizer-button-font-hover-color: {$button_font_hover_color};";
 
 	// Button Background Colors
-	$button_bg_color = get_theme_mod( 'button_bg_color', '#0073aa' );
+	$button_bg_color = get_theme_mod( 'button_bg_color', '#66c71c' );
 	$css .= " --theme-customizer-button-bg-color: {$button_bg_color};";
 
-	$button_bg_hover_color = get_theme_mod( 'button_bg_hover_color', '#005177' );
+	$button_bg_hover_color = get_theme_mod( 'button_bg_hover_color', '#52a816' );
 	$css .= " --theme-customizer-button-bg-hover-color: {$button_bg_hover_color};";
 
 	// Button Border Style
@@ -67,10 +67,10 @@ function saykoai_dynamic_css_buttons() {
 	}
 
 	// Button Border Colors
-	$button_border_color = get_theme_mod( 'button_border_color', '#0073aa' );
+	$button_border_color = get_theme_mod( 'button_border_color', '#66c71c' );
 	$css .= " --theme-customizer-button-border-color: {$button_border_color};";
 
-	$button_border_hover_color = get_theme_mod( 'button_border_hover_color', '#005177' );
+	$button_border_hover_color = get_theme_mod( 'button_border_hover_color', '#52a816' );
 	$css .= " --theme-customizer-button-border-hover-color: {$button_border_hover_color};";
 
 	// Button Padding (Responsive)

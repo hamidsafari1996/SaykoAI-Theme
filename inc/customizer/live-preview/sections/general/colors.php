@@ -23,7 +23,7 @@ function saykoai_dynamic_css_colors() {
 	}
 	$css .= ' --theme-customizer-global-palette-9: #ffffff;';
 
-	$base_text_color = get_theme_mod( 'base_text_color', '#333333' );
+	$base_text_color = get_theme_mod( 'base_text_color', '#3A4F66' );
 	$css .= " --theme-customizer-base-text-color: {$base_text_color};";
 
 	$links_color = get_theme_mod( 'links_color', '#0073aa' );
@@ -38,17 +38,17 @@ function saykoai_dynamic_css_colors() {
 	$borders_color = get_theme_mod( 'borders_color', '#e1e5e9' );
 	$css .= " --theme-customizer-borders-color: {$borders_color};";
 
-	$h1_color = get_theme_mod( 'h1_color', '#1a1a1a' );
+	$h1_color = get_theme_mod( 'h1_color', '#192a3d' );
 	$css .= " --theme-customizer-h1-color: {$h1_color};";
-	$h2_color = get_theme_mod( 'h2_color', '#1a1a1a' );
+	$h2_color = get_theme_mod( 'h2_color', '#192a3d' );
 	$css .= " --theme-customizer-h2-color: {$h2_color};";
-	$h3_color = get_theme_mod( 'h3_color', '#1a1a1a' );
+	$h3_color = get_theme_mod( 'h3_color', '#192a3d' );
 	$css .= " --theme-customizer-h3-color: {$h3_color};";
-	$h4_color = get_theme_mod( 'h4_color', '#1a1a1a' );
+	$h4_color = get_theme_mod( 'h4_color', '#192a3d' );
 	$css .= " --theme-customizer-h4-color: {$h4_color};";
-	$h5_color = get_theme_mod( 'h5_color', '#1a1a1a' );
+	$h5_color = get_theme_mod( 'h5_color', '#192a3d' );
 	$css .= " --theme-customizer-h5-color: {$h5_color};";
-	$h6_color = get_theme_mod( 'h6_color', '#1a1a1a' );
+	$h6_color = get_theme_mod( 'h6_color', '#192a3d' );
 	$css .= " --theme-customizer-h6-color: {$h6_color};";
 
 	$site_background = get_theme_mod( 'site_background', '#ffffff' );

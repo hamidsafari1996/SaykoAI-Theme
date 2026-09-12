@@ -23,7 +23,23 @@ class SaykoAI_Post_Category_Customizer {
         }
     }
 
+    private function get_post_category_defaults( $prefix ) {
+        unset( $prefix );
+
+        return function_exists( 'saykoai_get_post_category_defaults' )
+            ? saykoai_get_post_category_defaults()
+            : array(
+                'color'              => '#66c71c',
+                'hover_color'        => '#52a816',
+                'bg_color'           => '#e26d4d',
+                'bg_hover_color'     => '#c7583a',
+                'border_color'       => 'rgba(0, 0, 0, 0)',
+                'border_hover_color' => 'rgba(0, 0, 0, 0)',
+            );
+    }
+
     private function register_post_category_controls( $wp_customize, $prefix, $section_id ) {
+        $defaults     = $this->get_post_category_defaults( $prefix );
         $separator_id = "{$prefix}_post_category_separator";
 
         $wp_customize->add_setting( $separator_id, array(
@@ -42,12 +58,12 @@ class SaykoAI_Post_Category_Customizer {
 
         // Post Category Label Colors (normal + hover)
         $wp_customize->add_setting("{$prefix}_post_category_color", [
-            'default'           => '#e26d4d',
+            'default'           => $defaults['color'],
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
         $wp_customize->add_setting("{$prefix}_post_category_hover_color", [
-            'default'           => '#c7583a',
+            'default'           => $defaults['hover_color'],
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
@@ -75,12 +91,12 @@ class SaykoAI_Post_Category_Customizer {
 
         // Post Category Background Colors (normal + hover)
         $wp_customize->add_setting("{$prefix}_post_category_bg_color", [
-            'default'           => 'rgba(31, 41, 55, 0.85)',
+            'default'           => $defaults['bg_color'],
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
         $wp_customize->add_setting("{$prefix}_post_category_bg_hover_color", [
-            'default'           => 'rgba(17, 24, 39, 0.92)',
+            'default'           => $defaults['bg_hover_color'],
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);

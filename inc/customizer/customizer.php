@@ -54,6 +54,7 @@ require_once get_template_directory() . '/inc/customizer/options/general/cursor.
 require_once get_template_directory() . '/inc/customizer/options/general/layout.php';
 require_once get_template_directory() . '/inc/customizer/options/general/buttons.php';
 require_once get_template_directory() . '/inc/customizer/options/general/breadcrumbs.php';
+require_once get_template_directory() . '/inc/customizer/options/general/comments-defaults.php';
 require_once get_template_directory() . '/inc/customizer/options/general/comments.php';
 require_once get_template_directory() . '/inc/customizer/options/general/scroll-to-top.php';
 require_once get_template_directory() . '/inc/customizer/options/general/manage-options.php';
@@ -63,6 +64,7 @@ require_once get_template_directory() . '/inc/customizer/options/general/typogra
 require_once get_template_directory() . '/inc/customizer/options/general/sidebar.php';
 require_once get_template_directory() . '/inc/customizer/options/general/pagination.php';
 require_once get_template_directory() . '/inc/customizer/options/post-types/single-post.php';
+require_once get_template_directory() . '/inc/customizer/options/post-types/archive-section-defaults.php';
 require_once get_template_directory() . '/inc/customizer/options/post-types/blog.php';
 require_once get_template_directory() . '/inc/customizer/options/post-types/categories.php';
 require_once get_template_directory() . '/inc/customizer/options/post-types/post-category.php';

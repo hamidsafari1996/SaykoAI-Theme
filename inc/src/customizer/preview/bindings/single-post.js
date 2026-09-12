@@ -44,6 +44,14 @@ export function registerSinglePostPreview(wp) {
         });
     });
 
+    // Single Post Show Excerpt / Description
+    wp.customize('single_post_show_excerpt', (value) => {
+        value.bind((newValue) => {
+            document.documentElement.style.setProperty('--theme-customizer-single-post-show-excerpt', newValue ? '1' : '0');
+            document.body.setAttribute('data-single-post-show-excerpt', newValue ? '1' : '0');
+        });
+    });
+
     // Single Post Title Color
     wp.customize('single_post_title_color', (value) => {
         value.bind((newValue) => {

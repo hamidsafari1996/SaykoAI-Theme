@@ -17,18 +17,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 function saykoai_dynamic_css_blog() {
 	$css = '';
 
-	$blog_layout_raw  = get_theme_mod( 'blog_layout', json_encode( array( 'selected' => 'normal' ) ) );
+	$layout_default   = function_exists( 'saykoai_get_archive_layout_default_json' ) ? saykoai_get_archive_layout_default_json() : wp_json_encode( array( 'selected' => 'grid' ) );
+	$blog_layout_raw  = get_theme_mod( 'blog_layout', $layout_default );
 	$blog_layout_data = is_string( $blog_layout_raw ) ? json_decode( $blog_layout_raw, true ) : $blog_layout_raw;
-	$blog_layout      = isset( $blog_layout_data['selected'] ) ? $blog_layout_data['selected'] : 'normal';
+	$blog_layout      = isset( $blog_layout_data['selected'] ) ? $blog_layout_data['selected'] : 'grid';
 	$css .= " --theme-customizer-blog-layout: {$blog_layout};";
 
-	$blog_card_design = get_theme_mod( 'blog_card_design', 'standard' );
+	$card_design_default = function_exists( 'saykoai_get_archive_card_design_default' ) ? saykoai_get_archive_card_design_default() : 'editorial';
+	$blog_card_design    = get_theme_mod( 'blog_card_design', $card_design_default );
 	if ( ! in_array( $blog_card_design, array( 'standard', 'editorial' ), true ) ) {
-		$blog_card_design = 'standard';
+		$blog_card_design = $card_design_default;
 	}
 	$css .= " --theme-customizer-blog-card-design: {$blog_card_design};";
 
-	$blog_show_title = get_theme_mod( 'blog_show_title', true ) ? '1' : '0';
+	$show_title_default = function_exists( 'saykoai_get_archive_show_title_default' ) ? saykoai_get_archive_show_title_default() : false;
+	$blog_show_title    = get_theme_mod( 'blog_show_title', $show_title_default ) ? '1' : '0';
 	$css .= " --theme-customizer-blog-show-title: {$blog_show_title};";
 
 	$blog_show_image         = get_theme_mod( 'blog_show_image', true ) ? '1' : '0';
@@ -51,7 +54,8 @@ function saykoai_dynamic_css_blog() {
 	$blog_card_bg_color = get_theme_mod( 'blog_card_bg_color', '#ffffff' );
 	$css .= " --theme-customizer-blog-card-bg-color: {$blog_card_bg_color};";
 
-	$blog_posts_per_page = get_theme_mod( 'blog_posts_per_page', get_option( 'posts_per_page', 10 ) );
+	$posts_per_page_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 5;
+	$blog_posts_per_page    = get_theme_mod( 'blog_posts_per_page', $posts_per_page_default );
 	$css .= " --theme-customizer-blog-posts-per-page: {$blog_posts_per_page};";
 
 	$blog_post_title_link_typography = get_theme_mod( 'blog_post_title_link_typography', '' );
@@ -250,10 +254,16 @@ function saykoai_dynamic_css_blog() {
 
 	$blog_title_color        = get_theme_mod( 'blog_title_color', '#1f2937' );
 	$blog_title_hover_color  = get_theme_mod( 'blog_title_hover_color', '#2563eb' );
-	$blog_post_category_color = get_theme_mod( 'blog_post_category_color', '#e26d4d' );
-	$blog_post_category_hover_color = get_theme_mod( 'blog_post_category_hover_color', '#c7583a' );
-	$blog_post_category_bg_color = get_theme_mod( 'blog_post_category_bg_color', 'rgba(31, 41, 55, 0.85)' );
-	$blog_post_category_bg_hover_color = get_theme_mod( 'blog_post_category_bg_hover_color', 'rgba(17, 24, 39, 0.92)' );
+	$post_category_defaults = function_exists( 'saykoai_get_post_category_defaults' ) ? saykoai_get_post_category_defaults() : array(
+		'color'          => '#66c71c',
+		'hover_color'    => '#52a816',
+		'bg_color'       => '#e26d4d',
+		'bg_hover_color' => '#c7583a',
+	);
+	$blog_post_category_color            = get_theme_mod( 'blog_post_category_color', $post_category_defaults['color'] );
+	$blog_post_category_hover_color      = get_theme_mod( 'blog_post_category_hover_color', $post_category_defaults['hover_color'] );
+	$blog_post_category_bg_color         = get_theme_mod( 'blog_post_category_bg_color', $post_category_defaults['bg_color'] );
+	$blog_post_category_bg_hover_color   = get_theme_mod( 'blog_post_category_bg_hover_color', $post_category_defaults['bg_hover_color'] );
 	$blog_post_category_border_style = get_theme_mod( 'blog_post_category_border_style', 'none' );
 	$blog_post_category_border_color = get_theme_mod( 'blog_post_category_border_color', 'rgba(0, 0, 0, 0)' );
 	$blog_post_category_border_hover_color = get_theme_mod( 'blog_post_category_border_hover_color', 'rgba(0, 0, 0, 0)' );
@@ -294,14 +304,20 @@ function saykoai_dynamic_css_blog() {
 		'mobile'  => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
 	) );
 
-	$read_more_bg_color         = get_theme_mod( 'blog_read_more_bg_color', '#2563eb' );
-	$read_more_bg_hover_color   = get_theme_mod( 'blog_read_more_bg_hover_color', '#1d4ed8' );
+	$read_more_defaults = function_exists( 'saykoai_get_archive_read_more_color_defaults' ) ? saykoai_get_archive_read_more_color_defaults() : array(
+		'bg_color'           => '#66c71c',
+		'bg_hover_color'     => '#52a816',
+		'border_color'       => '#66c71c',
+		'border_hover_color' => '#52a816',
+	);
+	$read_more_bg_color         = get_theme_mod( 'blog_read_more_bg_color', $read_more_defaults['bg_color'] );
+	$read_more_bg_hover_color   = get_theme_mod( 'blog_read_more_bg_hover_color', $read_more_defaults['bg_hover_color'] );
 	$read_more_text_color       = get_theme_mod( 'blog_read_more_text_color', '#ffffff' );
 	$read_more_text_hover_color = get_theme_mod( 'blog_read_more_text_hover_color', '#ffffff' );
 	$read_more_border_style     = get_theme_mod( 'blog_read_more_border_style', 'solid' );
 	$read_more_border_width     = get_theme_mod( 'blog_read_more_border_width', 1 );
-	$read_more_border_color     = get_theme_mod( 'blog_read_more_border_color', '#2563eb' );
-	$read_more_border_hover     = get_theme_mod( 'blog_read_more_border_hover_color', '#1d4ed8' );
+	$read_more_border_color     = get_theme_mod( 'blog_read_more_border_color', $read_more_defaults['border_color'] );
+	$read_more_border_hover     = get_theme_mod( 'blog_read_more_border_hover_color', $read_more_defaults['border_hover_color'] );
 
 	$css .= " --theme-customizer-blog-read-more-bg-color: {$read_more_bg_color};";
 	$css .= " --theme-customizer-blog-read-more-bg-hover-color: {$read_more_bg_hover_color};";

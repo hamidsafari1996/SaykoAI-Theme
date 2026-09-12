@@ -17,8 +17,8 @@
             "fontFamilies": []
         },
         "layout": {
-            "contentSize": "840px",
-            "wideSize": "1200px"
+            "contentSize": "var(--theme-customizer-narrow-container-max-width, 800px)",
+            "wideSize": "var(--theme-customizer-container-max-width, 1290px)"
         },
         "spacing": {
             "padding": true,

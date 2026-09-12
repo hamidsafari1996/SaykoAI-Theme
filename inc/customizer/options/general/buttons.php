@@ -133,12 +133,12 @@ class SaykoAI_Buttons_Customizer {
 
         // Background Color (Color Button Pair)
         $wp_customize->add_setting('button_bg_color', [
-            'default'           => '#0073aa',
+            'default'           => '#66c71c',
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
         $wp_customize->add_setting('button_bg_hover_color', [
-            'default'           => '#005177',
+            'default'           => '#52a816',
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
@@ -210,12 +210,12 @@ class SaykoAI_Buttons_Customizer {
 
         // Border Color (Color Button Pair) - Only shows when border style is not 'none'
         $wp_customize->add_setting('button_border_color', [
-            'default'           => '#0073aa',
+            'default'           => '#66c71c',
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
         $wp_customize->add_setting('button_border_hover_color', [
-            'default'           => '#005177',
+            'default'           => '#52a816',
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);

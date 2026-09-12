@@ -90,7 +90,7 @@ class SaykoAI_Colors_Customizer {
 
         // Base Text Color
         $wp_customize->add_setting('base_text_color', [
-            'default'           => '#333333',
+            'default'           => '#3A4F66',
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
@@ -215,7 +215,7 @@ class SaykoAI_Colors_Customizer {
 
         // H1 Color
         $wp_customize->add_setting('h1_color', [
-            'default'           => '#1a1a1a',
+            'default'           => '#192a3d',
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
@@ -241,7 +241,7 @@ class SaykoAI_Colors_Customizer {
 
         // H2 Color
         $wp_customize->add_setting('h2_color', [
-            'default'           => '#1a1a1a',
+            'default'           => '#192a3d',
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
@@ -267,7 +267,7 @@ class SaykoAI_Colors_Customizer {
 
         // H3 Color
         $wp_customize->add_setting('h3_color', [
-            'default'           => '#1a1a1a',
+            'default'           => '#192a3d',
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
@@ -293,7 +293,7 @@ class SaykoAI_Colors_Customizer {
 
         // H4 Color
         $wp_customize->add_setting('h4_color', [
-            'default'           => '#1a1a1a',
+            'default'           => '#192a3d',
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
@@ -319,7 +319,7 @@ class SaykoAI_Colors_Customizer {
 
         // H5 Color
         $wp_customize->add_setting('h5_color', [
-            'default'           => '#1a1a1a',
+            'default'           => '#192a3d',
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
@@ -345,7 +345,7 @@ class SaykoAI_Colors_Customizer {
         
         // H6 Color
         $wp_customize->add_setting('h6_color', [
-            'default'           => '#1a1a1a',
+            'default'           => '#192a3d',
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);
