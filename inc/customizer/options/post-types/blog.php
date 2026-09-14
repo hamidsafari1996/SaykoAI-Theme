@@ -733,9 +733,9 @@ class SaykoAI_Blog_Customizer {
         // Post Cards Spacing
         $wp_customize->add_setting('blog_card_spacing', array(
             'default' => json_encode([
-                'desktop' => ['top' => 20, 'right' => 20, 'bottom' => 20, 'left' => 20, 'linked' => false, 'unit' => 'px'],
-                'tablet' => ['top' => 15, 'right' => 15, 'bottom' => 15, 'left' => 15, 'linked' => false, 'unit' => 'px'],
-                'mobile' => ['top' => 10, 'right' => 10, 'bottom' => 10, 'left' => 10, 'linked' => false, 'unit' => 'px'],
+                'desktop' => ['top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'linked' => false, 'unit' => 'px'],
+                'tablet' => ['top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'linked' => false, 'unit' => 'px'],
+                'mobile' => ['top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'linked' => false, 'unit' => 'px'],
                 '_is_responsive' => true,
             ]),
             'sanitize_callback' => array('Saykoai_Spacing_Control', 'sanitize_spacing'),

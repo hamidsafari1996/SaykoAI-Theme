@@ -8,19 +8,21 @@ export function registerSinglePostPreview(wp) {
             try {
                 const data = typeof newValue === 'string' ? JSON.parse(newValue) : newValue;
                 const layout = data && data.selected ? data.selected : 'narrow';
-                document.documentElement.style.setProperty('--theme-customizer-single-post-layout', layout);
+                const allowedLayouts = ['narrow', 'wide', 'left-sidebar', 'right-sidebar'];
+                const resolvedLayout = allowedLayouts.includes(layout) ? layout : 'narrow';
+                document.documentElement.style.setProperty('--theme-customizer-single-post-layout', resolvedLayout);
                 
                 // Update body class and wrapper data attribute
                 const wrapper = document.querySelector('.single-post-wrapper');
                 if (wrapper) {
                     wrapper.classList.remove('layout-narrow', 'layout-wide', 'layout-left-sidebar', 'layout-right-sidebar');
-                    wrapper.classList.add(`layout-${layout}`);
-                    wrapper.setAttribute('data-layout', layout);
+                    wrapper.classList.add(`layout-${resolvedLayout}`);
+                    wrapper.setAttribute('data-layout', resolvedLayout);
                 }
                 
                 // Update body classes
                 document.body.classList.remove('single-post-layout-narrow', 'single-post-layout-wide', 'single-post-layout-left-sidebar', 'single-post-layout-right-sidebar');
-                document.body.classList.add(`single-post-layout-${layout}`);
+                document.body.classList.add(`single-post-layout-${resolvedLayout}`);
                 
                 // Force refresh of the page to properly rebuild sidebar position
                 // This is necessary because sidebar positioning requires server-side logic

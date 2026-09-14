@@ -170,8 +170,12 @@ class SaykoAI_Single_Post_Customizer {
         );
 
         // Single Post Layout (Width and Sidebar)
+        $single_post_layout_default = function_exists( 'saykoai_get_single_post_layout_default_json' )
+            ? saykoai_get_single_post_layout_default_json()
+            : wp_json_encode( array( 'selected' => 'narrow' ) );
+
         $wp_customize->add_setting('single_post_layout', array(
-            'default'           => json_encode(['selected' => 'wide']),
+            'default'           => $single_post_layout_default,
             'sanitize_callback' => 'Saykoai_Svg_Radio_Button_Control::sanitize_svg_radio_button',
             'transport'         => 'postMessage',
         ));
@@ -184,6 +188,7 @@ class SaykoAI_Single_Post_Customizer {
                 'description' => __('Choose the layout for single post pages.', 'saykoai'),
                 'section'     => 'saykoai_single_post_section',
                 'columns'     => 2,
+                'default'     => array( 'selected' => 'narrow' ),
                 'options'     => [
                     [
                         'value' => 'narrow',

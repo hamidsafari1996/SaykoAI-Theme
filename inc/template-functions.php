@@ -594,12 +594,42 @@ function saykoai_sidebar() {
 }
 
 /**
+ * Default single post layout slug.
+ *
+ * @return string
+ */
+function saykoai_get_single_post_layout_default() {
+    return 'narrow';
+}
+
+/**
+ * Default single post layout value for Customizer storage.
+ *
+ * @return string JSON-encoded layout value.
+ */
+function saykoai_get_single_post_layout_default_json() {
+    return wp_json_encode(
+        array(
+            'selected' => saykoai_get_single_post_layout_default(),
+        )
+    );
+}
+
+/**
  * Get single post layout settings
  */
 function saykoai_get_single_post_layout() {
-    $layout_raw = get_theme_mod('single_post_layout', json_encode(['selected' => 'narrow']));
-    $layout_data = is_string($layout_raw) ? json_decode($layout_raw, true) : $layout_raw;
-    return isset($layout_data['selected']) ? $layout_data['selected'] : 'narrow';
+    $default_layout = saykoai_get_single_post_layout_default();
+    $layout_raw     = get_theme_mod( 'single_post_layout', saykoai_get_single_post_layout_default_json() );
+    $layout_data    = is_string( $layout_raw ) ? json_decode( $layout_raw, true ) : $layout_raw;
+    $layout         = isset( $layout_data['selected'] ) ? sanitize_key( (string) $layout_data['selected'] ) : $default_layout;
+    $allowed        = array( 'narrow', 'wide', 'left-sidebar', 'right-sidebar' );
+
+    if ( ! in_array( $layout, $allowed, true ) ) {
+        return $default_layout;
+    }
+
+    return $layout;
 }
 
 /**

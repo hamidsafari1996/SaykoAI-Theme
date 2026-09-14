@@ -17,9 +17,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 function saykoai_dynamic_css_single_post() {
 	$css = '';
 
-	$single_post_layout_raw  = get_theme_mod( 'single_post_layout', json_encode( array( 'selected' => 'narrow' ) ) );
+	$single_post_layout_default = function_exists( 'saykoai_get_single_post_layout_default' )
+		? saykoai_get_single_post_layout_default()
+		: 'narrow';
+	$single_post_layout_fallback = function_exists( 'saykoai_get_single_post_layout_default_json' )
+		? saykoai_get_single_post_layout_default_json()
+		: wp_json_encode( array( 'selected' => 'narrow' ) );
+	$single_post_layout_raw  = get_theme_mod( 'single_post_layout', $single_post_layout_fallback );
 	$single_post_layout_data = is_string( $single_post_layout_raw ) ? json_decode( $single_post_layout_raw, true ) : $single_post_layout_raw;
-	$single_post_layout      = isset( $single_post_layout_data['selected'] ) ? $single_post_layout_data['selected'] : 'narrow';
+	$single_post_layout      = isset( $single_post_layout_data['selected'] ) ? sanitize_key( (string) $single_post_layout_data['selected'] ) : $single_post_layout_default;
+	if ( ! in_array( $single_post_layout, array( 'narrow', 'wide', 'left-sidebar', 'right-sidebar' ), true ) ) {
+		$single_post_layout = $single_post_layout_default;
+	}
 	$css .= " --theme-customizer-single-post-layout: {$single_post_layout};";
 
 	$single_post_show_title = get_theme_mod( 'single_post_show_title', true ) ? '1' : '0';

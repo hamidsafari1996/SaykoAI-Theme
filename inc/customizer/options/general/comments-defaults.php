@@ -49,9 +49,9 @@ function saykoai_get_comments_submit_border_defaults() {
  */
 function saykoai_get_comments_submit_padding_default_desktop() {
 	return array(
-		'top'    => 5,
+		'top'    => 10,
 		'right'  => 20,
-		'bottom' => 5,
+		'bottom' => 10,
 		'left'   => 20,
 		'unit'   => 'px',
 	);
