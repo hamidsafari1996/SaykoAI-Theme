@@ -87,14 +87,42 @@ export function registerSearchResultsPreview(wp) {
         }} catch(_){}
     });});
     wp.customize('search_border_color', (value) => { value.bind((v)=>{ document.documentElement.style.setProperty('--theme-customizer-search-border-color', v); });});
-    // Card spacing
+    // Card spacing (inner padding only)
     wp.customize('search_card_spacing', (value) => { value.bind((newValue) => {
         try { const data = typeof newValue==='string'? JSON.parse(newValue):newValue; if (data&&typeof data==='object'){
-            if (data.desktop){ const d=data.desktop,u=d.unit||'px'; document.documentElement.style.setProperty('--theme-customizer-search-card-spacing', `${(d.top||20)}${u}`); }
-            if (data.tablet){ const t=data.tablet,u=t.unit||'px'; document.documentElement.style.setProperty('--theme-customizer-search-card-spacing-tablet', `${(t.top||15)}${u}`); }
-            if (data.mobile){ const m=data.mobile,u=m.unit||'px'; document.documentElement.style.setProperty('--theme-customizer-search-card-spacing-mobile', `${(m.top||10)}${u}`); }
+            const buildSpacingValues = (device, fallback) => {
+                const unit = device.unit || 'px';
+                const top = device.top ?? fallback;
+                const right = device.right ?? fallback;
+                const bottom = device.bottom ?? fallback;
+                const left = device.left ?? fallback;
+                return {
+                    spacing: `${top}${unit} ${right}${unit} ${bottom}${unit} ${left}${unit}`,
+                    top: `${top}${unit}`,
+                    right: `${right}${unit}`,
+                    bottom: `${bottom}${unit}`,
+                    left: `${left}${unit}`,
+                };
+            };
+            const applySpacing = (suffix, spacing) => {
+                document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing${suffix}`, spacing.spacing);
+                document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing-top${suffix}`, spacing.top);
+                document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing-right${suffix}`, spacing.right);
+                document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing-bottom${suffix}`, spacing.bottom);
+                document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing-left${suffix}`, spacing.left);
+                document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing${suffix}`, spacing.spacing);
+                document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing-top${suffix}`, spacing.top);
+                document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing-right${suffix}`, spacing.right);
+                document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing-bottom${suffix}`, spacing.bottom);
+                document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing-left${suffix}`, spacing.left);
+            };
+            if (data.desktop && typeof data.desktop === 'object') { applySpacing('', buildSpacingValues(data.desktop, 30)); }
+            if (data.tablet && typeof data.tablet === 'object') { applySpacing('-tablet', buildSpacingValues(data.tablet, 30)); }
+            if (data.mobile && typeof data.mobile === 'object') { applySpacing('-mobile', buildSpacingValues(data.mobile, 30)); }
         }} catch(_){}
     });});
+    wp.customize('search_row_gap', (value) => { value.bind((v)=>{ const gap = `${parseInt(v, 10) || 0}px`; document.documentElement.style.setProperty('--theme-customizer-search-row-gap', gap); document.documentElement.style.setProperty('--theme-customizer-categories-row-gap', gap); });});
+    wp.customize('search_column_gap', (value) => { value.bind((v)=>{ const gap = `${parseInt(v, 10) || 0}px`; document.documentElement.style.setProperty('--theme-customizer-search-column-gap', gap); document.documentElement.style.setProperty('--theme-customizer-categories-column-gap', gap); });});
     // Read more colors/border/radius
     wp.customize('search_read_more_bg_color', (value) => { value.bind((v)=>{ document.documentElement.style.setProperty('--theme-customizer-search-read-more-bg-color', v); });});
     wp.customize('search_read_more_bg_hover_color', (value) => { value.bind((v)=>{ document.documentElement.style.setProperty('--theme-customizer-search-read-more-bg-hover-color', v); });});
@@ -193,9 +221,9 @@ export function registerSearchResultsPreview(wp) {
     };
 
     bindCategoriesPostCategorySpacing('categories_post_category_padding', 'post-category-padding', {
-        desktop: { top: 6, right: 10, bottom: 6, left: 10, unit: 'px' },
-        tablet: { top: 6, right: 10, bottom: 6, left: 10, unit: 'px' },
-        mobile: { top: 5, right: 8, bottom: 5, left: 8, unit: 'px' },
+        desktop: { top: 0, right: 0, bottom: 0, left: 0, unit: 'px' },
+        tablet: { top: 0, right: 0, bottom: 0, left: 0, unit: 'px' },
+        mobile: { top: 0, right: 0, bottom: 0, left: 0, unit: 'px' },
     });
     bindCategoriesPostCategorySpacing('categories_post_category_spacing', 'post-category-spacing', {
         desktop: { top: 0, right: 0, bottom: 0, left: 0, unit: 'px' },
@@ -214,9 +242,9 @@ export function registerSearchResultsPreview(wp) {
     });
 
     bindCategoriesPostCategorySpacing('blog_post_category_padding', 'post-category-padding', {
-        desktop: { top: 6, right: 10, bottom: 6, left: 10, unit: 'px' },
-        tablet: { top: 6, right: 10, bottom: 6, left: 10, unit: 'px' },
-        mobile: { top: 5, right: 8, bottom: 5, left: 8, unit: 'px' },
+        desktop: { top: 0, right: 0, bottom: 0, left: 0, unit: 'px' },
+        tablet: { top: 0, right: 0, bottom: 0, left: 0, unit: 'px' },
+        mobile: { top: 0, right: 0, bottom: 0, left: 0, unit: 'px' },
     }, 'blog');
     bindCategoriesPostCategorySpacing('blog_post_category_spacing', 'post-category-spacing', {
         desktop: { top: 0, right: 0, bottom: 0, left: 0, unit: 'px' },

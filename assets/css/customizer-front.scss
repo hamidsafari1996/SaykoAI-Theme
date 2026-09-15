@@ -672,7 +672,9 @@ input[type="reset"].sa-btn:hover,
 .sa-header-default .main-navigation {
     display: flex;
     align-items: center;
-    flex-shrink: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
     margin-left: auto;
 }
 
@@ -835,8 +837,8 @@ input[type="reset"].sa-btn:hover,
     }
 }
 
-/* Off-canvas navigation below 992px */
-@media (max-width: 991px) {
+/* Off-canvas navigation below 1280px — desktop row overflows before tablet */
+@media (max-width: 1279px) {
     .sa-header-default {
         .menu-toggle {
             display: inline-flex;
@@ -1796,6 +1798,8 @@ body.page .entry-header .entry-title {
     --theme-customizer-categories-post-card-spacing-right-mobile: var(--theme-customizer-#{$prefix}-#{$spacing-from}-right-mobile, var(--theme-customizer-#{$prefix}-#{$spacing-from}-mobile));
     --theme-customizer-categories-post-card-spacing-bottom-mobile: var(--theme-customizer-#{$prefix}-#{$spacing-from}-bottom-mobile, var(--theme-customizer-#{$prefix}-#{$spacing-from}-mobile));
     --theme-customizer-categories-post-card-spacing-left-mobile: var(--theme-customizer-#{$prefix}-#{$spacing-from}-left-mobile, var(--theme-customizer-#{$prefix}-#{$spacing-from}-mobile));
+    --theme-customizer-categories-row-gap: var(--theme-customizer-#{$prefix}-row-gap);
+    --theme-customizer-categories-column-gap: var(--theme-customizer-#{$prefix}-column-gap);
 }
 
 .category-posts-wrapper.blog-posts-wrapper {
@@ -1818,8 +1822,8 @@ body.page .entry-header .entry-title {
 .author-posts-wrapper,
 .search-posts-wrapper {
     display: grid;
-    row-gap: var(--theme-customizer-categories-post-card-spacing-top, 20px);
-    column-gap: var(--theme-customizer-categories-post-card-spacing-right, 20px);
+    row-gap: var(--theme-customizer-categories-row-gap, 25px);
+    column-gap: var(--theme-customizer-categories-column-gap, 25px);
 }
 
 .category-title,
@@ -1947,7 +1951,6 @@ body.page .entry-header .entry-title {
         flex-direction: column;
         padding: 0;
         gap: 0;
-        background: var(--theme-customizer-categories-card-bg-color, #fff);
     }
 
     // Editorial card
@@ -1981,9 +1984,9 @@ body.page .entry-header .entry-title {
                 font-size: 12px;
                 font-weight: 600;
                 line-height: 1.2;
-                color: var(--theme-customizer-categories-post-category-color, #ffffff);
+                color: var(--theme-customizer-categories-post-category-color, #9ca3af);
                 background: var(--theme-customizer-categories-post-category-bg-color, #67c91d);
-                padding: var(--theme-customizer-categories-post-category-padding, 6px 10px);
+                padding: var(--theme-customizer-categories-post-category-padding, 0);
                 margin: var(--theme-customizer-categories-post-category-spacing, 0);
                 border-radius: var(--theme-customizer-categories-post-category-border-radius, 4px);
                 border-style: var(--theme-customizer-categories-post-category-border-style, none);
@@ -2019,23 +2022,20 @@ body.page .entry-header .entry-title {
             }
 
             .post-category-inline a {
-                font-weight: 600;
-                text-decoration: none;
-                color: var(--theme-customizer-categories-post-category-color, #ffffff);
+                color: var(--theme-customizer-categories-post-category-color, #9ca3af);
                 background: var(--theme-customizer-categories-post-category-bg-color, #67c91d);
                 border-color: var(--theme-customizer-categories-post-category-border-color, rgba(0, 0, 0, 0));
                 border-radius: var(--theme-customizer-categories-post-category-border-radius, 4px);
                 border-style: var(--theme-customizer-categories-post-category-border-style, none);
                 border-width: var(--theme-customizer-categories-post-category-border-width, 0);
                 margin: var(--theme-customizer-categories-post-category-spacing, 0);
-                padding: var(--theme-customizer-categories-post-category-padding, 2px 6px);
+                padding: var(--theme-customizer-categories-post-category-padding, 0);
                 transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 
                 &:hover {
                     color: var(--theme-customizer-categories-post-category-hover-color, #ffffff);
                     background: var(--theme-customizer-categories-post-category-bg-hover-color, #52a816);
                     border-color: var(--theme-customizer-categories-post-category-border-hover-color, rgba(0, 0, 0, 0));
-                    text-decoration: underline;
                 }
             }
         }
@@ -2112,7 +2112,7 @@ body.page .entry-header .entry-title {
         }
 
         .post-content {
-            padding: 16px 0;
+            height: 100%;
         }
 
         .post-meta-row {
@@ -2128,7 +2128,7 @@ body.page .entry-header .entry-title {
         .post-category-badge {
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            padding: var(--theme-customizer-categories-post-category-padding, 6px 10px);
+            padding: var(--theme-customizer-categories-post-category-padding, 0);
             margin: var(--theme-customizer-categories-post-category-spacing, 0);
             border-radius: var(--theme-customizer-categories-post-category-border-radius, 4px);
             border-style: var(--theme-customizer-categories-post-category-border-style, none);
@@ -2138,7 +2138,7 @@ body.page .entry-header .entry-title {
             font-weight: 600;
             line-height: 1.2;
             transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-            color: var(--theme-customizer-categories-post-category-color, #ffffff);
+            color: var(--theme-customizer-categories-post-category-color, #9ca3af);
             background: var(--theme-customizer-categories-post-category-bg-color, #67c91d);
 
             &:hover {
@@ -2240,6 +2240,7 @@ body.page .entry-header .entry-title {
     display: flex;
     gap: 20px;
     padding: var(--theme-customizer-categories-post-card-spacing);
+    height: 100%;
 }
 
 .category-posts-wrapper.layout-normal .post-thumbnail,
@@ -2307,8 +2308,8 @@ body.page .entry-header .entry-title {
 .author-posts-wrapper.layout-advanced-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    row-gap: var(--theme-customizer-categories-post-card-spacing-top, 20px);
-    column-gap: var(--theme-customizer-categories-post-card-spacing-right, 20px);
+    row-gap: var(--theme-customizer-categories-row-gap, 25px);
+    column-gap: var(--theme-customizer-categories-column-gap, 25px);
 }
 
 .category-posts-wrapper.layout-advanced-grid .post-card,
@@ -2390,8 +2391,8 @@ body.page .entry-header .entry-title {
 .search-posts-wrapper.layout-advanced-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    row-gap: var(--theme-customizer-categories-post-card-spacing-top, 20px);
-    column-gap: var(--theme-customizer-categories-post-card-spacing-right, 20px);
+    row-gap: var(--theme-customizer-categories-row-gap, 25px);
+    column-gap: var(--theme-customizer-categories-column-gap, 25px);
 }
 
 .search-posts-wrapper.layout-advanced-grid .post-card,
@@ -3181,8 +3182,8 @@ span.pmpro_tag.pmpro_tag-success {
         }
 
         .category-posts-wrapper {
-            row-gap: var(--theme-customizer-categories-post-card-spacing-top-mobile, var(--theme-customizer-categories-post-card-spacing-top, 20px));
-            column-gap: var(--theme-customizer-categories-post-card-spacing-right-mobile, var(--theme-customizer-categories-post-card-spacing-right, 20px));
+            row-gap: var(--theme-customizer-categories-row-gap, 25px);
+            column-gap: var(--theme-customizer-categories-column-gap, 25px);
         }
 
         .category-posts-wrapper .post-card .post-thumbnail img,
@@ -3218,7 +3219,7 @@ span.pmpro_tag.pmpro_tag-success {
         .search-posts-wrapper .post-category,
         .search-posts-wrapper .post-category-badge,
         .search-posts-wrapper .post-category-inline a {
-            padding: var(--theme-customizer-categories-post-category-padding-mobile, var(--theme-customizer-categories-post-category-padding, 6px 10px));
+            padding: var(--theme-customizer-categories-post-category-padding-mobile, var(--theme-customizer-categories-post-category-padding, 0));
             margin: var(--theme-customizer-categories-post-category-spacing-mobile, var(--theme-customizer-categories-post-category-spacing, 0));
             border-radius: var(--theme-customizer-categories-post-category-border-radius-mobile, var(--theme-customizer-categories-post-category-border-radius, 4px));
             border-width: var(--theme-customizer-categories-post-category-border-width-mobile, var(--theme-customizer-categories-post-category-border-width, 0));
@@ -3348,8 +3349,8 @@ span.pmpro_tag.pmpro_tag-success {
             padding: var(--theme-customizer-pages-content-spacing-tablet, var(--theme-customizer-pages-content-spacing, 10px 10px 10px 10px));
         }
         .category-posts-wrapper {
-            row-gap: var(--theme-customizer-categories-post-card-spacing-top-tablet, var(--theme-customizer-categories-post-card-spacing-top, 20px));
-            column-gap: var(--theme-customizer-categories-post-card-spacing-right-tablet, var(--theme-customizer-categories-post-card-spacing-right, 20px));
+            row-gap: var(--theme-customizer-categories-row-gap, 25px);
+            column-gap: var(--theme-customizer-categories-column-gap, 25px);
         }
 
         .category-posts-wrapper .post-card,
@@ -3392,7 +3393,7 @@ span.pmpro_tag.pmpro_tag-success {
         .search-posts-wrapper .post-category,
         .search-posts-wrapper .post-category-badge,
         .search-posts-wrapper .post-category-inline a {
-            padding: var(--theme-customizer-categories-post-category-padding-tablet, var(--theme-customizer-categories-post-category-padding, 6px 10px));
+            padding: var(--theme-customizer-categories-post-category-padding-tablet, var(--theme-customizer-categories-post-category-padding, 0));
             margin: var(--theme-customizer-categories-post-category-spacing-tablet, var(--theme-customizer-categories-post-category-spacing, 0));
             border-radius: var(--theme-customizer-categories-post-category-border-radius-tablet, var(--theme-customizer-categories-post-category-border-radius, 4px));
             border-width: var(--theme-customizer-categories-post-category-border-width-tablet, var(--theme-customizer-categories-post-category-border-width, 0));

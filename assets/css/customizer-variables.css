@@ -536,10 +536,13 @@
     --theme-customizer-blog-card-design: editorial;
     --theme-customizer-blog-posts-per-page: 5;
     --theme-customizer-blog-show-title: 0;
-    --theme-customizer-blog-post-category-color: #ffffff;
-    --theme-customizer-blog-post-category-hover-color: #ffffff;
-    --theme-customizer-blog-post-category-bg-color: #67c91d;
-    --theme-customizer-blog-post-category-bg-hover-color: #52a816;
+    --theme-customizer-blog-row-gap: 25px;
+    --theme-customizer-blog-column-gap: 25px;
+    --theme-customizer-blog-post-card-spacing: 30px;
+    --theme-customizer-blog-post-category-color: #9ca3af;
+    --theme-customizer-blog-post-category-hover-color: #9ca3af;
+    --theme-customizer-blog-post-category-bg-color: rgba(0, 0, 0, 0);
+    --theme-customizer-blog-post-category-bg-hover-color: rgba(0, 0, 0, 0);
     --theme-customizer-blog-read-more-bg-color: #66c71c;
     --theme-customizer-blog-read-more-bg-hover-color: #52a816;
     --theme-customizer-blog-read-more-border-color: #66c71c;
@@ -552,10 +555,13 @@
     --theme-customizer-categories-card-design: editorial;
     --theme-customizer-categories-posts-per-page: 5;
     --theme-customizer-categories-show-title: 0;
-    --theme-customizer-categories-post-category-color: #ffffff;
-    --theme-customizer-categories-post-category-hover-color: #ffffff;
-    --theme-customizer-categories-post-category-bg-color: #67c91d;
-    --theme-customizer-categories-post-category-bg-hover-color: #52a816;
+    --theme-customizer-categories-row-gap: 25px;
+    --theme-customizer-categories-column-gap: 25px;
+    --theme-customizer-categories-post-card-spacing: 30px;
+    --theme-customizer-categories-post-category-color: #9ca3af;
+    --theme-customizer-categories-post-category-hover-color: #9ca3af;
+    --theme-customizer-categories-post-category-bg-color: rgba(0, 0, 0, 0);
+    --theme-customizer-categories-post-category-bg-hover-color: rgba(0, 0, 0, 0);
     --theme-customizer-categories-read-more-bg-color: #66c71c;
     --theme-customizer-categories-read-more-bg-hover-color: #52a816;
     --theme-customizer-categories-read-more-border-color: #66c71c;
@@ -620,16 +626,18 @@
     --theme-customizer-author-image-border-radius-tablet: 4px;
     --theme-customizer-author-image-border-radius-mobile: 4px;
 
-    /* Author Card Spacing */
-    --theme-customizer-author-card-spacing: 20px;
-    --theme-customizer-author-card-spacing-tablet: 15px;
-    --theme-customizer-author-card-spacing-mobile: 10px;
+    /* Author Card Spacing (inner padding) */
+    --theme-customizer-author-card-spacing: 30px;
+    --theme-customizer-author-row-gap: 25px;
+    --theme-customizer-author-column-gap: 25px;
+    --theme-customizer-author-card-spacing-tablet: 30px;
+    --theme-customizer-author-card-spacing-mobile: 30px;
 
     /* Author Post Category */
-    --theme-customizer-author-post-category-color: #ffffff;
-    --theme-customizer-author-post-category-hover-color: #ffffff;
-    --theme-customizer-author-post-category-bg-color: #67c91d;
-    --theme-customizer-author-post-category-bg-hover-color: #52a816;
+    --theme-customizer-author-post-category-color: #9ca3af;
+    --theme-customizer-author-post-category-hover-color: #9ca3af;
+    --theme-customizer-author-post-category-bg-color: rgba(0, 0, 0, 0);
+    --theme-customizer-author-post-category-bg-hover-color: rgba(0, 0, 0, 0);
 
     /* Author Read More */
     --theme-customizer-author-read-more-bg-color: #66c71c;
@@ -686,15 +694,17 @@
     --theme-customizer-search-image-border-radius-mobile: 4px;
 
     /* Search Card Spacing */
-    --theme-customizer-search-card-spacing: 20px;
-    --theme-customizer-search-card-spacing-tablet: 15px;
-    --theme-customizer-search-card-spacing-mobile: 10px;
+    --theme-customizer-search-card-spacing: 30px;
+    --theme-customizer-search-card-spacing-tablet: 30px;
+    --theme-customizer-search-card-spacing-mobile: 30px;
+    --theme-customizer-search-row-gap: 25px;
+    --theme-customizer-search-column-gap: 25px;
 
     /* Search Post Category */
-    --theme-customizer-search-post-category-color: #ffffff;
-    --theme-customizer-search-post-category-hover-color: #ffffff;
-    --theme-customizer-search-post-category-bg-color: #67c91d;
-    --theme-customizer-search-post-category-bg-hover-color: #52a816;
+    --theme-customizer-search-post-category-color: #9ca3af;
+    --theme-customizer-search-post-category-hover-color: #9ca3af;
+    --theme-customizer-search-post-category-bg-color: rgba(0, 0, 0, 0);
+    --theme-customizer-search-post-category-bg-hover-color: rgba(0, 0, 0, 0);
 
     /* Search Read More */
     --theme-customizer-search-read-more-bg-color: #66c71c;

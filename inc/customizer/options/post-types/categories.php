@@ -352,6 +352,48 @@ class SaykoAI_Categories_Customizer {
             )
         ) );
 
+        $card_gap_default = function_exists( 'saykoai_get_archive_card_gap_default' ) ? saykoai_get_archive_card_gap_default() : 25;
+
+        $wp_customize->add_setting( 'categories_row_gap', array(
+            'default'           => $card_gap_default,
+            'transport'         => 'postMessage',
+            'sanitize_callback' => array( 'Saykoai_Number_Input_Control', 'sanitize_number_input' ),
+        ) );
+
+        $wp_customize->add_control( new Saykoai_Number_Input_Control(
+            $wp_customize,
+            'categories_row_gap',
+            array(
+                'label'       => __( 'Row Gap', 'saykoai' ),
+                'description' => __( 'Vertical spacing between post cards.', 'saykoai' ),
+                'section'     => 'saykoai_categories_section',
+                'min'         => 0,
+                'max'         => 200,
+                'step'        => 1,
+                'unit'        => 'px',
+            )
+        ) );
+
+        $wp_customize->add_setting( 'categories_column_gap', array(
+            'default'           => $card_gap_default,
+            'transport'         => 'postMessage',
+            'sanitize_callback' => array( 'Saykoai_Number_Input_Control', 'sanitize_number_input' ),
+        ) );
+
+        $wp_customize->add_control( new Saykoai_Number_Input_Control(
+            $wp_customize,
+            'categories_column_gap',
+            array(
+                'label'       => __( 'Column Gap', 'saykoai' ),
+                'description' => __( 'Horizontal spacing between post cards.', 'saykoai' ),
+                'section'     => 'saykoai_categories_section',
+                'min'         => 0,
+                'max'         => 200,
+                'step'        => 1,
+                'unit'        => 'px',
+            )
+        ) );
+
         // ===========================================
         // DESIGN TAB
         // ===========================================
@@ -730,12 +772,12 @@ class SaykoAI_Categories_Customizer {
             ]
         ));
 
-        // Post Cards Spacing
+        // Post Cards Spacing (inner padding only)
         $wp_customize->add_setting('categories_card_spacing', array(
-            'default' => json_encode([
-                'desktop' => ['top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'linked' => false, 'unit' => 'px'],
-                'tablet' => ['top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'linked' => false, 'unit' => 'px'],
-                'mobile' => ['top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'linked' => false, 'unit' => 'px'],
+            'default' => function_exists( 'saykoai_get_archive_card_spacing_default_json' ) ? saykoai_get_archive_card_spacing_default_json() : json_encode([
+                'desktop' => ['top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'linked' => false, 'unit' => 'px'],
+                'tablet' => ['top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'linked' => false, 'unit' => 'px'],
+                'mobile' => ['top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'linked' => false, 'unit' => 'px'],
                 '_is_responsive' => true,
             ]),
             'sanitize_callback' => array('Saykoai_Spacing_Control', 'sanitize_spacing'),
@@ -747,7 +789,7 @@ class SaykoAI_Categories_Customizer {
             'categories_card_spacing',
                 array(
                 'label' => __('Post Cards Spacing', 'saykoai'),
-                'description' => __('Set the spacing between post cards.', 'saykoai'),
+                'description' => __('Set the inner padding inside each post card.', 'saykoai'),
                 'section' => 'saykoai_categories_section',
                 'is_responsive' => true,
             )
@@ -936,6 +978,8 @@ class SaykoAI_Categories_Customizer {
         Saykoai_React_Tabs_Control::add_control_to_tab('categories_show_reading_time', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('categories_read_more_text', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('categories_card_design', 'general');
+        Saykoai_React_Tabs_Control::add_control_to_tab('categories_row_gap', 'general');
+        Saykoai_React_Tabs_Control::add_control_to_tab('categories_column_gap', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('categories_posts_per_page', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('categories_page_title_color', 'design');
         Saykoai_React_Tabs_Control::add_control_to_tab('categories_card_bg_color', 'design');

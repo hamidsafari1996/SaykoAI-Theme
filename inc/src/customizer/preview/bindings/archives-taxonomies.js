@@ -267,7 +267,7 @@ export function registerArchivesTaxonomiesPreview(wp) {
         });
     });
 
-    // Author Card Spacing (gap)
+    // Author Card Spacing (inner padding only)
     wp.customize('author_card_spacing', (value) => {
         value.bind((newValue) => {
             try {
@@ -301,16 +301,32 @@ export function registerArchivesTaxonomiesPreview(wp) {
                 };
                 if (data && typeof data === 'object') {
                     if (data.desktop && typeof data.desktop === 'object') {
-                        applySpacing('', buildSpacingValues(data.desktop, 20));
+                        applySpacing('', buildSpacingValues(data.desktop, 30));
                     }
                     if (data.tablet && typeof data.tablet === 'object') {
-                        applySpacing('-tablet', buildSpacingValues(data.tablet, 15));
+                        applySpacing('-tablet', buildSpacingValues(data.tablet, 30));
                     }
                     if (data.mobile && typeof data.mobile === 'object') {
-                        applySpacing('-mobile', buildSpacingValues(data.mobile, 10));
+                        applySpacing('-mobile', buildSpacingValues(data.mobile, 30));
                     }
                 }
             } catch (_) {}
+        });
+    });
+
+    wp.customize('author_row_gap', (value) => {
+        value.bind((v) => {
+            const gap = `${parseInt(v, 10) || 0}px`;
+            document.documentElement.style.setProperty('--theme-customizer-author-row-gap', gap);
+            document.documentElement.style.setProperty('--theme-customizer-categories-row-gap', gap);
+        });
+    });
+
+    wp.customize('author_column_gap', (value) => {
+        value.bind((v) => {
+            const gap = `${parseInt(v, 10) || 0}px`;
+            document.documentElement.style.setProperty('--theme-customizer-author-column-gap', gap);
+            document.documentElement.style.setProperty('--theme-customizer-categories-column-gap', gap);
         });
     });
 
@@ -663,7 +679,7 @@ export function registerArchivesTaxonomiesPreview(wp) {
                 if (data && typeof data === 'object') {
                     // Desktop spacing
                     if (data.desktop && typeof data.desktop === 'object') {
-                        const desktop = buildSpacingValues(data.desktop, 20);
+                        const desktop = buildSpacingValues(data.desktop, 30);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing', desktop.spacing);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-top', desktop.top);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-right', desktop.right);
@@ -673,7 +689,7 @@ export function registerArchivesTaxonomiesPreview(wp) {
                     
                     // Tablet spacing
                     if (data.tablet && typeof data.tablet === 'object') {
-                        const tablet = buildSpacingValues(data.tablet, 15);
+                        const tablet = buildSpacingValues(data.tablet, 30);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-tablet', tablet.spacing);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-top-tablet', tablet.top);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-right-tablet', tablet.right);
@@ -683,7 +699,7 @@ export function registerArchivesTaxonomiesPreview(wp) {
                     
                     // Mobile spacing
                     if (data.mobile && typeof data.mobile === 'object') {
-                        const mobile = buildSpacingValues(data.mobile, 10);
+                        const mobile = buildSpacingValues(data.mobile, 30);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-mobile', mobile.spacing);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-top-mobile', mobile.top);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-right-mobile', mobile.right);
@@ -694,6 +710,20 @@ export function registerArchivesTaxonomiesPreview(wp) {
             } catch (e) {
                 console.error('Error updating categories card spacing:', e);
             }
+        });
+    });
+
+    wp.customize('categories_row_gap', (value) => {
+        value.bind((v) => {
+            const gap = `${parseInt(v, 10) || 0}px`;
+            document.documentElement.style.setProperty('--theme-customizer-categories-row-gap', gap);
+        });
+    });
+
+    wp.customize('categories_column_gap', (value) => {
+        value.bind((v) => {
+            const gap = `${parseInt(v, 10) || 0}px`;
+            document.documentElement.style.setProperty('--theme-customizer-categories-column-gap', gap);
         });
     });
 

@@ -255,10 +255,10 @@ function saykoai_dynamic_css_categories() {
 	$categories_title_color        = get_theme_mod( 'categories_title_color', '#1f2937' );
 	$categories_title_hover_color  = get_theme_mod( 'categories_title_hover_color', '#2563eb' );
 	$post_category_defaults = function_exists( 'saykoai_get_post_category_defaults' ) ? saykoai_get_post_category_defaults() : array(
-		'color'          => '#66c71c',
-		'hover_color'    => '#52a816',
-		'bg_color'       => '#e26d4d',
-		'bg_hover_color' => '#c7583a',
+		'color'          => '#9ca3af',
+		'hover_color'    => '#9ca3af',
+		'bg_color'       => 'rgba(0, 0, 0, 0)',
+		'bg_hover_color' => 'rgba(0, 0, 0, 0)',
 	);
 	$categories_post_category_color          = get_theme_mod( 'categories_post_category_color', $post_category_defaults['color'] );
 	$categories_post_category_hover_color      = get_theme_mod( 'categories_post_category_hover_color', $post_category_defaults['hover_color'] );
@@ -284,9 +284,9 @@ function saykoai_dynamic_css_categories() {
 	$css .= " --theme-customizer-categories-reading-time-color: {$categories_reading_time_color};";
 
 	$add_responsive_spacing_vars( 'categories_post_category_padding', 'post-category-padding', array(
-		'desktop' => array( 'top' => 6, 'right' => 10, 'bottom' => 6, 'left' => 10, 'unit' => 'px' ),
-		'tablet'  => array( 'top' => 6, 'right' => 10, 'bottom' => 6, 'left' => 10, 'unit' => 'px' ),
-		'mobile'  => array( 'top' => 5, 'right' => 8, 'bottom' => 5, 'left' => 8, 'unit' => 'px' ),
+		'desktop' => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px' ),
+		'tablet'  => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px' ),
+		'mobile'  => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px' ),
 	) );
 	$add_responsive_spacing_vars( 'categories_post_category_spacing', 'post-category-spacing', array(
 		'desktop' => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px' ),
@@ -354,13 +354,17 @@ function saykoai_dynamic_css_categories() {
 		}
 	}
 
-	// Card spacing
-	$categories_card_spacing = get_theme_mod( 'categories_card_spacing', json_encode( array(
-		'desktop'        => array( 'top' => 20, 'right' => 20, 'bottom' => 20, 'left' => 20, 'linked' => false, 'unit' => 'px' ),
-		'tablet'         => array( 'top' => 15, 'right' => 15, 'bottom' => 15, 'left' => 15, 'linked' => false, 'unit' => 'px' ),
-		'mobile'         => array( 'top' => 10, 'right' => 10, 'bottom' => 10, 'left' => 10, 'linked' => false, 'unit' => 'px' ),
-		'_is_responsive' => true,
-	) ) );
+	// Card inner padding (not grid gaps)
+	$pad_default = function_exists( 'saykoai_get_archive_card_spacing_default' ) ? (int) saykoai_get_archive_card_spacing_default() : 30;
+	$card_spacing_default = function_exists( 'saykoai_get_archive_card_spacing_default_json' )
+		? saykoai_get_archive_card_spacing_default_json()
+		: json_encode( array(
+			'desktop'        => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'linked' => false, 'unit' => 'px' ),
+			'tablet'         => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'linked' => false, 'unit' => 'px' ),
+			'mobile'         => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'linked' => false, 'unit' => 'px' ),
+			'_is_responsive' => true,
+		) );
+	$categories_card_spacing = get_theme_mod( 'categories_card_spacing', $card_spacing_default );
 
 	if ( $categories_card_spacing ) {
 		$spacing_data = is_string( $categories_card_spacing ) ? json_decode( $categories_card_spacing, true ) : $categories_card_spacing;
@@ -370,43 +374,47 @@ function saykoai_dynamic_css_categories() {
 				if ( isset( $spacing_data[ $device ] ) && is_array( $spacing_data[ $device ] ) ) {
 					$d       = $spacing_data[ $device ];
 					$u       = $d['unit'] ?? 'px';
-					$fallback = 'desktop' === $device ? 20 : ( 'tablet' === $device ? 15 : 10 );
-					$top     = $d['top'] ?? $fallback;
-					$right   = $d['right'] ?? $fallback;
-					$bottom  = $d['bottom'] ?? $fallback;
-					$left    = $d['left'] ?? $fallback;
+					$top     = $d['top'] ?? $pad_default;
+					$right   = $d['right'] ?? $pad_default;
+					$bottom  = $d['bottom'] ?? $pad_default;
+					$left    = $d['left'] ?? $pad_default;
 					$css    .= " --theme-customizer-categories-post-card-spacing{$suffix}: {$top}{$u} {$right}{$u} {$bottom}{$u} {$left}{$u};";
 					$css    .= " --theme-customizer-categories-post-card-spacing-top{$suffix}: {$top}{$u};";
 					$css    .= " --theme-customizer-categories-post-card-spacing-right{$suffix}: {$right}{$u};";
 					$css    .= " --theme-customizer-categories-post-card-spacing-bottom{$suffix}: {$bottom}{$u};";
 					$css    .= " --theme-customizer-categories-post-card-spacing-left{$suffix}: {$left}{$u};";
 				} else {
-					$val = 'desktop' === $device ? 20 : ( 'tablet' === $device ? 15 : 10 );
-					$css .= " --theme-customizer-categories-post-card-spacing{$suffix}: {$val}px;";
-					$css .= " --theme-customizer-categories-post-card-spacing-top{$suffix}: {$val}px;";
-					$css .= " --theme-customizer-categories-post-card-spacing-right{$suffix}: {$val}px;";
-					$css .= " --theme-customizer-categories-post-card-spacing-bottom{$suffix}: {$val}px;";
-					$css .= " --theme-customizer-categories-post-card-spacing-left{$suffix}: {$val}px;";
+					$css .= " --theme-customizer-categories-post-card-spacing{$suffix}: {$pad_default}px;";
+					$css .= " --theme-customizer-categories-post-card-spacing-top{$suffix}: {$pad_default}px;";
+					$css .= " --theme-customizer-categories-post-card-spacing-right{$suffix}: {$pad_default}px;";
+					$css .= " --theme-customizer-categories-post-card-spacing-bottom{$suffix}: {$pad_default}px;";
+					$css .= " --theme-customizer-categories-post-card-spacing-left{$suffix}: {$pad_default}px;";
 				}
 			}
 		}
 	} else {
-		$css .= ' --theme-customizer-categories-post-card-spacing: 20px 20px 20px 20px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-tablet: 15px 15px 15px 15px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-mobile: 10px 10px 10px 10px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-top: 20px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-right: 20px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-bottom: 20px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-left: 20px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-top-tablet: 15px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-right-tablet: 15px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-bottom-tablet: 15px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-left-tablet: 15px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-top-mobile: 10px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-right-mobile: 10px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-bottom-mobile: 10px;';
-		$css .= ' --theme-customizer-categories-post-card-spacing-left-mobile: 10px;';
+		$css .= " --theme-customizer-categories-post-card-spacing: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-tablet: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-mobile: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-top: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-right: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-bottom: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-left: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-top-tablet: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-right-tablet: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-bottom-tablet: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-left-tablet: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-top-mobile: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-right-mobile: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-bottom-mobile: {$pad_default}px;";
+		$css .= " --theme-customizer-categories-post-card-spacing-left-mobile: {$pad_default}px;";
 	}
+
+	$card_gap_default      = function_exists( 'saykoai_get_archive_card_gap_default' ) ? (int) saykoai_get_archive_card_gap_default() : 25;
+	$categories_row_gap    = (int) get_theme_mod( 'categories_row_gap', $card_gap_default );
+	$categories_column_gap = (int) get_theme_mod( 'categories_column_gap', $card_gap_default );
+	$css                  .= " --theme-customizer-categories-row-gap: {$categories_row_gap}px;";
+	$css                  .= " --theme-customizer-categories-column-gap: {$categories_column_gap}px;";
 
 	// Archive Page Padding
 	$archive_page_padding = get_theme_mod( 'archive_page_padding', json_encode( array(

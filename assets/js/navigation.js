@@ -1,7 +1,7 @@
 /**
  * File navigation.js.
  *
- * Handles off-canvas navigation below 992px, nested submenu expansion,
+ * Handles off-canvas navigation below 1280px, nested submenu expansion,
  * and keyboard focus support for dropdown menus.
  */
 ( function() {
@@ -16,7 +16,7 @@
 	const menuPanel = siteNavigation.querySelector( '.menu-panel' );
 	const menu = siteNavigation.querySelector( '#primary-menu, .primary-menu' );
 	const overlay = siteNavigation.querySelector( '.menu-overlay' );
-	const mq = window.matchMedia( '(max-width: 991px)' );
+	const mq = window.matchMedia( '(max-width: 1279px)' );
 
 	if ( ! button || ! menu ) {
 		if ( button ) {

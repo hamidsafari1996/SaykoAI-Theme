@@ -352,6 +352,48 @@ class SaykoAI_Blog_Customizer {
             )
         ) );
 
+        $card_gap_default = function_exists( 'saykoai_get_archive_card_gap_default' ) ? saykoai_get_archive_card_gap_default() : 25;
+
+        $wp_customize->add_setting( 'blog_row_gap', array(
+            'default'           => $card_gap_default,
+            'transport'         => 'postMessage',
+            'sanitize_callback' => array( 'Saykoai_Number_Input_Control', 'sanitize_number_input' ),
+        ) );
+
+        $wp_customize->add_control( new Saykoai_Number_Input_Control(
+            $wp_customize,
+            'blog_row_gap',
+            array(
+                'label'       => __( 'Row Gap', 'saykoai' ),
+                'description' => __( 'Vertical spacing between post cards.', 'saykoai' ),
+                'section'     => 'saykoai_blog_section',
+                'min'         => 0,
+                'max'         => 200,
+                'step'        => 1,
+                'unit'        => 'px',
+            )
+        ) );
+
+        $wp_customize->add_setting( 'blog_column_gap', array(
+            'default'           => $card_gap_default,
+            'transport'         => 'postMessage',
+            'sanitize_callback' => array( 'Saykoai_Number_Input_Control', 'sanitize_number_input' ),
+        ) );
+
+        $wp_customize->add_control( new Saykoai_Number_Input_Control(
+            $wp_customize,
+            'blog_column_gap',
+            array(
+                'label'       => __( 'Column Gap', 'saykoai' ),
+                'description' => __( 'Horizontal spacing between post cards.', 'saykoai' ),
+                'section'     => 'saykoai_blog_section',
+                'min'         => 0,
+                'max'         => 200,
+                'step'        => 1,
+                'unit'        => 'px',
+            )
+        ) );
+
         // ===========================================
         // DESIGN TAB
         // ===========================================
@@ -661,7 +703,7 @@ class SaykoAI_Blog_Customizer {
 
         // Border Style Select
         $wp_customize->add_setting('blog_border_style', array(
-            'default' => 'none',
+            'default' => 'solid',
             'sanitize_callback' => 'Saykoai_Select_Box_Control::sanitize_select_box',
             'transport' => 'postMessage',
         ));
@@ -730,12 +772,12 @@ class SaykoAI_Blog_Customizer {
             ]
         ));
 
-        // Post Cards Spacing
+        // Post Cards Spacing (inner padding only)
         $wp_customize->add_setting('blog_card_spacing', array(
-            'default' => json_encode([
-                'desktop' => ['top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'linked' => false, 'unit' => 'px'],
-                'tablet' => ['top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'linked' => false, 'unit' => 'px'],
-                'mobile' => ['top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'linked' => false, 'unit' => 'px'],
+            'default' => function_exists( 'saykoai_get_archive_card_spacing_default_json' ) ? saykoai_get_archive_card_spacing_default_json() : json_encode([
+                'desktop' => ['top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'linked' => false, 'unit' => 'px'],
+                'tablet' => ['top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'linked' => false, 'unit' => 'px'],
+                'mobile' => ['top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'linked' => false, 'unit' => 'px'],
                 '_is_responsive' => true,
             ]),
             'sanitize_callback' => array('Saykoai_Spacing_Control', 'sanitize_spacing'),
@@ -747,7 +789,7 @@ class SaykoAI_Blog_Customizer {
             'blog_card_spacing',
                 array(
                 'label' => __('Post Cards Spacing', 'saykoai'),
-                'description' => __('Set the spacing between post cards.', 'saykoai'),
+                'description' => __('Set the inner padding inside each post card.', 'saykoai'),
                 'section' => 'saykoai_blog_section',
                 'is_responsive' => true,
             )
@@ -936,6 +978,8 @@ class SaykoAI_Blog_Customizer {
         Saykoai_React_Tabs_Control::add_control_to_tab('blog_show_reading_time', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('blog_read_more_text', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('blog_card_design', 'general');
+        Saykoai_React_Tabs_Control::add_control_to_tab('blog_row_gap', 'general');
+        Saykoai_React_Tabs_Control::add_control_to_tab('blog_column_gap', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('blog_posts_per_page', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('blog_page_title_color', 'design');
         Saykoai_React_Tabs_Control::add_control_to_tab('blog_card_bg_color', 'design');

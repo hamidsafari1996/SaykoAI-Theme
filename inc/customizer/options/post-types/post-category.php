@@ -29,10 +29,10 @@ class SaykoAI_Post_Category_Customizer {
         return function_exists( 'saykoai_get_post_category_defaults' )
             ? saykoai_get_post_category_defaults()
             : array(
-                'color'              => '#ffffff',
-                'hover_color'        => '#ffffff',
-                'bg_color'           => '#67c91d',
-                'bg_hover_color'     => '#52a816',
+                'color'              => '#9ca3af',
+                'hover_color'        => '#9ca3af',
+                'bg_color'           => 'rgba(0, 0, 0, 0)',
+                'bg_hover_color'     => 'rgba(0, 0, 0, 0)',
                 'border_color'       => 'rgba(0, 0, 0, 0)',
                 'border_hover_color' => 'rgba(0, 0, 0, 0)',
             );
@@ -125,9 +125,9 @@ class SaykoAI_Post_Category_Customizer {
         // Post Category Padding
         $wp_customize->add_setting( "{$prefix}_post_category_padding", array(
             'default'           => wp_json_encode( array(
-                'desktop'        => array( 'top' => 6, 'right' => 10, 'bottom' => 6, 'left' => 10, 'linked' => false, 'unit' => 'px' ),
-                'tablet'         => array( 'top' => 6, 'right' => 10, 'bottom' => 6, 'left' => 10, 'linked' => false, 'unit' => 'px' ),
-                'mobile'         => array( 'top' => 5, 'right' => 8, 'bottom' => 5, 'left' => 8, 'linked' => false, 'unit' => 'px' ),
+                'desktop'        => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'linked' => false, 'unit' => 'px' ),
+                'tablet'         => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'linked' => false, 'unit' => 'px' ),
+                'mobile'         => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'linked' => false, 'unit' => 'px' ),
                 '_is_responsive' => true,
             ) ),
             'sanitize_callback' => array( 'Saykoai_Spacing_Control', 'sanitize_spacing' ),

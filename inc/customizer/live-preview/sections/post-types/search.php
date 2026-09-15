@@ -24,10 +24,10 @@ function saykoai_dynamic_css_search() {
 		'border_hover_color' => '#52a816',
 	);
 	$post_category_defaults = function_exists( 'saykoai_get_post_category_defaults' ) ? saykoai_get_post_category_defaults() : array(
-		'color'              => '#66c71c',
-		'hover_color'        => '#52a816',
-		'bg_color'           => '#e26d4d',
-		'bg_hover_color'     => '#c7583a',
+		'color'              => '#9ca3af',
+		'hover_color'        => '#9ca3af',
+		'bg_color'           => 'rgba(0, 0, 0, 0)',
+		'bg_hover_color'     => 'rgba(0, 0, 0, 0)',
 		'border_color'       => 'rgba(0, 0, 0, 0)',
 		'border_hover_color' => 'rgba(0, 0, 0, 0)',
 	);
@@ -273,13 +273,17 @@ function saykoai_dynamic_css_search() {
 
 	$css .= ' --theme-customizer-search-border-color: ' . get_theme_mod( 'search_border_color', '#e5e7eb' ) . ';';
 
-	// Card spacing
-	$search_card_spacing = get_theme_mod( 'search_card_spacing', json_encode( array(
-		'desktop'        => array( 'top' => 20, 'right' => 20, 'bottom' => 20, 'left' => 20, 'unit' => 'px' ),
-		'tablet'         => array( 'top' => 15, 'right' => 15, 'bottom' => 15, 'left' => 15, 'unit' => 'px' ),
-		'mobile'         => array( 'top' => 10, 'right' => 10, 'bottom' => 10, 'left' => 10, 'unit' => 'px' ),
-		'_is_responsive' => true,
-	) ) );
+	// Card inner padding (not grid gaps)
+	$pad_default = function_exists( 'saykoai_get_archive_card_spacing_default' ) ? (int) saykoai_get_archive_card_spacing_default() : 30;
+	$card_spacing_default = function_exists( 'saykoai_get_archive_card_spacing_default_json' )
+		? saykoai_get_archive_card_spacing_default_json()
+		: json_encode( array(
+			'desktop'        => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'unit' => 'px' ),
+			'tablet'         => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'unit' => 'px' ),
+			'mobile'         => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'unit' => 'px' ),
+			'_is_responsive' => true,
+		) );
+	$search_card_spacing = get_theme_mod( 'search_card_spacing', $card_spacing_default );
 
 	if ( $search_card_spacing ) {
 		$sd = is_string( $search_card_spacing ) ? json_decode( $search_card_spacing, true ) : $search_card_spacing;
@@ -287,17 +291,33 @@ function saykoai_dynamic_css_search() {
 			foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
 				$suffix = 'desktop' === $device ? '' : '-' . $device;
 				if ( isset( $sd[ $device ] ) && is_array( $sd[ $device ] ) ) {
-					$d   = $sd[ $device ];
-					$u   = $d['unit'] ?? 'px';
-					$val = $d['top'] ?? ( 'desktop' === $device ? 20 : ( 'tablet' === $device ? 15 : 10 ) );
-					$css .= " --theme-customizer-search-card-spacing{$suffix}: {$val}{$u};";
+					$d      = $sd[ $device ];
+					$u      = $d['unit'] ?? 'px';
+					$top    = $d['top'] ?? $pad_default;
+					$right  = $d['right'] ?? $pad_default;
+					$bottom = $d['bottom'] ?? $pad_default;
+					$left   = $d['left'] ?? $pad_default;
+					$css   .= " --theme-customizer-search-card-spacing{$suffix}: {$top}{$u} {$right}{$u} {$bottom}{$u} {$left}{$u};";
+					$css   .= " --theme-customizer-search-card-spacing-top{$suffix}: {$top}{$u};";
+					$css   .= " --theme-customizer-search-card-spacing-right{$suffix}: {$right}{$u};";
+					$css   .= " --theme-customizer-search-card-spacing-bottom{$suffix}: {$bottom}{$u};";
+					$css   .= " --theme-customizer-search-card-spacing-left{$suffix}: {$left}{$u};";
 				} else {
-					$val = 'desktop' === $device ? 20 : ( 'tablet' === $device ? 15 : 10 );
-					$css .= " --theme-customizer-search-card-spacing{$suffix}: {$val}px;";
+					$css .= " --theme-customizer-search-card-spacing{$suffix}: {$pad_default}px;";
+					$css .= " --theme-customizer-search-card-spacing-top{$suffix}: {$pad_default}px;";
+					$css .= " --theme-customizer-search-card-spacing-right{$suffix}: {$pad_default}px;";
+					$css .= " --theme-customizer-search-card-spacing-bottom{$suffix}: {$pad_default}px;";
+					$css .= " --theme-customizer-search-card-spacing-left{$suffix}: {$pad_default}px;";
 				}
 			}
 		}
 	}
+
+	$card_gap_default  = function_exists( 'saykoai_get_archive_card_gap_default' ) ? (int) saykoai_get_archive_card_gap_default() : 25;
+	$search_row_gap    = (int) get_theme_mod( 'search_row_gap', $card_gap_default );
+	$search_column_gap = (int) get_theme_mod( 'search_column_gap', $card_gap_default );
+	$css              .= " --theme-customizer-search-row-gap: {$search_row_gap}px;";
+	$css              .= " --theme-customizer-search-column-gap: {$search_column_gap}px;";
 
 	// Read more
 	$css .= ' --theme-customizer-search-read-more-bg-color: ' . get_theme_mod( 'search_read_more_bg_color', $read_more_defaults['bg_color'] ) . ';';
@@ -359,6 +379,8 @@ function saykoai_dynamic_css_search() {
 		$css .= ' --theme-customizer-categories-post-card-spacing: var(--theme-customizer-search-card-spacing);';
 		$css .= ' --theme-customizer-categories-post-card-spacing-tablet: var(--theme-customizer-search-card-spacing-tablet);';
 		$css .= ' --theme-customizer-categories-post-card-spacing-mobile: var(--theme-customizer-search-card-spacing-mobile);';
+		$css .= ' --theme-customizer-categories-row-gap: var(--theme-customizer-search-row-gap);';
+		$css .= ' --theme-customizer-categories-column-gap: var(--theme-customizer-search-column-gap);';
 		$css .= ' --theme-customizer-categories-read-more-bg-color: ' . get_theme_mod( 'search_read_more_bg_color', $read_more_defaults['bg_color'] ) . ';';
 		$css .= ' --theme-customizer-categories-read-more-bg-hover-color: ' . get_theme_mod( 'search_read_more_bg_hover_color', $read_more_defaults['bg_hover_color'] ) . ';';
 		$css .= ' --theme-customizer-categories-read-more-text-color: ' . get_theme_mod( 'search_read_more_text_color', '#ffffff' ) . ';';
@@ -441,7 +463,7 @@ function saykoai_dynamic_css_search() {
 			$css .= ' --theme-customizer-categories-' . $var . ': ' . get_theme_mod( $config['setting'], $config['default'] ) . ';';
 		}
 		foreach ( array(
-			'post-category-padding' => array( 'setting' => 'search_post_category_padding', 'fallback' => array( 6, 10, 6, 10, 'px' ) ),
+			'post-category-padding' => array( 'setting' => 'search_post_category_padding', 'fallback' => array( 0, 0, 0, 0, 'px' ) ),
 			'post-category-spacing' => array( 'setting' => 'search_post_category_spacing', 'fallback' => array( 0, 0, 0, 0, 'px' ) ),
 			'post-category-border-width' => array( 'setting' => 'search_post_category_border_width', 'fallback' => array( 0, 0, 0, 0, 'px' ) ),
 			'post-category-border-radius' => array( 'setting' => 'search_post_category_border_radius', 'fallback' => array( 4, 4, 4, 4, 'px' ) ),
