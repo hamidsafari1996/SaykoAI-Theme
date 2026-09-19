@@ -1197,7 +1197,7 @@ function saykoai_single_post_layout() {
                     echo '</header>';
                 }
                 saykoai_render_single_post_excerpt();
-                echo '<div class="entry-content">';
+                echo '<div class="entry-content is-layout-constrained">';
                         the_content();
                         wp_link_pages(
                             array(
@@ -1260,7 +1260,7 @@ function saykoai_single_post_layout() {
         echo '</div>';
     }
 
-    echo '<div class="entry-content">';
+    echo '<div class="entry-content is-layout-constrained">';
     the_content(
         sprintf(
             wp_kses(

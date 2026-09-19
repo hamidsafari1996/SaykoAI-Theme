@@ -21,7 +21,6 @@ get_header(); ?>
 	<div class="single-post-wrapper <?php echo esc_attr(implode(' ', $layout_classes)); ?>" data-layout="<?php echo esc_attr($layout); ?>">
 		
 		<main id="sa-primary" class="site-main sa-site-main content-area <?php echo esc_attr( $has_sidebar ? 'has-sidebar' : 'no-sidebar' ); ?>">
-			<div class="is-layout-constrained">
 			<?php if ($has_sidebar && $layout === 'left-sidebar') : ?>
 				<?php saykoai_sidebar(); ?>
 			<?php endif; ?>
@@ -40,7 +39,6 @@ get_header(); ?>
 				<?php if ($has_sidebar && $layout === 'right-sidebar') : ?>
 					<?php saykoai_sidebar(); ?>
 				<?php endif; ?>
-			</div>
 		</main><!-- #main -->
 	</div>
 

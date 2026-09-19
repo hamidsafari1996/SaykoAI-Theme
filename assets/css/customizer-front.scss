@@ -739,6 +739,8 @@ input[type="reset"].sa-btn:hover,
         color: inherit;
         white-space: nowrap;
         padding: 1rem 0;
+        font-size: 12px;
+        font-weight: 600;
     }
 
     ul {
@@ -2437,16 +2439,16 @@ body.page .entry-header .entry-title {
 }
 
 /* Block vertical rhythm (WordPress standard) */
-:root :where(.is-layout-flow) > * {
+:root :where(.sa-container) > * {
     margin-block-start: 0;
     margin-block-end:  1.5rem;
 }
 
-:root :where(.is-layout-flow) > :first-child:first-child {
+:root :where(.sa-container) > :first-child:first-child {
     margin-block-start: 0;
 }
 
-:root :where(.is-layout-flow) > :last-child:last-child {
+:root :where(.sa-container) > :last-child:last-child {
     margin-block-end: 0;
 }
 
