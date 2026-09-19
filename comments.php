@@ -15,7 +15,7 @@ if ( post_password_required() ) {
 }
 
 $saykoai_comment_count   = (int) get_comments_number();
-$area_classes            = trim( 'comments-area ' . saykoai_get_comments_area_class_string() );
+$area_classes            = trim( 'comments-area is-layout-constrained ' . saykoai_get_comments_area_class_string() );
 $saykoai_fields_below    = ( 'below' === saykoai_get_comments_form_layout() );
 
 /**

@@ -1185,6 +1185,7 @@ function saykoai_single_post_layout() {
             if ( $can_view ) {
                     // Render the template content (which may include post content blocks)
                     // The post data is already set up by the_post() in single.php
+                    echo '<div class="is-layout-constrained">';
                     $content = $post_obj->post_content;
                     if ( ! empty( $content ) ) {
                         echo do_blocks( $content );
@@ -1208,6 +1209,7 @@ function saykoai_single_post_layout() {
                 echo '</div>';
                         echo '</article>';
                     }
+                    echo '</div>'; // Close is-layout-constrained
                 
                 echo '</div>'; // Close layout container
                 return;
@@ -1218,6 +1220,8 @@ function saykoai_single_post_layout() {
 
     // Fallback to structured default single post layout.
     echo '<article id="post-' . get_the_ID() . '" class="' . esc_attr(implode(' ', get_post_class(array('sa-single-default-article')))) . '">';
+    echo '<div class="is-layout-constrained">';
+    echo '<header class="entry-header">';
     saykoai_render_single_post_breadcrumb();
 
     if ( $show_title ) {
@@ -1259,6 +1263,8 @@ function saykoai_single_post_layout() {
         echo wp_kses_post( $featured_image_html );
         echo '</div>';
     }
+    echo '</header>';
+    echo '</div>';
 
     echo '<div class="entry-content is-layout-constrained">';
     the_content(
@@ -1284,8 +1290,10 @@ function saykoai_single_post_layout() {
     );
     echo '</div>';
 
+    echo '<div class="is-layout-constrained">';
     echo '<div class="entry-footer sa-single-tags">';
     the_tags( '', '', '' );
+    echo '</div>';
     echo '</div>';
 
     if ( saykoai_single_post_should_display_comments() ) {

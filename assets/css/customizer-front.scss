@@ -48,6 +48,14 @@ $breakpoints: (
 html {
     width: 100%;
     max-width: 100%;
+    /* Contain full-bleed (alignfull) vw/dvw breakout without killing sticky/fixed. */
+    overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+    html {
+        overflow-x: hidden;
+    }
 }
 
 body,
@@ -61,6 +69,13 @@ body,
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+    #sa-page.sa-site {
+        overflow-x: hidden;
+    }
 }
 
 #sa-page.sa-site{
@@ -1464,6 +1479,7 @@ footer.sa-site-footer{
     gap: var(--theme-customizer-single-post-content-spacing);
     align-items: flex-start;
     padding: 6rem 0;
+    overflow-x: clip;
     .content-area{
         flex: 1;
         min-width: 0;
@@ -1477,6 +1493,12 @@ footer.sa-site-footer{
     }
 }
 
+@supports not (overflow: clip) {
+    .single-post-wrapper {
+        overflow-x: hidden;
+    }
+}
+
 .comments-area {
     @include saykoai-comments-area-styles;
 }
@@ -1486,13 +1508,13 @@ footer.sa-site-footer{
     flex-direction: column;
 }
 
-.single-post-wrapper.layout-narrow .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+.single-post-wrapper.layout-narrow .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull):not(.alignwide)) {
     max-width: 678px;
     margin-left: auto !important;
     margin-right: auto !important;
 }
 
-.single-post-wrapper.layout-wide .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+.single-post-wrapper.layout-wide .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull):not(.alignwide)) {
     max-width: var(--theme-customizer-container-max-width);
     margin-left: auto !important;
     margin-right: auto !important;
@@ -1604,7 +1626,7 @@ footer.sa-site-footer{
         margin-right: auto;
         width: 100%;
 
-        > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+        > :where(:not(.alignleft):not(.alignright):not(.alignfull):not(.alignwide)) {
             max-width: none;
             margin-left: unset !important;
             margin-right: unset !important;
@@ -2465,7 +2487,7 @@ body.page .entry-header .entry-title {
     margin-block-end: 0;
 }
 
-.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull):not(.alignwide)) {
     max-width: var(--wp--style--global--content-size);
     margin-left: auto !important;
     margin-right: auto !important;
@@ -2487,21 +2509,22 @@ body.page .entry-header .entry-title {
 }
 
 /*
- * Full-bleed blocks: scoped to constrained content only.
- * Uses width:auto (not 100vw) to avoid scrollbar-induced horizontal overflow.
+ * Full-bleed blocks: only break out from real content containers
+ * (entry content + Active Single Post Layout wrapper), not header/comments.
+ * width:auto + page overflow-x:clip contain the classic 50vw scrollbar overflow.
  */
 :is(.entry-content, .wp-block-post-content).is-layout-constrained > .alignfull,
-.is-layout-constrained > .alignfull {
-    max-width: none;
+.single-post-layout > .is-layout-constrained > .alignfull {
     margin-left: calc(-1 * var(--wp--style--root--padding-left, 0px) + 50% - 50vw);
     margin-right: calc(-1 * var(--wp--style--root--padding-right, 0px) + 50% - 50vw);
     width: auto;
+    max-width: none;
     box-sizing: border-box;
 }
 
 @supports (width: 100dvw) {
     :is(.entry-content, .wp-block-post-content).is-layout-constrained > .alignfull,
-    .is-layout-constrained > .alignfull {
+    .single-post-layout > .is-layout-constrained > .alignfull {
         margin-left: calc(-1 * var(--wp--style--root--padding-left, 0px) + 50% - 50dvw);
         margin-right: calc(-1 * var(--wp--style--root--padding-right, 0px) + 50% - 50dvw);
     }
