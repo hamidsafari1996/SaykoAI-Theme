@@ -533,8 +533,8 @@
 /* Blog Variables */
 :root {
     --theme-customizer-blog-layout: grid;
-    --theme-customizer-blog-card-design: editorial;
-    --theme-customizer-blog-posts-per-page: 5;
+    --theme-customizer-blog-card-design: standard;
+    --theme-customizer-blog-posts-per-page: 6;
     --theme-customizer-blog-show-title: 0;
     --theme-customizer-blog-row-gap: 25px;
     --theme-customizer-blog-column-gap: 25px;
@@ -552,8 +552,8 @@
 /* Categories Variables (mirrors Blog) */
 :root {
     --theme-customizer-categories-layout: grid;
-    --theme-customizer-categories-card-design: editorial;
-    --theme-customizer-categories-posts-per-page: 5;
+    --theme-customizer-categories-card-design: standard;
+    --theme-customizer-categories-posts-per-page: 6;
     --theme-customizer-categories-show-title: 0;
     --theme-customizer-categories-row-gap: 25px;
     --theme-customizer-categories-column-gap: 25px;
@@ -594,8 +594,8 @@
  :root {
     /* Author Layout */
     --theme-customizer-author-layout: grid;
-    --theme-customizer-author-card-design: editorial;
-    --theme-customizer-author-posts-per-page: 5;
+    --theme-customizer-author-card-design: standard;
+    --theme-customizer-author-posts-per-page: 6;
     
     /* Author Toggles */
     --theme-customizer-author-show-title: 0;
@@ -657,8 +657,8 @@
  :root {
     /* Search Layout */
     --theme-customizer-search-layout: grid;
-    --theme-customizer-search-card-design: editorial;
-    --theme-customizer-search-posts-per-page: 5;
+    --theme-customizer-search-card-design: standard;
+    --theme-customizer-search-posts-per-page: 6;
     
     /* Search Toggles */
     --theme-customizer-search-show-title: 0;

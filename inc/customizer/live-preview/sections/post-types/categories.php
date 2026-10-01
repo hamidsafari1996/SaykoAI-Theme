@@ -23,7 +23,7 @@ function saykoai_dynamic_css_categories() {
 	$categories_layout      = isset( $categories_layout_data['selected'] ) ? $categories_layout_data['selected'] : 'grid';
 	$css .= " --theme-customizer-categories-layout: {$categories_layout};";
 
-	$card_design_default    = function_exists( 'saykoai_get_archive_card_design_default' ) ? saykoai_get_archive_card_design_default() : 'editorial';
+	$card_design_default    = function_exists( 'saykoai_get_archive_card_design_default' ) ? saykoai_get_archive_card_design_default() : 'standard';
 	$categories_card_design = get_theme_mod( 'categories_card_design', $card_design_default );
 	if ( ! in_array( $categories_card_design, array( 'standard', 'editorial' ), true ) ) {
 		$categories_card_design = $card_design_default;
@@ -54,7 +54,7 @@ function saykoai_dynamic_css_categories() {
 	$categories_card_bg_color = get_theme_mod( 'categories_card_bg_color', '#ffffff' );
 	$css .= " --theme-customizer-categories-card-bg-color: {$categories_card_bg_color};";
 
-	$posts_per_page_default    = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 5;
+	$posts_per_page_default    = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 6;
 	$categories_posts_per_page = get_theme_mod( 'categories_posts_per_page', $posts_per_page_default );
 	$css .= " --theme-customizer-categories-posts-per-page: {$categories_posts_per_page};";
 

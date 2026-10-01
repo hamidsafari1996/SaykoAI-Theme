@@ -38,7 +38,7 @@ function saykoai_dynamic_css_search() {
 	$search_layout      = isset( $search_layout_data['selected'] ) ? $search_layout_data['selected'] : 'grid';
 	$css .= " --theme-customizer-search-layout: {$search_layout};";
 
-	$card_design_default = function_exists( 'saykoai_get_archive_card_design_default' ) ? saykoai_get_archive_card_design_default() : 'editorial';
+	$card_design_default = function_exists( 'saykoai_get_archive_card_design_default' ) ? saykoai_get_archive_card_design_default() : 'standard';
 	$search_card_design  = get_theme_mod( 'search_card_design', $card_design_default );
 	if ( ! in_array( $search_card_design, array( 'standard', 'editorial' ), true ) ) {
 		$search_card_design = $card_design_default;
@@ -63,7 +63,7 @@ function saykoai_dynamic_css_search() {
 	$css .= ' --theme-customizer-search-date-color: ' . get_theme_mod( 'search_date_color', '#9ca3af' ) . ';';
 	$css .= ' --theme-customizer-search-reading-time-color: ' . get_theme_mod( 'search_reading_time_color', '#9ca3af' ) . ';';
 	$css .= ' --theme-customizer-search-card-bg-color: ' . get_theme_mod( 'search_card_bg_color', '#ffffff' ) . ';';
-	$posts_per_page_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 5;
+	$posts_per_page_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 6;
 	$css .= ' --theme-customizer-search-posts-per-page: ' . get_theme_mod( 'search_posts_per_page', $posts_per_page_default ) . ';';
 
 	foreach ( array(

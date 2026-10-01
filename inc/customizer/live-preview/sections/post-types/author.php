@@ -23,7 +23,7 @@ function saykoai_dynamic_css_author() {
 	$author_layout      = isset( $author_layout_data['selected'] ) ? $author_layout_data['selected'] : 'grid';
 	$css .= " --theme-customizer-author-layout: {$author_layout};";
 
-	$card_design_default = function_exists( 'saykoai_get_archive_card_design_default' ) ? saykoai_get_archive_card_design_default() : 'editorial';
+	$card_design_default = function_exists( 'saykoai_get_archive_card_design_default' ) ? saykoai_get_archive_card_design_default() : 'standard';
 	$author_card_design  = get_theme_mod( 'author_card_design', $card_design_default );
 	if ( ! in_array( $author_card_design, array( 'standard', 'editorial' ), true ) ) {
 		$author_card_design = $card_design_default;
@@ -50,7 +50,7 @@ function saykoai_dynamic_css_author() {
 
 	$author_page_title_color = get_theme_mod( 'author_page_title_color', '#1f2937' );
 	$author_card_bg_color    = get_theme_mod( 'author_card_bg_color', '#ffffff' );
-	$posts_per_page_default  = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 5;
+	$posts_per_page_default  = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 6;
 	$author_posts_per_page   = get_theme_mod( 'author_posts_per_page', $posts_per_page_default );
 	$css .= " --theme-customizer-author-page-title-color: {$author_page_title_color};";
 	$css .= " --theme-customizer-author-card-bg-color: {$author_card_bg_color};";

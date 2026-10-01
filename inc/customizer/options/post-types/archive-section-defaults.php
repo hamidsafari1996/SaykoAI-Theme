@@ -28,7 +28,7 @@ function saykoai_get_archive_layout_default_json() {
  * @return int
  */
 function saykoai_get_archive_posts_per_page_default() {
-	return 5;
+	return 6;
 }
 
 /**
@@ -37,7 +37,7 @@ function saykoai_get_archive_posts_per_page_default() {
  * @return string
  */
 function saykoai_get_archive_card_design_default() {
-	return 'editorial';
+	return 'standard';
 }
 
 /**

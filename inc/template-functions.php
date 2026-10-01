@@ -648,9 +648,14 @@ function saykoai_single_post_show_excerpt() {
 
 /**
  * Render single post excerpt below the title when enabled.
+ * Only outputs a manually entered excerpt — never an auto-generated summary.
  */
 function saykoai_render_single_post_excerpt() {
     if ( ! saykoai_single_post_show_excerpt() ) {
+        return;
+    }
+
+    if ( ! has_excerpt() ) {
         return;
     }
 
@@ -1543,7 +1548,7 @@ function saykoai_get_search_classes() {
 // Modify posts per page for search archives
 add_action('pre_get_posts', function($query) {
     if (!is_admin() && $query->is_main_query() && $query->is_search()) {
-        $ppp_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 5;
+        $ppp_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 6;
         $ppp = max( 1, absint( get_theme_mod( 'search_posts_per_page', $ppp_default ) ) );
         $query->set('posts_per_page', $ppp);
     }
@@ -1570,7 +1575,7 @@ function saykoai_get_author_classes() {
 // Modify posts per page for author archives
 add_action('pre_get_posts', function($query) {
     if (!is_admin() && $query->is_main_query() && $query->is_author()) {
-        $ppp_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 5;
+        $ppp_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 6;
         $ppp = max( 1, absint( get_theme_mod( 'author_posts_per_page', $ppp_default ) ) );
         $query->set('posts_per_page', $ppp);
     }
@@ -1705,7 +1710,7 @@ function saykoai_get_archive_context_prefix() {
 
 function saykoai_get_archive_card_design( $prefix = '' ) {
     $prefix  = $prefix ?: saykoai_get_archive_context_prefix();
-    $default = function_exists( 'saykoai_get_archive_card_design_default' ) ? saykoai_get_archive_card_design_default() : 'editorial';
+    $default = function_exists( 'saykoai_get_archive_card_design_default' ) ? saykoai_get_archive_card_design_default() : 'standard';
     $design  = get_theme_mod( "{$prefix}_card_design", $default );
     return in_array( $design, array( 'standard', 'editorial' ), true ) ? $design : $default;
 }
@@ -1851,7 +1856,38 @@ function saykoai_render_categories_gutenberg_archive( $show_title ) {
 }
 
 /**
- * Render archive post card based on layout
+ * HTML for all categories on an archive post card.
+ *
+ * @param int    $post_id    Post ID.
+ * @param string $item_class CSS class for each category item.
+ * @return string
+ */
+function saykoai_get_archive_card_categories_html( $post_id, $item_class = 'post-category' ) {
+	$categories = get_the_category( $post_id );
+	$item_class = sanitize_html_class( $item_class );
+
+	if ( empty( $categories ) || is_wp_error( $categories ) ) {
+		return '<span class="' . esc_attr( $item_class ) . '">' . esc_html__( 'Uncategorized', 'saykoai' ) . '</span>';
+	}
+
+	$items = array();
+	foreach ( $categories as $category ) {
+		$link = get_category_link( $category->term_id );
+		$name = $category->name;
+		if ( $link && ! is_wp_error( $link ) ) {
+			$items[] = '<span class="' . esc_attr( $item_class ) . '"><a href="' . esc_url( $link ) . '">' . esc_html( $name ) . '</a></span>';
+		} else {
+			$items[] = '<span class="' . esc_attr( $item_class ) . '">' . esc_html( $name ) . '</span>';
+		}
+	}
+
+	return implode( '', $items );
+}
+
+/**
+ * Render a single archive post card (standard or editorial by Customizer setting).
+ *
+ * @param string $layout Archive layout slug.
  */
 function saykoai_render_archive_post_card( $layout = 'normal' ) {
     if ( 'editorial' === saykoai_get_archive_card_design() ) {
@@ -1881,14 +1917,7 @@ function saykoai_render_archive_post_card_standard( $layout = 'normal' ) {
     $show_date         = (bool) get_theme_mod( "{$prefix}_show_date", true );
     $show_reading_time = (bool) get_theme_mod( "{$prefix}_show_reading_time", true );
     $post_title_tag    = saykoai_get_archive_post_title_tag( $prefix );
-    $categories        = get_the_category( $post_id );
-    $category_name     = __( 'Uncategorized', 'saykoai' );
-    $category_link     = '';
-
-    if ( ! empty( $categories ) && ! is_wp_error( $categories ) ) {
-        $category_name = $categories[0]->name;
-        $category_link = get_category_link( $categories[0]->term_id );
-    }
+    $categories_html   = saykoai_get_archive_card_categories_html( $post_id, 'post-category' );
 
     $is_normal_layout = ( 'normal' === $layout );
     $card_class       = $is_normal_layout ? 'post-card post-card-modern post-card-normal' : 'post-card post-card-modern';
@@ -1903,13 +1932,7 @@ function saykoai_render_archive_post_card_standard( $layout = 'normal' ) {
 
     echo '<div class="post-content">';
     echo '<div class="post-meta-row">';
-    echo '<span class="post-category">';
-    if ( $category_link ) {
-        echo '<a href="' . esc_url( $category_link ) . '">' . esc_html( $category_name ) . '</a>';
-    } else {
-        echo esc_html( $category_name );
-    }
-    echo '</span>';
+    echo '<div class="post-categories">' . $categories_html . '</div>';
     if ( ! $is_normal_layout && $show_date ) {
         echo '<span class="post-date post-meta">' . esc_html( $post_date ) . '</span>';
     }
@@ -1949,14 +1972,8 @@ function saykoai_render_archive_post_card_editorial( $layout = 'normal' ) {
     $show_read_more    = (bool) get_theme_mod( "{$prefix}_show_read_more", true );
     $read_more_text    = get_theme_mod( "{$prefix}_read_more_text", __( 'Read More', 'saykoai' ) );
     $post_title_tag    = saykoai_get_archive_post_title_tag( $prefix );
-    $categories        = get_the_category( $post_id );
-    $category_name     = __( 'Uncategorized', 'saykoai' );
-    $category_link     = '';
-
-    if ( ! empty( $categories ) && ! is_wp_error( $categories ) ) {
-        $category_name = $categories[0]->name;
-        $category_link = get_category_link( $categories[0]->term_id );
-    }
+    $categories_html   = saykoai_get_archive_card_categories_html( $post_id, 'post-category-badge' );
+    $categories_inline = saykoai_get_archive_card_categories_html( $post_id, 'post-category-inline' );
 
     $card_class = 'post-card-2 post-card-modern post-card-editorial';
     if ( 'normal' === $layout ) {
@@ -1970,25 +1987,15 @@ function saykoai_render_archive_post_card_editorial( $layout = 'normal' ) {
     if ( $has_featured_block ) {
         echo '<div class="post-thumbnail post-thumbnail--editorial">';
         echo '<a class="post-thumbnail-link" href="' . esc_url( $post_permalink ) . '">' . $post_thumbnail . '</a>';
-        echo '<span class="post-category-badge">';
-        if ( $category_link ) {
-            echo '<a href="' . esc_url( $category_link ) . '">' . esc_html( $category_name ) . '</a>';
-        } else {
-            echo esc_html( $category_name );
-        }
-        echo '</span>';
+        echo '<div class="post-category-badges">' . $categories_html . '</div>';
         echo '</div>';
     }
 
     echo '<div class="post-content post-content--editorial">';
 
     $meta_bits = array();
-    if ( ! $has_featured_block && '' !== $category_name ) {
-        if ( $category_link ) {
-            $meta_bits[] = '<span class="post-category-inline"><a href="' . esc_url( $category_link ) . '">' . esc_html( $category_name ) . '</a></span>';
-        } else {
-            $meta_bits[] = '<span class="post-category-inline">' . esc_html( $category_name ) . '</span>';
-        }
+    if ( ! $has_featured_block ) {
+        $meta_bits[] = '<span class="post-categories post-categories--inline">' . $categories_inline . '</span>';
     }
     if ( $show_date ) {
         $meta_bits[] = '<span class="post-date post-meta">' . esc_html( $post_date ) . '</span>';
@@ -2023,11 +2030,11 @@ function saykoai_render_archive_post_card_editorial( $layout = 'normal' ) {
 add_action('pre_get_posts', function($query) {
     if (!is_admin() && $query->is_main_query()) {
         if ( $query->is_home() ) {
-            $ppp_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 5;
+            $ppp_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 6;
             $posts_per_page = max( 1, absint( get_theme_mod( 'blog_posts_per_page', $ppp_default ) ) );
             $query->set( 'posts_per_page', $posts_per_page );
         } elseif ( ( $query->is_category() || $query->is_tag() || $query->is_archive() ) && ! $query->is_author() && ! $query->is_search() ) {
-            $ppp_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 5;
+            $ppp_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 6;
             $posts_per_page = max( 1, absint( get_theme_mod( 'categories_posts_per_page', $ppp_default ) ) );
             $query->set('posts_per_page', $posts_per_page);
         }
