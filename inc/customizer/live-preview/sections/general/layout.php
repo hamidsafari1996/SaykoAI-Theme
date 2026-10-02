@@ -131,7 +131,7 @@ function saykoai_dynamic_css_layout() {
 		}
 	}
 
-	$css .= ' --wp--style--global--content-size: var(--theme-customizer-narrow-container-max-width, 800px);';
+	$css .= ' --wp--style--global--content-size: var(--theme-customizer-narrow-container-max-width, 678px);';
 	$css .= ' --wp--style--global--wide-size: var(--theme-customizer-container-max-width, 1290px);';
 
 	return $css;

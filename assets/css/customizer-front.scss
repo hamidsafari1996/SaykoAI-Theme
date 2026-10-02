@@ -2494,7 +2494,7 @@ body.page .entry-header .entry-title {
    -------------------------------------------------- */
 
 :root {
-    --wp--style--global--content-size: var(--theme-customizer-narrow-container-max-width, 800px);
+    --wp--style--global--content-size: var(--theme-customizer-narrow-container-max-width, 678px);
     --wp--style--global--wide-size: var(--theme-customizer-container-max-width, 1290px);
     --wp--style--root--padding-left: 0px;
     --wp--style--root--padding-right: 0px;
@@ -2670,7 +2670,7 @@ figure.alignright {
 }
 
 .entry-content > .alignright {
-    margin-inline-end: calc((100% - min(var(--wp--style--global--content-size), var(--wp--style--global--wide-size))) / 2);
+    margin-inline-end: calc((100% - min(var(--wp--style--global--content-size), var(--wp--style--global--wide-size))) / 2) !important;
 }
 
 .entry-content .alignleft {
@@ -2678,7 +2678,7 @@ figure.alignright {
 }
 
 .entry-content > .alignleft {
-    margin-inline-start: calc((100% - min(var(--wp--style--global--content-size), var(--wp--style--global--wide-size))) / 2);
+    margin-inline-start: calc((100% - min(var(--wp--style--global--content-size), var(--wp--style--global--wide-size))) / 2) !important;
 }
 
 .site-main {
