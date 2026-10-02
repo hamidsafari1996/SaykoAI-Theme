@@ -2689,9 +2689,7 @@ figure.alignright {
 .single-post-wrapper.layout-wide .entry-content > .alignleft {
     margin-inline-start: calc((100% - var(--wp--style--global--wide-size)) / 2) !important;
 }
-
 /* Sidebar layouts: no outer-width float offset — content already fills the column beside the sidebar. */
-
 .site-main {
     width: 100%;
 }
