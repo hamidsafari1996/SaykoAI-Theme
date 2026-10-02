@@ -2682,17 +2682,15 @@ figure.alignright {
     margin-inline-start: calc((100% - var(--wp--style--global--content-size)) / 2) !important;
 }
 
-.single-post-wrapper.layout-wide .entry-content > .alignright,
-.single-post-wrapper.layout-left-sidebar .entry-content > .alignright,
-.single-post-wrapper.layout-right-sidebar .entry-content > .alignright {
+.single-post-wrapper.layout-wide .entry-content > .alignright {
     margin-inline-end: calc((100% - var(--wp--style--global--wide-size)) / 2) !important;
 }
 
-.single-post-wrapper.layout-wide .entry-content > .alignleft,
-.single-post-wrapper.layout-left-sidebar .entry-content > .alignleft,
-.single-post-wrapper.layout-right-sidebar .entry-content > .alignleft {
+.single-post-wrapper.layout-wide .entry-content > .alignleft {
     margin-inline-start: calc((100% - var(--wp--style--global--wide-size)) / 2) !important;
 }
+
+/* Sidebar layouts: no outer-width float offset — content already fills the column beside the sidebar. */
 
 .site-main {
     width: 100%;
