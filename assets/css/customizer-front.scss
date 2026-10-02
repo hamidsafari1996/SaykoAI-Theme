@@ -1523,7 +1523,7 @@ footer.sa-site-footer{
 }
 
 .single-post-wrapper.layout-narrow .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull):not(.alignwide)) {
-    max-width: 678px;
+    max-width: var(--wp--style--global--content-size);
     margin-left: auto !important;
     margin-right: auto !important;
 }
@@ -2664,21 +2664,34 @@ figure.alignright {
     margin-bottom: 1em;
 }
 
-/* Float alignments inside constrained post content (Blocksy-style edge offset). */
+/* Float alignments inside constrained post content (edge offset vs reading / site width). */
 .entry-content .alignright {
     margin-inline-start: 2em;
-}
-
-.entry-content > .alignright {
-    margin-inline-end: calc((100% - min(var(--wp--style--global--content-size), var(--wp--style--global--wide-size))) / 2) !important;
 }
 
 .entry-content .alignleft {
     margin-inline-end: 2em;
 }
 
-.entry-content > .alignleft {
-    margin-inline-start: calc((100% - min(var(--wp--style--global--content-size), var(--wp--style--global--wide-size))) / 2) !important;
+/* Single post: Post Layout controls which width the float aligns to. */
+.single-post-wrapper.layout-narrow .entry-content > .alignright {
+    margin-inline-end: calc((100% - var(--wp--style--global--content-size)) / 2) !important;
+}
+
+.single-post-wrapper.layout-narrow .entry-content > .alignleft {
+    margin-inline-start: calc((100% - var(--wp--style--global--content-size)) / 2) !important;
+}
+
+.single-post-wrapper.layout-wide .entry-content > .alignright,
+.single-post-wrapper.layout-left-sidebar .entry-content > .alignright,
+.single-post-wrapper.layout-right-sidebar .entry-content > .alignright {
+    margin-inline-end: calc((100% - var(--wp--style--global--wide-size)) / 2) !important;
+}
+
+.single-post-wrapper.layout-wide .entry-content > .alignleft,
+.single-post-wrapper.layout-left-sidebar .entry-content > .alignleft,
+.single-post-wrapper.layout-right-sidebar .entry-content > .alignleft {
+    margin-inline-start: calc((100% - var(--wp--style--global--wide-size)) / 2) !important;
 }
 
 .site-main {
