@@ -407,7 +407,7 @@ class SaykoAI_Author_Customizer {
         ));
 
         $wp_customize->add_setting( 'author_archive_page_padding', [
-            'default'           => wp_json_encode( [ 'top' => 6, 'right' => 0, 'bottom' => 6, 'left' => 0, 'linked' => true, 'unit' => 'rem' ] ),
+            'default'           => saykoai_get_archive_page_padding_setting_default_json(),
             'sanitize_callback' => [ 'Saykoai_Spacing_Control', 'sanitize_spacing' ],
             'transport'         => 'postMessage',
         ] );
@@ -761,9 +761,9 @@ class SaykoAI_Author_Customizer {
         // Post Cards Spacing (inner padding only)
         $wp_customize->add_setting('author_card_spacing', array(
             'default' => function_exists( 'saykoai_get_archive_card_spacing_default_json' ) ? saykoai_get_archive_card_spacing_default_json() : json_encode([
-                'desktop' => ['top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'linked' => false, 'unit' => 'px'],
-                'tablet' => ['top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'linked' => false, 'unit' => 'px'],
-                'mobile' => ['top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'linked' => false, 'unit' => 'px'],
+                'desktop' => ['top' => 15, 'right' => 15, 'bottom' => 15, 'left' => 15, 'linked' => false, 'unit' => 'px'],
+                'tablet' => ['top' => 15, 'right' => 15, 'bottom' => 15, 'left' => 15, 'linked' => false, 'unit' => 'px'],
+                'mobile' => ['top' => 15, 'right' => 15, 'bottom' => 15, 'left' => 15, 'linked' => false, 'unit' => 'px'],
                 '_is_responsive' => true,
             ]),
             'sanitize_callback' => array('Saykoai_Spacing_Control', 'sanitize_spacing'),

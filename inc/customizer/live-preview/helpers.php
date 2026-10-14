@@ -220,6 +220,168 @@ function saykoai_dynamic_css_append_responsive_spacing_shorthand( &$css, $raw, $
 	}
 }
 
+/**
+ * Append archive listing outer padding CSS variables (per context: blog, categories, author, search).
+ *
+ * @param string $css            CSS fragment to append to.
+ * @param string $theme_mod_key  Theme mod key.
+ * @param string $basename       Variable basename (e.g. "blog" → --theme-customizer-blog-archive-page-padding).
+ */
+function saykoai_dynamic_css_append_archive_page_padding( &$css, $theme_mod_key, $basename ) {
+	$default_json = function_exists( 'saykoai_get_archive_page_padding_default_json' )
+		? saykoai_get_archive_page_padding_default_json()
+		: wp_json_encode(
+			array(
+				'desktop'        => array(
+					'top'    => 6,
+					'right'  => 1,
+					'bottom' => 6,
+					'left'   => 1,
+					'unit'   => 'rem',
+				),
+				'tablet'         => array(
+					'top'    => 4,
+					'right'  => 1,
+					'bottom' => 4,
+					'left'   => 1,
+					'unit'   => 'rem',
+				),
+				'mobile'         => array(
+					'top'    => 2,
+					'right'  => 1,
+					'bottom' => 2,
+					'left'   => 1,
+					'unit'   => 'rem',
+				),
+				'_is_responsive' => true,
+			)
+		);
+
+	$raw  = get_theme_mod( $theme_mod_key, $default_json );
+	$data = is_string( $raw ) ? json_decode( $raw, true ) : $raw;
+
+	if ( ! is_array( $data ) ) {
+		$data = json_decode( $default_json, true );
+	}
+
+	$var_prefix = sanitize_key( $basename ) . '-archive-page-padding';
+
+	$fallbacks = array(
+		'desktop' => array( 'top' => 6, 'right' => 1, 'bottom' => 6, 'left' => 1 ),
+		'tablet'  => array( 'top' => 4, 'right' => 1, 'bottom' => 4, 'left' => 1 ),
+		'mobile'  => array( 'top' => 2, 'right' => 1, 'bottom' => 2, 'left' => 1 ),
+	);
+
+	$append = static function( $suffix, $top, $right, $bottom, $left, $unit ) use ( &$css, $var_prefix ) {
+		$spacing = "{$top}{$unit} {$right}{$unit} {$bottom}{$unit} {$left}{$unit}";
+		$css    .= " --theme-customizer-{$var_prefix}{$suffix}: {$spacing};";
+	};
+
+	if ( isset( $data['top'], $data['right'], $data['bottom'], $data['left'] ) ) {
+		$unit = $data['unit'] ?? 'rem';
+		$append( '', $data['top'], $data['right'], $data['bottom'], $data['left'], $unit );
+		$append( '-tablet', $data['top'], $data['right'], $data['bottom'], $data['left'], $unit );
+		$append( '-mobile', $data['top'], $data['right'], $data['bottom'], $data['left'], $unit );
+		return;
+	}
+
+	foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
+		$suffix   = 'desktop' === $device ? '' : '-' . $device;
+		$fallback = $fallbacks[ $device ];
+		if ( isset( $data[ $device ] ) && is_array( $data[ $device ] ) ) {
+			$box    = $data[ $device ];
+			$unit   = $box['unit'] ?? 'rem';
+			$top    = $box['top'] ?? $fallback['top'];
+			$right  = $box['right'] ?? $fallback['right'];
+			$bottom = $box['bottom'] ?? $fallback['bottom'];
+			$left   = $box['left'] ?? $fallback['left'];
+			$append( $suffix, $top, $right, $bottom, $left, $unit );
+		} else {
+			$fb = $fallbacks[ $device ];
+			$append( $suffix, $fb['top'], $fb['right'], $fb['bottom'], $fb['left'], 'rem' );
+		}
+	}
+}
+
+/**
+ * Append inner post-card padding CSS variables (Design tab "Post Cards Spacing").
+ *
+ * @param string        $css           CSS fragment to append to.
+ * @param string        $theme_mod_key Theme mod key.
+ * @param string        $var_stem      e.g. "blog-post-card" → --theme-customizer-blog-post-card-spacing.
+ * @param callable|null $after_device  Optional callback ( $suffix, $spacing, $top, $right, $bottom, $left ).
+ */
+function saykoai_dynamic_css_append_archive_card_spacing( &$css, $theme_mod_key, $var_stem, $after_device = null ) {
+	$pad_default = function_exists( 'saykoai_get_archive_card_spacing_default' )
+		? (int) saykoai_get_archive_card_spacing_default()
+		: 15;
+
+	$default_json = function_exists( 'saykoai_get_archive_card_spacing_default_json' )
+		? saykoai_get_archive_card_spacing_default_json()
+		: wp_json_encode(
+			array(
+				'desktop'        => array(
+					'top'    => $pad_default,
+					'right'  => $pad_default,
+					'bottom' => $pad_default,
+					'left'   => $pad_default,
+					'unit'   => 'px',
+				),
+				'tablet'         => array(
+					'top'    => $pad_default,
+					'right'  => $pad_default,
+					'bottom' => $pad_default,
+					'left'   => $pad_default,
+					'unit'   => 'px',
+				),
+				'mobile'         => array(
+					'top'    => $pad_default,
+					'right'  => $pad_default,
+					'bottom' => $pad_default,
+					'left'   => $pad_default,
+					'unit'   => 'px',
+				),
+				'_is_responsive' => true,
+			)
+		);
+
+	$raw  = get_theme_mod( $theme_mod_key, $default_json );
+	$data = is_string( $raw ) ? json_decode( $raw, true ) : $raw;
+
+	if ( ! is_array( $data ) ) {
+		$data = json_decode( $default_json, true );
+	}
+
+	$var_stem = sanitize_key( $var_stem );
+
+	$output_device = static function( $suffix, $top, $right, $bottom, $left, $unit ) use ( &$css, $var_stem, $after_device ) {
+		$spacing = "{$top}{$unit} {$right}{$unit} {$bottom}{$unit} {$left}{$unit}";
+		$css    .= " --theme-customizer-{$var_stem}-spacing{$suffix}: {$spacing};";
+		$css    .= " --theme-customizer-{$var_stem}-spacing-top{$suffix}: {$top}{$unit};";
+		$css    .= " --theme-customizer-{$var_stem}-spacing-right{$suffix}: {$right}{$unit};";
+		$css    .= " --theme-customizer-{$var_stem}-spacing-bottom{$suffix}: {$bottom}{$unit};";
+		$css    .= " --theme-customizer-{$var_stem}-spacing-left{$suffix}: {$left}{$unit};";
+		if ( is_callable( $after_device ) ) {
+			call_user_func( $after_device, $suffix, $spacing, "{$top}{$unit}", "{$right}{$unit}", "{$bottom}{$unit}", "{$left}{$unit}" );
+		}
+	};
+
+	foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
+		$suffix = 'desktop' === $device ? '' : '-' . $device;
+		if ( isset( $data[ $device ] ) && is_array( $data[ $device ] ) ) {
+			$box    = $data[ $device ];
+			$unit   = $box['unit'] ?? 'px';
+			$top    = $box['top'] ?? $pad_default;
+			$right  = $box['right'] ?? $pad_default;
+			$bottom = $box['bottom'] ?? $pad_default;
+			$left   = $box['left'] ?? $pad_default;
+			$output_device( $suffix, $top, $right, $bottom, $left, $unit );
+		} else {
+			$output_device( $suffix, $pad_default, $pad_default, $pad_default, $pad_default, 'px' );
+		}
+	}
+}
+
 if ( ! function_exists( 'saykoai_get_default_breadcrumbs_font_typography_json' ) ) {
 	/**
 	 * Default JSON for breadcrumbs_font_typography (Customizer + sanitizer shape).

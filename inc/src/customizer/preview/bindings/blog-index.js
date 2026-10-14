@@ -153,7 +153,7 @@ export function registerBlogIndexPreview(wp) {
                 };
                 if (data && typeof data === 'object') {
                     if (data.desktop && typeof data.desktop === 'object') {
-                        const desktop = buildSpacingValues(data.desktop, 30);
+                        const desktop = buildSpacingValues(data.desktop, 15);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing', desktop.spacing);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-top', desktop.top);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-right', desktop.right);
@@ -161,7 +161,7 @@ export function registerBlogIndexPreview(wp) {
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-left', desktop.left);
                     }
                     if (data.tablet && typeof data.tablet === 'object') {
-                        const tablet = buildSpacingValues(data.tablet, 30);
+                        const tablet = buildSpacingValues(data.tablet, 15);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-tablet', tablet.spacing);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-top-tablet', tablet.top);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-right-tablet', tablet.right);
@@ -169,7 +169,7 @@ export function registerBlogIndexPreview(wp) {
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-left-tablet', tablet.left);
                     }
                     if (data.mobile && typeof data.mobile === 'object') {
-                        const mobile = buildSpacingValues(data.mobile, 30);
+                        const mobile = buildSpacingValues(data.mobile, 15);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-mobile', mobile.spacing);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-top-mobile', mobile.top);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-right-mobile', mobile.right);

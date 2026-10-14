@@ -319,7 +319,7 @@ class SaykoAI_Scroll_To_Top_Customizer {
 
         // Shape Background Colors (Color Button Pair)
         $wp_customize->add_setting('scroll_to_top_bg_color', [
-            'default'           => '#0073aa',
+            'default'           => '#66c71c',
             'sanitize_callback' => 'saykoai_sanitize_color',
             'transport'         => 'postMessage',
         ]);

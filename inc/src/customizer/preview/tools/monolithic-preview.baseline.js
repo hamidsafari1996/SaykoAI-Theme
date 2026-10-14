@@ -1716,21 +1716,16 @@ function initLivePreview() {
                     document.documentElement.style.setProperty(`--theme-customizer-author-card-spacing-right${suffix}`, spacing.right);
                     document.documentElement.style.setProperty(`--theme-customizer-author-card-spacing-bottom${suffix}`, spacing.bottom);
                     document.documentElement.style.setProperty(`--theme-customizer-author-card-spacing-left${suffix}`, spacing.left);
-                    document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing${suffix}`, spacing.spacing);
-                    document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing-top${suffix}`, spacing.top);
-                    document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing-right${suffix}`, spacing.right);
-                    document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing-bottom${suffix}`, spacing.bottom);
-                    document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing-left${suffix}`, spacing.left);
                 };
                 if (data && typeof data === 'object') {
                     if (data.desktop && typeof data.desktop === 'object') {
-                        applySpacing('', buildSpacingValues(data.desktop, 20));
+                        applySpacing('', buildSpacingValues(data.desktop, 15));
                     }
                     if (data.tablet && typeof data.tablet === 'object') {
                         applySpacing('-tablet', buildSpacingValues(data.tablet, 15));
                     }
                     if (data.mobile && typeof data.mobile === 'object') {
-                        applySpacing('-mobile', buildSpacingValues(data.mobile, 10));
+                        applySpacing('-mobile', buildSpacingValues(data.mobile, 15));
                     }
                 }
             } catch (_) {}
@@ -2086,7 +2081,7 @@ function initLivePreview() {
                 if (data && typeof data === 'object') {
                     // Desktop spacing
                     if (data.desktop && typeof data.desktop === 'object') {
-                        const desktop = buildSpacingValues(data.desktop, 20);
+                        const desktop = buildSpacingValues(data.desktop, 15);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing', desktop.spacing);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-top', desktop.top);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-right', desktop.right);
@@ -2106,7 +2101,7 @@ function initLivePreview() {
                     
                     // Mobile spacing
                     if (data.mobile && typeof data.mobile === 'object') {
-                        const mobile = buildSpacingValues(data.mobile, 10);
+                        const mobile = buildSpacingValues(data.mobile, 15);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-mobile', mobile.spacing);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-top-mobile', mobile.top);
                         document.documentElement.style.setProperty('--theme-customizer-categories-post-card-spacing-right-mobile', mobile.right);
@@ -2120,53 +2115,8 @@ function initLivePreview() {
         });
     });
 
-    // Archive Page Padding.
-    // Also exposes --theme-customizer-categories-card-spacing as an alias for this setting.
-    wp.customize('archive_page_padding', (value) => {
-        value.bind((newValue) => {
-            try {
-                const data = typeof newValue === 'string' ? JSON.parse(newValue) : newValue;
-                const buildSpacing = (spacing, fallbackTop, fallbackRight = 0, fallbackBottom = fallbackTop, fallbackLeft = fallbackRight) => {
-                    const unit = spacing.unit || 'rem';
-                    const top = spacing.top ?? fallbackTop;
-                    const right = spacing.right ?? fallbackRight;
-                    const bottom = spacing.bottom ?? fallbackBottom;
-                    const left = spacing.left ?? fallbackLeft;
-                    return `${top}${unit} ${right}${unit} ${bottom}${unit} ${left}${unit}`;
-                };
-                const applySpacing = (suffix, spacing) => {
-                    document.documentElement.style.setProperty(`--theme-customizer-archive-page-padding${suffix}`, spacing);
-                    document.documentElement.style.setProperty(`--theme-customizer-categories-card-spacing${suffix}`, spacing);
-                };
-
-                if (!data || typeof data !== 'object') {
-                    return;
-                }
-
-                if (data.desktop || data.tablet || data.mobile) {
-                    if (data.desktop && typeof data.desktop === 'object') {
-                        applySpacing('', buildSpacing(data.desktop, 6));
-                    }
-                    if (data.tablet && typeof data.tablet === 'object') {
-                        applySpacing('-tablet', buildSpacing(data.tablet, 4));
-                    }
-                    if (data.mobile && typeof data.mobile === 'object') {
-                        applySpacing('-mobile', buildSpacing(data.mobile, 2));
-                    }
-                    return;
-                }
-
-                const spacing = buildSpacing(data, 6);
-                applySpacing('', spacing);
-                applySpacing('-tablet', spacing);
-                applySpacing('-mobile', spacing);
-            } catch (e) {
-                console.error('Error updating archive page padding:', e);
-            }
-        });
-    });
-
-    const bindArchivePagePadding = (settingId) => {
+    const bindArchivePagePadding = (settingId, basename) => {
+        const varPrefix = `--theme-customizer-${basename}-archive-page-padding`;
         wp.customize(settingId, (value) => {
             value.bind((newValue) => {
                 try {
@@ -2175,7 +2125,7 @@ function initLivePreview() {
                         return;
                     }
 
-                    const buildSpacing = (spacing, fallbackTop, fallbackRight = 0, fallbackBottom = fallbackTop, fallbackLeft = fallbackRight) => {
+                    const buildSpacing = (spacing, fallbackTop, fallbackRight = 1, fallbackBottom = fallbackTop, fallbackLeft = fallbackRight) => {
                         const unit = spacing.unit || 'rem';
                         const top = spacing.top ?? fallbackTop;
                         const right = spacing.right ?? fallbackRight;
@@ -2184,24 +2134,23 @@ function initLivePreview() {
                         return `${top}${unit} ${right}${unit} ${bottom}${unit} ${left}${unit}`;
                     };
                     const applySpacing = (suffix, spacing) => {
-                        document.documentElement.style.setProperty(`--theme-customizer-archive-page-padding${suffix}`, spacing);
-                        document.documentElement.style.setProperty(`--theme-customizer-categories-card-spacing${suffix}`, spacing);
+                        document.documentElement.style.setProperty(`${varPrefix}${suffix}`, spacing);
                     };
 
                     if (data.desktop || data.tablet || data.mobile) {
                         if (data.desktop && typeof data.desktop === 'object') {
-                            applySpacing('', buildSpacing(data.desktop, 6));
+                            applySpacing('', buildSpacing(data.desktop, 6, 1, 6, 1));
                         }
                         if (data.tablet && typeof data.tablet === 'object') {
-                            applySpacing('-tablet', buildSpacing(data.tablet, 4));
+                            applySpacing('-tablet', buildSpacing(data.tablet, 4, 1, 4, 1));
                         }
                         if (data.mobile && typeof data.mobile === 'object') {
-                            applySpacing('-mobile', buildSpacing(data.mobile, 2));
+                            applySpacing('-mobile', buildSpacing(data.mobile, 2, 1, 2, 1));
                         }
                         return;
                     }
 
-                    const spacing = buildSpacing(data, 6);
+                    const spacing = buildSpacing(data, 6, 1, 6, 1);
                     applySpacing('', spacing);
                     applySpacing('-tablet', spacing);
                     applySpacing('-mobile', spacing);
@@ -2212,55 +2161,10 @@ function initLivePreview() {
         });
     };
 
-    bindArchivePagePadding('author_archive_page_padding');
-    bindArchivePagePadding('search_archive_page_padding');
-
-    const bindBlogArchivePagePadding = () => {
-        wp.customize('blog_archive_page_padding', (value) => {
-            value.bind((newValue) => {
-                try {
-                    const data = typeof newValue === 'string' ? JSON.parse(newValue) : newValue;
-                    const buildSpacing = (spacing, fallbackTop, fallbackRight = 0, fallbackBottom = fallbackTop, fallbackLeft = fallbackRight) => {
-                        const unit = spacing.unit || 'rem';
-                        const top = spacing.top ?? fallbackTop;
-                        const right = spacing.right ?? fallbackRight;
-                        const bottom = spacing.bottom ?? fallbackBottom;
-                        const left = spacing.left ?? fallbackLeft;
-                        return `${top}${unit} ${right}${unit} ${bottom}${unit} ${left}${unit}`;
-                    };
-                    const applySpacing = (suffix, spacing) => {
-                        document.documentElement.style.setProperty(`--theme-customizer-archive-page-padding${suffix}`, spacing);
-                        document.documentElement.style.setProperty(`--theme-customizer-blog-card-spacing${suffix}`, spacing);
-                    };
-
-                    if (!data || typeof data !== 'object') {
-                        return;
-                    }
-
-                    if (data.desktop || data.tablet || data.mobile) {
-                        if (data.desktop && typeof data.desktop === 'object') {
-                            applySpacing('', buildSpacing(data.desktop, 6));
-                        }
-                        if (data.tablet && typeof data.tablet === 'object') {
-                            applySpacing('-tablet', buildSpacing(data.tablet, 4));
-                        }
-                        if (data.mobile && typeof data.mobile === 'object') {
-                            applySpacing('-mobile', buildSpacing(data.mobile, 2));
-                        }
-                        return;
-                    }
-
-                    const spacing = buildSpacing(data, 6);
-                    applySpacing('', spacing);
-                    applySpacing('-tablet', spacing);
-                    applySpacing('-mobile', spacing);
-                } catch (e) {
-                    console.error('Error updating blog archive page padding:', e);
-                }
-            });
-        });
-    };
-    bindBlogArchivePagePadding();
+    bindArchivePagePadding('archive_page_padding', 'categories');
+    bindArchivePagePadding('blog_archive_page_padding', 'blog');
+    bindArchivePagePadding('author_archive_page_padding', 'author');
+    bindArchivePagePadding('search_archive_page_padding', 'search');
 
     // ===========================================
     // SEARCH SETTINGS
@@ -2349,12 +2253,33 @@ function initLivePreview() {
         }} catch(_){}
     });});
     wp.customize('search_border_color', (value) => { value.bind((v)=>{ document.documentElement.style.setProperty('--theme-customizer-search-border-color', v); });});
-    // Card spacing
+    // Card spacing (inner padding only)
     wp.customize('search_card_spacing', (value) => { value.bind((newValue) => {
         try { const data = typeof newValue==='string'? JSON.parse(newValue):newValue; if (data&&typeof data==='object'){
-            if (data.desktop){ const d=data.desktop,u=d.unit||'px'; document.documentElement.style.setProperty('--theme-customizer-search-card-spacing', `${(d.top||20)}${u}`); }
-            if (data.tablet){ const t=data.tablet,u=t.unit||'px'; document.documentElement.style.setProperty('--theme-customizer-search-card-spacing-tablet', `${(t.top||15)}${u}`); }
-            if (data.mobile){ const m=data.mobile,u=m.unit||'px'; document.documentElement.style.setProperty('--theme-customizer-search-card-spacing-mobile', `${(m.top||10)}${u}`); }
+            const buildSpacingValues = (device, fallback) => {
+                const unit = device.unit || 'px';
+                const top = device.top ?? fallback;
+                const right = device.right ?? fallback;
+                const bottom = device.bottom ?? fallback;
+                const left = device.left ?? fallback;
+                return {
+                    spacing: `${top}${unit} ${right}${unit} ${bottom}${unit} ${left}${unit}`,
+                    top: `${top}${unit}`,
+                    right: `${right}${unit}`,
+                    bottom: `${bottom}${unit}`,
+                    left: `${left}${unit}`,
+                };
+            };
+            const applySpacing = (suffix, spacing) => {
+                document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing${suffix}`, spacing.spacing);
+                document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing-top${suffix}`, spacing.top);
+                document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing-right${suffix}`, spacing.right);
+                document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing-bottom${suffix}`, spacing.bottom);
+                document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing-left${suffix}`, spacing.left);
+            };
+            if (data.desktop && typeof data.desktop === 'object') { applySpacing('', buildSpacingValues(data.desktop, 15)); }
+            if (data.tablet && typeof data.tablet === 'object') { applySpacing('-tablet', buildSpacingValues(data.tablet, 15)); }
+            if (data.mobile && typeof data.mobile === 'object') { applySpacing('-mobile', buildSpacingValues(data.mobile, 15)); }
         }} catch(_){}
     });});
     // Read more colors/border/radius
@@ -2767,7 +2692,7 @@ function initLivePreview() {
                 };
                 if (data && typeof data === 'object') {
                     if (data.desktop && typeof data.desktop === 'object') {
-                        const desktop = buildSpacingValues(data.desktop, 20);
+                        const desktop = buildSpacingValues(data.desktop, 15);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing', desktop.spacing);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-top', desktop.top);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-right', desktop.right);
@@ -2783,7 +2708,7 @@ function initLivePreview() {
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-left-tablet', tablet.left);
                     }
                     if (data.mobile && typeof data.mobile === 'object') {
-                        const mobile = buildSpacingValues(data.mobile, 10);
+                        const mobile = buildSpacingValues(data.mobile, 15);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-mobile', mobile.spacing);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-top-mobile', mobile.top);
                         document.documentElement.style.setProperty('--theme-customizer-blog-post-card-spacing-right-mobile', mobile.right);

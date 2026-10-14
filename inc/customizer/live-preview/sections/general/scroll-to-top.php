@@ -159,7 +159,7 @@ function saykoai_dynamic_css_scroll_to_top() {
 	$css .= " --theme-customizer-scroll-to-top-icon-hover-color: {$scroll_to_top_icon_hover_color};";
 
 	// Scroll to Top Background Colors
-	$scroll_to_top_bg_color = get_theme_mod( 'scroll_to_top_bg_color', '#0073aa' );
+	$scroll_to_top_bg_color = get_theme_mod( 'scroll_to_top_bg_color', '#66c71c' );
 	$css .= " --theme-customizer-scroll-to-top-bg-color: {$scroll_to_top_bg_color};";
 
 	$scroll_to_top_bg_hover_color = get_theme_mod( 'scroll_to_top_bg_hover_color', '#005177' );

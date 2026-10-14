@@ -538,7 +538,7 @@
     --theme-customizer-blog-show-title: 0;
     --theme-customizer-blog-row-gap: 25px;
     --theme-customizer-blog-column-gap: 25px;
-    --theme-customizer-blog-post-card-spacing: 30px;
+    --theme-customizer-blog-post-card-spacing: 15px;
     --theme-customizer-blog-post-category-color: #9ca3af;
     --theme-customizer-blog-post-category-hover-color: #9ca3af;
     --theme-customizer-blog-post-category-bg-color: rgba(0, 0, 0, 0);
@@ -557,7 +557,7 @@
     --theme-customizer-categories-show-title: 0;
     --theme-customizer-categories-row-gap: 25px;
     --theme-customizer-categories-column-gap: 25px;
-    --theme-customizer-categories-post-card-spacing: 30px;
+    --theme-customizer-categories-post-card-spacing: 15px;
     --theme-customizer-categories-post-category-color: #9ca3af;
     --theme-customizer-categories-post-category-hover-color: #9ca3af;
     --theme-customizer-categories-post-category-bg-color: rgba(0, 0, 0, 0);
@@ -627,11 +627,11 @@
     --theme-customizer-author-image-border-radius-mobile: 4px;
 
     /* Author Card Spacing (inner padding) */
-    --theme-customizer-author-card-spacing: 30px;
+    --theme-customizer-author-card-spacing: 15px;
     --theme-customizer-author-row-gap: 25px;
     --theme-customizer-author-column-gap: 25px;
-    --theme-customizer-author-card-spacing-tablet: 30px;
-    --theme-customizer-author-card-spacing-mobile: 30px;
+    --theme-customizer-author-card-spacing-tablet: 15px;
+    --theme-customizer-author-card-spacing-mobile: 15px;
 
     /* Author Post Category */
     --theme-customizer-author-post-category-color: #9ca3af;
@@ -694,9 +694,9 @@
     --theme-customizer-search-image-border-radius-mobile: 4px;
 
     /* Search Card Spacing */
-    --theme-customizer-search-card-spacing: 30px;
-    --theme-customizer-search-card-spacing-tablet: 30px;
-    --theme-customizer-search-card-spacing-mobile: 30px;
+    --theme-customizer-search-card-spacing: 15px;
+    --theme-customizer-search-card-spacing-tablet: 15px;
+    --theme-customizer-search-card-spacing-mobile: 15px;
     --theme-customizer-search-row-gap: 25px;
     --theme-customizer-search-column-gap: 25px;
 
@@ -788,9 +788,17 @@
 }
 
 /* Archive Page Variables */
- :root {
-    /* Archive Page Padding */
-    --theme-customizer-archive-page-padding: 6rem 0;
-    --theme-customizer-archive-page-padding-tablet: 4rem 0;
-    --theme-customizer-archive-page-padding-mobile: 2rem 0;
- }
+:root {
+    --theme-customizer-blog-archive-page-padding: 6rem 1rem;
+    --theme-customizer-blog-archive-page-padding-tablet: 4rem 1rem;
+    --theme-customizer-blog-archive-page-padding-mobile: 2rem 1rem;
+    --theme-customizer-categories-archive-page-padding: 6rem 1rem;
+    --theme-customizer-categories-archive-page-padding-tablet: 4rem 1rem;
+    --theme-customizer-categories-archive-page-padding-mobile: 2rem 1rem;
+    --theme-customizer-author-archive-page-padding: 6rem 1rem;
+    --theme-customizer-author-archive-page-padding-tablet: 4rem 1rem;
+    --theme-customizer-author-archive-page-padding-mobile: 2rem 1rem;
+    --theme-customizer-search-archive-page-padding: 6rem 1rem;
+    --theme-customizer-search-archive-page-padding-tablet: 4rem 1rem;
+    --theme-customizer-search-archive-page-padding-mobile: 2rem 1rem;
+}

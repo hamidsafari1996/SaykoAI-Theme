@@ -354,61 +354,7 @@ function saykoai_dynamic_css_blog() {
 		}
 	}
 
-	// Card inner padding (not grid gaps)
-	$pad_default = function_exists( 'saykoai_get_archive_card_spacing_default' ) ? (int) saykoai_get_archive_card_spacing_default() : 30;
-	$card_spacing_default = function_exists( 'saykoai_get_archive_card_spacing_default_json' )
-		? saykoai_get_archive_card_spacing_default_json()
-		: json_encode( array(
-			'desktop'        => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'linked' => false, 'unit' => 'px' ),
-			'tablet'         => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'linked' => false, 'unit' => 'px' ),
-			'mobile'         => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'linked' => false, 'unit' => 'px' ),
-			'_is_responsive' => true,
-		) );
-	$blog_card_spacing = get_theme_mod( 'blog_card_spacing', $card_spacing_default );
-
-	if ( $blog_card_spacing ) {
-		$spacing_data = is_string( $blog_card_spacing ) ? json_decode( $blog_card_spacing, true ) : $blog_card_spacing;
-		if ( $spacing_data && is_array( $spacing_data ) ) {
-			foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
-				$suffix = 'desktop' === $device ? '' : '-' . $device;
-				if ( isset( $spacing_data[ $device ] ) && is_array( $spacing_data[ $device ] ) ) {
-					$d       = $spacing_data[ $device ];
-					$u       = $d['unit'] ?? 'px';
-					$top     = $d['top'] ?? $pad_default;
-					$right   = $d['right'] ?? $pad_default;
-					$bottom  = $d['bottom'] ?? $pad_default;
-					$left    = $d['left'] ?? $pad_default;
-					$css    .= " --theme-customizer-blog-post-card-spacing{$suffix}: {$top}{$u} {$right}{$u} {$bottom}{$u} {$left}{$u};";
-					$css    .= " --theme-customizer-blog-post-card-spacing-top{$suffix}: {$top}{$u};";
-					$css    .= " --theme-customizer-blog-post-card-spacing-right{$suffix}: {$right}{$u};";
-					$css    .= " --theme-customizer-blog-post-card-spacing-bottom{$suffix}: {$bottom}{$u};";
-					$css    .= " --theme-customizer-blog-post-card-spacing-left{$suffix}: {$left}{$u};";
-				} else {
-					$css .= " --theme-customizer-blog-post-card-spacing{$suffix}: {$pad_default}px;";
-					$css .= " --theme-customizer-blog-post-card-spacing-top{$suffix}: {$pad_default}px;";
-					$css .= " --theme-customizer-blog-post-card-spacing-right{$suffix}: {$pad_default}px;";
-					$css .= " --theme-customizer-blog-post-card-spacing-bottom{$suffix}: {$pad_default}px;";
-					$css .= " --theme-customizer-blog-post-card-spacing-left{$suffix}: {$pad_default}px;";
-				}
-			}
-		}
-	} else {
-		$css .= " --theme-customizer-blog-post-card-spacing: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-tablet: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-mobile: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-top: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-right: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-bottom: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-left: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-top-tablet: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-right-tablet: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-bottom-tablet: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-left-tablet: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-top-mobile: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-right-mobile: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-bottom-mobile: {$pad_default}px;";
-		$css .= " --theme-customizer-blog-post-card-spacing-left-mobile: {$pad_default}px;";
-	}
+	saykoai_dynamic_css_append_archive_card_spacing( $css, 'blog_card_spacing', 'blog-post-card' );
 
 	$card_gap_default = function_exists( 'saykoai_get_archive_card_gap_default' ) ? (int) saykoai_get_archive_card_gap_default() : 25;
 	$blog_row_gap     = (int) get_theme_mod( 'blog_row_gap', $card_gap_default );
@@ -416,59 +362,7 @@ function saykoai_dynamic_css_blog() {
 	$css             .= " --theme-customizer-blog-row-gap: {$blog_row_gap}px;";
 	$css             .= " --theme-customizer-blog-column-gap: {$blog_column_gap}px;";
 
-	// Blog listing outer padding
-	$archive_page_padding = get_theme_mod( 'blog_archive_page_padding', json_encode( array(
-		'desktop'        => array( 'top' => 6, 'right' => 0, 'bottom' => 6, 'left' => 0, 'unit' => 'rem' ),
-		'tablet'         => array( 'top' => 4, 'right' => 0, 'bottom' => 4, 'left' => 0, 'unit' => 'rem' ),
-		'mobile'         => array( 'top' => 2, 'right' => 0, 'bottom' => 2, 'left' => 0, 'unit' => 'rem' ),
-		'_is_responsive' => true,
-	) ) );
-
-	if ( $archive_page_padding ) {
-		$spacing_data = is_string( $archive_page_padding ) ? json_decode( $archive_page_padding, true ) : $archive_page_padding;
-		if ( $spacing_data && is_array( $spacing_data ) ) {
-			if ( isset( $spacing_data['top'], $spacing_data['right'], $spacing_data['bottom'], $spacing_data['left'] ) ) {
-				$u       = $spacing_data['unit'] ?? 'rem';
-				$top     = $spacing_data['top'];
-				$right   = $spacing_data['right'];
-				$bottom  = $spacing_data['bottom'];
-				$left    = $spacing_data['left'];
-				$spacing = "{$top}{$u} {$right}{$u} {$bottom}{$u} {$left}{$u}";
-				$css    .= " --theme-customizer-archive-page-padding: {$spacing};";
-				$css    .= " --theme-customizer-archive-page-padding-tablet: {$spacing};";
-				$css    .= " --theme-customizer-archive-page-padding-mobile: {$spacing};";
-				$css    .= " --theme-customizer-blog-card-spacing: {$spacing};";
-				$css    .= " --theme-customizer-blog-card-spacing-tablet: {$spacing};";
-				$css    .= " --theme-customizer-blog-card-spacing-mobile: {$spacing};";
-			} else {
-				foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
-					$suffix = 'desktop' === $device ? '' : '-' . $device;
-					if ( isset( $spacing_data[ $device ] ) && is_array( $spacing_data[ $device ] ) ) {
-						$d       = $spacing_data[ $device ];
-						$u       = $d['unit'] ?? 'px';
-						$top     = $d['top'] ?? ( 'desktop' === $device ? 6 : ( 'tablet' === $device ? 4 : 2 ) );
-						$right   = $d['right'] ?? 0;
-						$bottom  = $d['bottom'] ?? ( 'desktop' === $device ? 6 : ( 'tablet' === $device ? 4 : 2 ) );
-						$left    = $d['left'] ?? 0;
-						$spacing = "{$top}{$u} {$right}{$u} {$bottom}{$u} {$left}{$u}";
-						$css    .= " --theme-customizer-archive-page-padding{$suffix}: {$spacing};";
-						$css    .= " --theme-customizer-blog-card-spacing{$suffix}: {$spacing};";
-					} else {
-						$val = 'desktop' === $device ? '6rem 0' : ( 'tablet' === $device ? '4rem 0' : '2rem 0' );
-						$css .= " --theme-customizer-archive-page-padding{$suffix}: {$val};";
-						$css .= " --theme-customizer-blog-card-spacing{$suffix}: {$val};";
-					}
-				}
-			}
-		}
-	} else {
-		$css .= ' --theme-customizer-archive-page-padding: 6rem 0;';
-		$css .= ' --theme-customizer-archive-page-padding-tablet: 4rem 0;';
-		$css .= ' --theme-customizer-archive-page-padding-mobile: 2rem 0;';
-		$css .= ' --theme-customizer-blog-card-spacing: 6rem 0;';
-		$css .= ' --theme-customizer-blog-card-spacing-tablet: 4rem 0;';
-		$css .= ' --theme-customizer-blog-card-spacing-mobile: 2rem 0;';
-	}
+	saykoai_dynamic_css_append_archive_page_padding( $css, 'blog_archive_page_padding', 'blog' );
 
 	return $css;
 }

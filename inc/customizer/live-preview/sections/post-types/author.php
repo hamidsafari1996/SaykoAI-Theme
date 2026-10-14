@@ -126,48 +126,6 @@ function saykoai_dynamic_css_author() {
 		}
 	}
 
-	$add_author_archive_padding = static function() use ( &$css ) {
-		$archive_page_padding = get_theme_mod( 'author_archive_page_padding', wp_json_encode( array(
-			'desktop'        => array( 'top' => 6, 'right' => 0, 'bottom' => 6, 'left' => 0, 'unit' => 'rem' ),
-			'tablet'         => array( 'top' => 4, 'right' => 0, 'bottom' => 4, 'left' => 0, 'unit' => 'rem' ),
-			'mobile'         => array( 'top' => 2, 'right' => 0, 'bottom' => 2, 'left' => 0, 'unit' => 'rem' ),
-			'_is_responsive' => true,
-		) ) );
-		$padding_data = is_string( $archive_page_padding ) ? json_decode( $archive_page_padding, true ) : $archive_page_padding;
-
-		if ( ! is_array( $padding_data ) ) {
-			return;
-		}
-
-		$add_spacing = static function( $suffix, $spacing ) use ( &$css ) {
-			$css .= " --theme-customizer-author-archive-page-padding{$suffix}: {$spacing};";
-			if ( is_author() ) {
-				$css .= " --theme-customizer-archive-page-padding{$suffix}: {$spacing};";
-				$css .= " --theme-customizer-categories-card-spacing{$suffix}: {$spacing};";
-			}
-		};
-
-		if ( isset( $padding_data['top'], $padding_data['right'], $padding_data['bottom'], $padding_data['left'] ) ) {
-			$unit    = $padding_data['unit'] ?? 'rem';
-			$spacing = ( $padding_data['top'] ?? 6 ) . $unit . ' ' . ( $padding_data['right'] ?? 0 ) . $unit . ' ' . ( $padding_data['bottom'] ?? 6 ) . $unit . ' ' . ( $padding_data['left'] ?? 0 ) . $unit;
-			$add_spacing( '', $spacing );
-			$add_spacing( '-tablet', $spacing );
-			$add_spacing( '-mobile', $spacing );
-			return;
-		}
-
-		foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
-			$suffix = 'desktop' === $device ? '' : '-' . $device;
-			$data   = isset( $padding_data[ $device ] ) && is_array( $padding_data[ $device ] ) ? $padding_data[ $device ] : array();
-			$unit   = $data['unit'] ?? 'rem';
-			$top    = $data['top'] ?? ( 'desktop' === $device ? 6 : ( 'tablet' === $device ? 4 : 2 ) );
-			$right  = $data['right'] ?? 0;
-			$bottom = $data['bottom'] ?? ( 'desktop' === $device ? 6 : ( 'tablet' === $device ? 4 : 2 ) );
-			$left   = $data['left'] ?? 0;
-			$add_spacing( $suffix, "{$top}{$unit} {$right}{$unit} {$bottom}{$unit} {$left}{$unit}" );
-		}
-	};
-
 	// Card border radius
 	$author_card_border_radius = get_theme_mod( 'author_card_border_radius', json_encode( array(
 		'desktop'        => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px' ),
@@ -269,55 +227,18 @@ function saykoai_dynamic_css_author() {
 	$css .= " --theme-customizer-author-border-color: {$author_border_color};";
 	$add_alias( 'border-color', $author_border_color );
 
-	// Card inner padding (not grid gaps)
-	$pad_default = function_exists( 'saykoai_get_archive_card_spacing_default' ) ? (int) saykoai_get_archive_card_spacing_default() : 30;
-	$card_spacing_default = function_exists( 'saykoai_get_archive_card_spacing_default_json' )
-		? saykoai_get_archive_card_spacing_default_json()
-		: json_encode( array(
-			'desktop'        => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'unit' => 'px' ),
-			'tablet'         => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'unit' => 'px' ),
-			'mobile'         => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'unit' => 'px' ),
-			'_is_responsive' => true,
-		) );
-	$author_card_spacing = get_theme_mod( 'author_card_spacing', $card_spacing_default );
-
-	if ( $author_card_spacing ) {
-		$spacing_data = is_string( $author_card_spacing ) ? json_decode( $author_card_spacing, true ) : $author_card_spacing;
-		if ( $spacing_data && is_array( $spacing_data ) ) {
-			foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
-				$suffix = 'desktop' === $device ? '' : '-' . $device;
-				if ( isset( $spacing_data[ $device ] ) && is_array( $spacing_data[ $device ] ) ) {
-					$d   = $spacing_data[ $device ];
-					$u   = $d['unit'] ?? 'px';
-					$top = $d['top'] ?? $pad_default;
-					$right = $d['right'] ?? $pad_default;
-					$bottom = $d['bottom'] ?? $pad_default;
-					$left = $d['left'] ?? $pad_default;
-					$css .= " --theme-customizer-author-card-spacing{$suffix}: {$top}{$u} {$right}{$u} {$bottom}{$u} {$left}{$u};";
-					$css .= " --theme-customizer-author-card-spacing-top{$suffix}: {$top}{$u};";
-					$css .= " --theme-customizer-author-card-spacing-right{$suffix}: {$right}{$u};";
-					$css .= " --theme-customizer-author-card-spacing-bottom{$suffix}: {$bottom}{$u};";
-					$css .= " --theme-customizer-author-card-spacing-left{$suffix}: {$left}{$u};";
-					$add_alias( "post-card-spacing{$suffix}", "{$top}{$u} {$right}{$u} {$bottom}{$u} {$left}{$u}" );
-					$add_alias( "post-card-spacing-top{$suffix}", "{$top}{$u}" );
-					$add_alias( "post-card-spacing-right{$suffix}", "{$right}{$u}" );
-					$add_alias( "post-card-spacing-bottom{$suffix}", "{$bottom}{$u}" );
-					$add_alias( "post-card-spacing-left{$suffix}", "{$left}{$u}" );
-				} else {
-					$css .= " --theme-customizer-author-card-spacing{$suffix}: {$pad_default}px;";
-					$css .= " --theme-customizer-author-card-spacing-top{$suffix}: {$pad_default}px;";
-					$css .= " --theme-customizer-author-card-spacing-right{$suffix}: {$pad_default}px;";
-					$css .= " --theme-customizer-author-card-spacing-bottom{$suffix}: {$pad_default}px;";
-					$css .= " --theme-customizer-author-card-spacing-left{$suffix}: {$pad_default}px;";
-					$add_alias( "post-card-spacing{$suffix}", "{$pad_default}px" );
-					$add_alias( "post-card-spacing-top{$suffix}", "{$pad_default}px" );
-					$add_alias( "post-card-spacing-right{$suffix}", "{$pad_default}px" );
-					$add_alias( "post-card-spacing-bottom{$suffix}", "{$pad_default}px" );
-					$add_alias( "post-card-spacing-left{$suffix}", "{$pad_default}px" );
-				}
-			}
+	saykoai_dynamic_css_append_archive_card_spacing(
+		$css,
+		'author_card_spacing',
+		'author-card',
+		static function( $suffix, $spacing, $top, $right, $bottom, $left ) use ( $add_alias ) {
+			$add_alias( "post-card-spacing{$suffix}", $spacing );
+			$add_alias( "post-card-spacing-top{$suffix}", $top );
+			$add_alias( "post-card-spacing-right{$suffix}", $right );
+			$add_alias( "post-card-spacing-bottom{$suffix}", $bottom );
+			$add_alias( "post-card-spacing-left{$suffix}", $left );
 		}
-	}
+	);
 
 	$card_gap_default  = function_exists( 'saykoai_get_archive_card_gap_default' ) ? (int) saykoai_get_archive_card_gap_default() : 25;
 	$author_row_gap    = (int) get_theme_mod( 'author_row_gap', $card_gap_default );
@@ -444,7 +365,7 @@ function saykoai_dynamic_css_author() {
 	$add_spacing_aliases( 'author_post_category_border_width', 'post-category-border-width', array( 'desktop' => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px' ), 'tablet' => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px' ), 'mobile' => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px' ) ) );
 	$add_spacing_aliases( 'author_post_category_border_radius', 'post-category-border-radius', array( 'desktop' => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ), 'tablet' => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ), 'mobile' => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ) ) );
 
-	$add_author_archive_padding();
+	saykoai_dynamic_css_append_archive_page_padding( $css, 'author_archive_page_padding', 'author' );
 
 	if ( is_author() ) {
 		$author_title_color        = get_theme_mod( 'author_title_color', '#1f2937' );

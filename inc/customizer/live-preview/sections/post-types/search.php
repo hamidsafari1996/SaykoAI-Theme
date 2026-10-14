@@ -146,45 +146,6 @@ function saykoai_dynamic_css_search() {
 		}
 	}
 
-	$add_search_archive_padding = static function() use ( &$css ) {
-		$archive_page_padding = get_theme_mod( 'search_archive_page_padding', wp_json_encode( array(
-			'desktop'        => array( 'top' => 6, 'right' => 0, 'bottom' => 6, 'left' => 0, 'unit' => 'rem' ),
-			'tablet'         => array( 'top' => 4, 'right' => 0, 'bottom' => 4, 'left' => 0, 'unit' => 'rem' ),
-			'mobile'         => array( 'top' => 2, 'right' => 0, 'bottom' => 2, 'left' => 0, 'unit' => 'rem' ),
-			'_is_responsive' => true,
-		) ) );
-		$padding_data = is_string( $archive_page_padding ) ? json_decode( $archive_page_padding, true ) : $archive_page_padding;
-
-		if ( ! is_array( $padding_data ) ) {
-			return;
-		}
-
-		$add_spacing = static function( $suffix, $spacing ) use ( &$css ) {
-			$css .= " --theme-customizer-archive-page-padding{$suffix}: {$spacing};";
-			$css .= " --theme-customizer-categories-card-spacing{$suffix}: {$spacing};";
-		};
-
-		if ( isset( $padding_data['top'], $padding_data['right'], $padding_data['bottom'], $padding_data['left'] ) ) {
-			$unit    = $padding_data['unit'] ?? 'rem';
-			$spacing = ( $padding_data['top'] ?? 6 ) . $unit . ' ' . ( $padding_data['right'] ?? 0 ) . $unit . ' ' . ( $padding_data['bottom'] ?? 6 ) . $unit . ' ' . ( $padding_data['left'] ?? 0 ) . $unit;
-			$add_spacing( '', $spacing );
-			$add_spacing( '-tablet', $spacing );
-			$add_spacing( '-mobile', $spacing );
-			return;
-		}
-
-		foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
-			$suffix = 'desktop' === $device ? '' : '-' . $device;
-			$data   = isset( $padding_data[ $device ] ) && is_array( $padding_data[ $device ] ) ? $padding_data[ $device ] : array();
-			$unit   = $data['unit'] ?? 'rem';
-			$top    = $data['top'] ?? ( 'desktop' === $device ? 6 : ( 'tablet' === $device ? 4 : 2 ) );
-			$right  = $data['right'] ?? 0;
-			$bottom = $data['bottom'] ?? ( 'desktop' === $device ? 6 : ( 'tablet' === $device ? 4 : 2 ) );
-			$left   = $data['left'] ?? 0;
-			$add_spacing( $suffix, "{$top}{$unit} {$right}{$unit} {$bottom}{$unit} {$left}{$unit}" );
-		}
-	};
-
 	// Card border radius
 	$search_card_border_radius = get_theme_mod( 'search_card_border_radius', json_encode( array(
 		'desktop'        => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px' ),
@@ -273,45 +234,7 @@ function saykoai_dynamic_css_search() {
 
 	$css .= ' --theme-customizer-search-border-color: ' . get_theme_mod( 'search_border_color', '#e5e7eb' ) . ';';
 
-	// Card inner padding (not grid gaps)
-	$pad_default = function_exists( 'saykoai_get_archive_card_spacing_default' ) ? (int) saykoai_get_archive_card_spacing_default() : 30;
-	$card_spacing_default = function_exists( 'saykoai_get_archive_card_spacing_default_json' )
-		? saykoai_get_archive_card_spacing_default_json()
-		: json_encode( array(
-			'desktop'        => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'unit' => 'px' ),
-			'tablet'         => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'unit' => 'px' ),
-			'mobile'         => array( 'top' => $pad_default, 'right' => $pad_default, 'bottom' => $pad_default, 'left' => $pad_default, 'unit' => 'px' ),
-			'_is_responsive' => true,
-		) );
-	$search_card_spacing = get_theme_mod( 'search_card_spacing', $card_spacing_default );
-
-	if ( $search_card_spacing ) {
-		$sd = is_string( $search_card_spacing ) ? json_decode( $search_card_spacing, true ) : $search_card_spacing;
-		if ( $sd && is_array( $sd ) ) {
-			foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
-				$suffix = 'desktop' === $device ? '' : '-' . $device;
-				if ( isset( $sd[ $device ] ) && is_array( $sd[ $device ] ) ) {
-					$d      = $sd[ $device ];
-					$u      = $d['unit'] ?? 'px';
-					$top    = $d['top'] ?? $pad_default;
-					$right  = $d['right'] ?? $pad_default;
-					$bottom = $d['bottom'] ?? $pad_default;
-					$left   = $d['left'] ?? $pad_default;
-					$css   .= " --theme-customizer-search-card-spacing{$suffix}: {$top}{$u} {$right}{$u} {$bottom}{$u} {$left}{$u};";
-					$css   .= " --theme-customizer-search-card-spacing-top{$suffix}: {$top}{$u};";
-					$css   .= " --theme-customizer-search-card-spacing-right{$suffix}: {$right}{$u};";
-					$css   .= " --theme-customizer-search-card-spacing-bottom{$suffix}: {$bottom}{$u};";
-					$css   .= " --theme-customizer-search-card-spacing-left{$suffix}: {$left}{$u};";
-				} else {
-					$css .= " --theme-customizer-search-card-spacing{$suffix}: {$pad_default}px;";
-					$css .= " --theme-customizer-search-card-spacing-top{$suffix}: {$pad_default}px;";
-					$css .= " --theme-customizer-search-card-spacing-right{$suffix}: {$pad_default}px;";
-					$css .= " --theme-customizer-search-card-spacing-bottom{$suffix}: {$pad_default}px;";
-					$css .= " --theme-customizer-search-card-spacing-left{$suffix}: {$pad_default}px;";
-				}
-			}
-		}
-	}
+	saykoai_dynamic_css_append_archive_card_spacing( $css, 'search_card_spacing', 'search-card' );
 
 	$card_gap_default  = function_exists( 'saykoai_get_archive_card_gap_default' ) ? (int) saykoai_get_archive_card_gap_default() : 25;
 	$search_row_gap    = (int) get_theme_mod( 'search_row_gap', $card_gap_default );
@@ -402,7 +325,7 @@ function saykoai_dynamic_css_search() {
 			$css .= ' --theme-customizer-categories-' . $var . ': ' . get_theme_mod( $config['setting'], $config['default'] ) . ';';
 		}
 
-		$add_search_archive_padding();
+		saykoai_dynamic_css_append_archive_page_padding( $css, 'search_archive_page_padding', 'search' );
 	}
 
 	if ( is_search() ) {
@@ -475,7 +398,7 @@ function saykoai_dynamic_css_search() {
 			$unit = $data['unit'] ?? $fallback[4];
 			$css .= ' --theme-customizer-categories-' . $var . ': ' . ( $data['top'] ?? $fallback[0] ) . $unit . ' ' . ( $data['right'] ?? $fallback[1] ) . $unit . ' ' . ( $data['bottom'] ?? $fallback[2] ) . $unit . ' ' . ( $data['left'] ?? $fallback[3] ) . $unit . ';';
 		}
-		$add_search_archive_padding();
+		saykoai_dynamic_css_append_archive_page_padding( $css, 'search_archive_page_padding', 'search' );
 	}
 
 	return $css;

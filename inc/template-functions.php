@@ -560,37 +560,34 @@ function saykoai_sidebar() {
         }
     }
     
-    $class_string = implode(' ', $classes);
+    $class_string = implode( ' ', $classes );
+
+    echo '<aside id="sidebar" class="' . esc_attr( $class_string ) . '" data-position="' . esc_attr( $layout ) . '" data-mobile-position="' . esc_attr( $sidebar_mobile_position ) . '">';
 
     if ( $active_layout_id > 0 ) {
         $post = get_post( $active_layout_id );
         if ( $post ) {
-            $post_type = $post->post_type;
-            // Verify this is a valid sidebar post type
-            $is_valid_sidebar = false;
-            if ( $post_type === 'sayko_sidebar' ) {
+            $post_type         = $post->post_type;
+            $is_valid_sidebar  = false;
+            if ( 'sayko_sidebar' === $post_type ) {
                 $is_valid_sidebar = true;
-            } elseif ( $post_type === 'saykoai_template' ) {
+            } elseif ( 'saykoai_template' === $post_type ) {
                 $driver_type = get_post_meta( $active_layout_id, 'saykoai_template_driver_type', true );
-                if ( $driver_type === 'sidebar' ) {
+                if ( 'sidebar' === $driver_type ) {
                     $is_valid_sidebar = true;
                 }
             }
-            
+
             if ( $is_valid_sidebar ) {
-                echo '<aside id="secondary" class="' . esc_attr($class_string) . '" data-position="' . esc_attr($layout) . '" data-mobile-position="' . esc_attr($sidebar_mobile_position) . '">';
-            $can_view = ( 'publish' === $post->post_status ) || current_user_can( 'edit_post', $active_layout_id );
-            if ( $can_view ) {
-                    $content = $post->post_content;
-                    if ( ! empty( $content ) ) {
-                        echo do_blocks( $content );
-            }
-        }
-        echo '</aside>';
-        return;
+                $can_view = ( 'publish' === $post->post_status ) || current_user_can( 'edit_post', $active_layout_id );
+                if ( $can_view && ! empty( $post->post_content ) ) {
+                    echo do_blocks( $post->post_content );
+                }
             }
         }
     }
+
+    echo '</aside>';
 }
 
 /**
@@ -1166,9 +1163,6 @@ function saykoai_single_post_layout() {
     $active_layout_id = (int) get_theme_mod('saykoai_active_single_post_layout', 0);
     $layout_classes = saykoai_get_single_post_classes();
     $show_title = saykoai_single_post_show_title();
-    
-    // Wrap content in layout container
-    echo '<div class="' . esc_attr(implode(' ', $layout_classes)) . '">';
 
     if ( $active_layout_id > 0 ) {
         $post_obj = get_post( $active_layout_id );
@@ -1188,6 +1182,7 @@ function saykoai_single_post_layout() {
             if ( $is_valid_single_post ) {
             $can_view = ( 'publish' === $post_obj->post_status ) || current_user_can( 'edit_post', $active_layout_id );
             if ( $can_view ) {
+                    echo '<div class="' . esc_attr( implode( ' ', $layout_classes ) ) . '">';
                     // Render the template content (which may include post content blocks)
                     // The post data is already set up by the_post() in single.php
                     echo '<div class="is-layout-constrained">';
@@ -1223,8 +1218,12 @@ function saykoai_single_post_layout() {
         }
     }
 
-    // Fallback to structured default single post layout.
-    echo '<article id="post-' . get_the_ID() . '" class="' . esc_attr(implode(' ', get_post_class(array('sa-single-default-article')))) . '">';
+    // Fallback to structured default single post layout (layout classes on article for sidebar pairing).
+    $article_classes = array_merge(
+        get_post_class( 'sa-single-default-article' ),
+        $layout_classes
+    );
+    echo '<article id="post-' . esc_attr( (string) get_the_ID() ) . '" class="' . esc_attr( implode( ' ', $article_classes ) ) . '">';
     echo '<div class="is-layout-constrained">';
     echo '<header class="entry-header">';
     saykoai_render_single_post_breadcrumb();
@@ -1308,7 +1307,6 @@ function saykoai_single_post_layout() {
     echo '<script>(function(){"use strict";document.addEventListener("click",function(e){var btn=e.target.closest(".sa-copy-post-link");if(!btn){return;}e.preventDefault();var link=btn.getAttribute("data-post-link")||"";if(!link){return;}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link);}else{var input=document.createElement("input");input.value=link;document.body.appendChild(input);input.select();document.execCommand("copy");document.body.removeChild(input);}btn.classList.add("copied");setTimeout(function(){btn.classList.remove("copied");},1200);});})();</script>';
 
     echo '</article>';
-    echo '</div>'; // Close layout container
 }
 
 /**
@@ -1496,12 +1494,28 @@ function saykoai_get_pages_classes() {
     if ( is_page() ) {
         $layout = saykoai_normalize_layout_when_sidebar_disabled( $layout, get_queried_object_id() );
     }
-    $classes = array('page-layout');
+    $classes = array( 'page-layout' );
 
-    $classes[] = 'layout-' . $layout;
-    
-    // No need for hide classes - using PHP conditional rendering
-    
+    switch ( $layout ) {
+        case 'narrow':
+            $classes[] = 'layout-narrow';
+            break;
+        case 'wide':
+            $classes[] = 'layout-wide';
+            break;
+        case 'right-sidebar':
+            $classes[] = 'layout-right-sidebar';
+            $classes[] = 'has-sidebar';
+            break;
+        case 'left-sidebar':
+            $classes[] = 'layout-left-sidebar';
+            $classes[] = 'has-sidebar';
+            break;
+        default:
+            $classes[] = 'layout-' . sanitize_html_class( (string) $layout );
+            break;
+    }
+
     return $classes;
 }
 

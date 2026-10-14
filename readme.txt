@@ -1,7 +1,8 @@
 === SaykoAI ===
 Contributors: hamidsafari
 Theme URI: https://saykoai.site
-Author: Hamid
+License information: https://saykoai.site/gpl-license/
+Author: Hamid Safari
 Tags: ai, chatgpt, artificial-intelligence, saas, llm, openai, customizer, react, gutenberg, membership, dark-mode, one-click-demo, modern, multipurpose, ai-chatbot, elementor-compatible
 Requires at least: 6.0
 Tested up to: 7.1

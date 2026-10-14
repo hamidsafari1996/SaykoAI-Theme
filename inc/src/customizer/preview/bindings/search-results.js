@@ -110,15 +110,10 @@ export function registerSearchResultsPreview(wp) {
                 document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing-right${suffix}`, spacing.right);
                 document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing-bottom${suffix}`, spacing.bottom);
                 document.documentElement.style.setProperty(`--theme-customizer-search-card-spacing-left${suffix}`, spacing.left);
-                document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing${suffix}`, spacing.spacing);
-                document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing-top${suffix}`, spacing.top);
-                document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing-right${suffix}`, spacing.right);
-                document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing-bottom${suffix}`, spacing.bottom);
-                document.documentElement.style.setProperty(`--theme-customizer-categories-post-card-spacing-left${suffix}`, spacing.left);
             };
-            if (data.desktop && typeof data.desktop === 'object') { applySpacing('', buildSpacingValues(data.desktop, 30)); }
-            if (data.tablet && typeof data.tablet === 'object') { applySpacing('-tablet', buildSpacingValues(data.tablet, 30)); }
-            if (data.mobile && typeof data.mobile === 'object') { applySpacing('-mobile', buildSpacingValues(data.mobile, 30)); }
+            if (data.desktop && typeof data.desktop === 'object') { applySpacing('', buildSpacingValues(data.desktop, 15)); }
+            if (data.tablet && typeof data.tablet === 'object') { applySpacing('-tablet', buildSpacingValues(data.tablet, 15)); }
+            if (data.mobile && typeof data.mobile === 'object') { applySpacing('-mobile', buildSpacingValues(data.mobile, 15)); }
         }} catch(_){}
     });});
     wp.customize('search_row_gap', (value) => { value.bind((v)=>{ const gap = `${parseInt(v, 10) || 0}px`; document.documentElement.style.setProperty('--theme-customizer-search-row-gap', gap); document.documentElement.style.setProperty('--theme-customizer-categories-row-gap', gap); });});
