@@ -100,7 +100,7 @@ class SaykoAI_Colors_Customizer {
             'base_text_color',
             [
                 'label'       => __('Base Text Color', 'saykoai'),
-                'description' => __('The default color for body text and paragraphs.', 'saykoai'),
+                'description' => __('The default text color. It is applied to the body and inherited by other elements.', 'saykoai'),
                 'section'     => 'saykoai_colors_section',
                 'settings'    => 'base_text_color',
                 'size'        => 40,

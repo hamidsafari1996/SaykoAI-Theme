@@ -69,7 +69,7 @@ class SaykoAI_Typography_Customizer {
             'priority' => 7,
         ]);
 
-        // Base Font Typography (for body, input, select, textarea, li, span)
+        // Base Font Typography (body; descendants inherit)
         $wp_customize->add_setting('base_font_typography', [
             'default'           => json_encode([
                 'font_family' => 'Roboto',
@@ -111,7 +111,7 @@ class SaykoAI_Typography_Customizer {
             'base_font_typography',
             array_merge($get_common_control_settings(), [
                 'label'       => __('Base Font Typography', 'saykoai'),
-                'description' => __('Customize the typography for body, input, select, textarea, li, and span elements.', 'saykoai'),
+                'description' => __('Customize the base typography. It is applied to the body and inherited by other elements.', 'saykoai'),
                 'section'     => 'saykoai_typography_section',
                 'settings'    => 'base_font_typography',
                 'font_size_options' => [

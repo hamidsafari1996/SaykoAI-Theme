@@ -183,12 +183,7 @@ body.saykoai-width-blocks .site-main .sa-container {
       TYPOGRAPHY (using customizer variables)
    -------------------------------------------------- */
 
-body,
-input,
-select,
-textarea,
-li,
-span {
+body {
     font-family: var(--theme-customizer-base-font-family);
     font-weight: var(--theme-customizer-base-font-weight);
     font-style: var(--theme-customizer-base-font-style);
@@ -365,14 +360,7 @@ figcaption,
       COLORS (using customizer variables)
    -------------------------------------------------- */
 
-body,
-p,
-li,
-span,
-div,
-input,
-select,
-textarea {
+body {
     color: var(--theme-customizer-base-text-color);
 }
 
