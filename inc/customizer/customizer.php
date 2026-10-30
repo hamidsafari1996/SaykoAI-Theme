@@ -45,7 +45,6 @@ require_once get_template_directory() . '/inc/customizer/controls/toggle-button-
 require_once get_template_directory() . '/inc/customizer/controls/select-box.php';
 require_once get_template_directory() . '/inc/customizer/controls/svg-radio-button.php';
 require_once get_template_directory() . '/inc/customizer/controls/manage-options.php';
-require_once get_template_directory() . '/inc/customizer/controls/openai-models-checkbox.php';
 
 // Load section classes
 require_once get_template_directory() . '/inc/customizer/options/general/general.php';
@@ -74,13 +73,9 @@ require_once get_template_directory() . '/inc/customizer/options/post-types/auth
 require_once get_template_directory() . '/inc/customizer/options/post-types/search.php';
 require_once get_template_directory() . '/inc/customizer/options/post-types/error-404.php';
 require_once get_template_directory() . '/inc/customizer/options/core/wordpress-core.php';
-// LLM options
-require_once get_template_directory() . '/inc/customizer/options/llm/openai.php';
-require_once get_template_directory() . '/inc/customizer/options/llm/custom-api.php';
 require_once get_template_directory() . '/inc/customizer/options/llm/single-chat.php';
-// PMPro options (only load if PMPro is active)
+// PMPro presentational options (only load if PMPro is active)
 if ( function_exists( 'pmpro_getAllLevels' ) || class_exists( 'PMPro' ) ) {
-	require_once get_template_directory() . '/inc/customizer/options/PMPro/general.php';
 	require_once get_template_directory() . '/inc/customizer/options/PMPro/membership-login-page.php';
 	require_once get_template_directory() . '/inc/customizer/options/PMPro/blocks.php';
 	require_once get_template_directory() . '/inc/customizer/options/PMPro/blocks-button.php';
@@ -289,15 +284,10 @@ add_action('customize_register', function($wp_customize) {
 	new SaykoAI_Post_Category_Customizer($wp_customize);
     new SaykoAI_404_Customizer($wp_customize);
 	new SaykoAI_WordPress_Core_Customizer($wp_customize);
-    // LLM
-    new SaykoAI_LLM_OpenAI_Customizer($wp_customize);
-    new SaykoAI_LLM_Custom_API_Customizer($wp_customize);
     new SaykoAI_LLM_Single_Chat_Customizer($wp_customize);
 	
-	// PMPro (only if active)
+	// PMPro presentational controls (only if active)
 	if ( function_exists( 'pmpro_getAllLevels' ) || class_exists( 'PMPro' ) ) {
-		new SaykoAI_PMPro_General_Customizer($wp_customize);
-		// Blocks panel must be created first before membership-login-page section
 		new SaykoAI_PMPro_Blocks_Customizer($wp_customize);
 		new SaykoAI_PMPro_Blocks_Button_Customizer($wp_customize);
 		new SaykoAI_PMPro_Blocks_Tag_A_Customizer($wp_customize);

@@ -20,8 +20,6 @@ SaykoAI allows you to create professional AI-powered websites similar to ChatGPT
 **Main Features**
 • Live ReactJS Customizer with real-time changes
 • Fully customizable Header, Footer, Sidebar & Single Post layouts
-• 6+ Custom Gutenberg Blocks for AI content
-• Paid Memberships Pro Integration (membership levels & chat limits)
 • Light / Dark Mode Support
 • Optional One Click Demo Import via the free SaykoAI Companion plugin
 • Side Panel, Mobile Menu, and advanced navigation
@@ -31,8 +29,7 @@ SaykoAI allows you to create professional AI-powered websites similar to ChatGPT
 
 1. Upload the saykoai.zip file through Appearance > Themes > Add New > Upload Theme
 2. Activate SaykoAI
-3. Install and activate the required **SaykoAI Companion** companion plugin
-4. Import demo content from SaykoAI → Starter Sites
+3. (Optional) Install and activate the free SaykoAI Companion plugin to enable additional features, such as Starter Sites demo import.
 
 == Documentation ==
 
@@ -46,30 +43,41 @@ Full documentation is available online:
 
 == Changelog ==
 
-= 1.0.0 - January 23, 2026 =
+= 1.0.1 - January 23, 2026 =
 * Initial public release
 
 == Credits ==
 
 This theme relies on the following third-party assets and open-source packages:
 
-= Images & Media =
-* All demo images used during the One-Click Demo Import are AI-generated via ChatGPT (DALL-E) and Grok. 
-* These images are used for preview purposes only, have appropriate commercial licensing for preview use, and are NOT included in the final downloadable theme package (ZIP file). They are streamed directly from our remote server during the import process.
+= Images =
+
+* Customizer control icons (r.svg, r-x.svg, r-y.svg, n-r.svg) and saykologo.svg, Copyright 2026 Hamid Safari, GNU GPL v2 or later.
 
 = Fonts =
-* Inter Font Family - Google Fonts (OFL License)
-* Plus Jakarta Sans - Google Fonts (OFL License)
+
+Bundled webfonts are licensed under the SIL Open Font License, Version 1.1:
+https://scripts.sil.org/OFL
+
+* Inter, Copyright 2020 The Inter Project Authors, SIL OFL 1.1, https://github.com/rsms/inter
+* Roboto, Copyright 2011 The Roboto Project Authors, SIL OFL 1.1, https://github.com/googlefonts/roboto-classic
+* Lato, Copyright 2010-2014 tyPoland Lukasz Dziedzic, SIL OFL 1.1, https://www.latofonts.com
+* Montserrat, Copyright 2024 The Montserrat Project Authors, SIL OFL 1.1, https://github.com/JulietaUla/Montserrat
+* Oswald, Copyright 2016 The Oswald Project Authors, SIL OFL 1.1, https://github.com/googlefonts/OswaldFont
+* Orbitron, Copyright 2018 The Orbitron Project Authors, SIL OFL 1.1, https://github.com/theleagueof/orbitron
+* Bebas Neue, Copyright 2010 Dharma Type, SIL OFL 1.1, https://github.com/dharmatype/Bebas-Neue
+* Bungee, Copyright 2023 The Bungee Project Authors, SIL OFL 1.1, https://github.com/djrrb/Bungee
+* Silkscreen, Copyright 2001 The Silkscreen Project Authors, SIL OFL 1.1, https://github.com/googlefonts/silkscreen
+* Bitcount Single, Copyright The Bitcount Project Authors, SIL OFL 1.1, https://github.com/petrvanblokland/TYPETR-Bitcount
+* Space Mono, Copyright 2016 The Space Mono Project Authors, SIL OFL 1.1, https://github.com/googlefonts/spacemono
 
 = Libraries & Frameworks =
-* ReactJS - facebook.github.io/react (MIT License)
+
+* React, Copyright Meta Platforms, Inc. and affiliates, MIT License, https://github.com/facebook/react
 
 = Development & Authorship =
-* SaykoAI is designed and developed by Hamid.
 
-= Trademarks & Logos =
-* All third-party logos and trademarks (including Docker, GitHub, GitLab, Jenkins, AWS, and Azure) used in the theme demo are the property of their respective owners. 
-* These logos are used strictly for editorial/demonstration purposes to show compatibility and are not included as sellable assets in the main download package.
+* SaykoAI is designed and developed by Hamid Safari.
 
 == Copyright ==
 

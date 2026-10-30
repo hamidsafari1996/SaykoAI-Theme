@@ -11,7 +11,7 @@
 get_header(); ?>
 
 
-	<main id="sa-primary" class="site-main sa-site-main content-area archive-page">
+	<main id="sa-main-content" class="site-main sa-site-main content-area archive-page" tabindex="-1">
 		<div class="sa-container">
 		<?php if ( have_posts() ) : ?>
 

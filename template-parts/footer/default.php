@@ -12,18 +12,16 @@
          <div class="site-info">
              <?php
              printf(
-                 /* translators: 1: Current year, 2: Theme name with link */
-                 wp_kses(
-                     __( '© %1$s SaykoAI WordPress Theme. Powered by WordPress | By %2$s', 'saykoai' ),
-                     array(
-                         'a' => array(
-                             'href' => array(),
-                             'rel'  => array(),
-                         ),
-                     )
-                 ),
+                 /* translators: 1: Current year, 2: site name */
+                 esc_html__( '&copy; %1$s %2$s', 'saykoai' ),
                  esc_html( $year ),
-                 '<a href="' . esc_url( 'https://saykoai.site' ) . '" rel="nofollow noopener" class="site-link" target="_blank">' . esc_html__( 'SaykoAI', 'saykoai' ) . '</a>'
+                 esc_html( get_bloginfo( 'name' ) )
+             );
+             echo ' | ';
+             printf(
+                 '<a href="%1$s" rel="nofollow noopener" class="site-link" target="_blank">%2$s</a>',
+                 esc_url( 'https://saykoai.site' ),
+                 esc_html__( 'SaykoAI', 'saykoai' )
              );
              ?>
          </div>

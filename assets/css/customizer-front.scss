@@ -80,6 +80,7 @@ body,
 
 #sa-page.sa-site{
     #sa-primary,
+    #sa-main-content,
     .site-main {
         flex: 1;
         display: flex;
@@ -92,6 +93,8 @@ body,
     }
     #sa-primary .sa-container,
     #sa-primary .is-layout-constrained,
+    #sa-main-content .sa-container,
+    #sa-main-content .is-layout-constrained,
     .site-main .sa-container,
     .site-main .is-layout-constrained {
         width: 100%;
@@ -392,6 +395,19 @@ hr,
 
 .wp-block-separator:not(:where(.is-style-wide, .is-style-dots, .alignfull, .alignwide)) {
     max-width: 100px;
+}
+
+.wp-block-separator.alignwide:not(.is-style-wide):not(.is-style-dots) {
+    width: 100%;
+}
+
+.wp-block-separator.alignfull:not(.is-style-wide):not(.is-style-dots) {
+    width: auto;
+    max-width: none;
+}
+
+.is-layout-constrained > .wp-block-separator.is-style-wide:not(.alignfull) {
+    max-width: var(--wp--style--global--wide-size);
 }
 
 /* --------------------------------------------------

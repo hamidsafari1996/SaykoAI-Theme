@@ -19,7 +19,7 @@ if ( is_home() ) {
 	$show_title     = saykoai_blog_show_title();
 	$layout         = saykoai_get_blog_layout();
 	?>
-	<main id="sa-primary" class="site-main sa-site-main content-area archive-page">
+	<main id="sa-main-content" class="site-main sa-site-main content-area archive-page" tabindex="-1">
 	<div class="sa-container">
 		<?php
 		$blog_gutenberg_done = false;
@@ -64,7 +64,7 @@ if ( is_home() ) {
 	<?php
 } else {
 	?>
-	<main id="sa-primary" class="site-main sa-site-main content-area">
+	<main id="sa-main-content" class="site-main sa-site-main content-area" tabindex="-1">
 	<div class="sa-container">
 		<?php
 		if ( have_posts() ) :

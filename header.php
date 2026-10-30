@@ -29,10 +29,7 @@ if ( function_exists( 'wp_body_open' ) ) {
 }
 ?>
 
-<!-- Skip to Content Link -->
-<a class="skip-link screen-reader-text" href="#sa-main-content">
-    Skip to content
-</a>
+<a class="skip-link screen-reader-text" href="#sa-main-content"><?php esc_html_e( 'Skip to content', 'saykoai' ); ?></a>
 
 <?php saykoai_header(); ?>
 <div id="sa-page" class="sa-site">

@@ -9,7 +9,7 @@
 
 get_header(); ?>
 
-<main id="sa-primary" class="site-main sa-site-main content-area">
+<main id="sa-main-content" class="site-main sa-site-main content-area" tabindex="-1">
 	<?php
 	// If a 404 template is selected in Customizer, render it
 	$template_id = absint( get_theme_mod( 'error_404_template_id', 0 ) );

@@ -25,7 +25,7 @@ get_header(); ?>
 	?>
 
 	<div class="page-wrapper <?php echo esc_attr( implode( ' ', $layout_classes ) ); ?>" data-layout="<?php echo esc_attr( $layout ); ?>">
-		<main id="primary" class="site-main sa-site-main content-area <?php echo esc_attr( $has_sidebar ? 'has-sidebar' : 'no-sidebar' ); ?>">
+		<main id="sa-main-content" class="site-main sa-site-main content-area <?php echo esc_attr( $has_sidebar ? 'has-sidebar' : 'no-sidebar' ); ?>" tabindex="-1">
 			<?php if ( $has_sidebar ) : ?>
 				<div class="sa-page-row">
 					<?php if ( 'left-sidebar' === $layout ) : ?>
