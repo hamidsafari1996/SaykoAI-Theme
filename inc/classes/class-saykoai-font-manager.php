@@ -100,7 +100,7 @@ class SaykoAI_Font_Manager {
             $fonts[$name] = $name;
         }
         
-        // Add custom uploaded fonts (provided by SaykoAI Companion when active).
+        // Add custom uploaded fonts when a compatible provider is active.
         if ( class_exists( 'SaykoAI_Custom_Fonts' ) ) {
             $custom_fonts = SaykoAI_Custom_Fonts::get_font_families();
             if ( ! empty( $custom_fonts ) ) {
@@ -422,7 +422,9 @@ class SaykoAI_Font_Manager {
             $default = function_exists( 'saykoai_get_default_typography_json' )
                 ? saykoai_get_default_typography_json( $setting )
                 : '';
-            $typography_data = get_theme_mod( $setting, $default );
+            $typography_data = function_exists( 'saykoai_theme_mod' )
+                ? saykoai_theme_mod( $setting, $default )
+                : get_theme_mod( $setting, $default );
             if ( $typography_data ) {
                 $data = is_array( $typography_data ) ? $typography_data : json_decode( $typography_data, true );
                 if ( isset( $data['font_family'] ) && $data['font_family'] !== 'System Default' ) {

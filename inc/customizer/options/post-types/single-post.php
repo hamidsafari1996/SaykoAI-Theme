@@ -8,18 +8,6 @@
 class SaykoAI_Single_Post_Customizer {
     public function __construct( WP_Customize_Manager $wp_customize ) {
         $this->register_single_post_settings( $wp_customize );
-        
-        // Add selective refresh for single post layout
-        if ( isset( $wp_customize->selective_refresh ) ) {
-            $wp_customize->selective_refresh->add_partial( 'saykoai_active_single_post_layout', array(
-                'selector' => '.single-post',
-                'render_callback' => function() {
-                    ob_start();
-                    // You can add your single post render callback here
-                    return ob_get_clean();
-                },
-            ) );
-        }
     }
 
     private function register_single_post_settings( WP_Customize_Manager $wp_customize ) {
@@ -60,58 +48,6 @@ class SaykoAI_Single_Post_Customizer {
         // ===========================================
         // GENERAL TAB
         // ===========================================
-
-        // Single Post Builder Button
-        $wp_customize->add_setting('single_post_builder_button', array(
-            'sanitize_callback' => '__return_empty_string',
-        ));
-
-        $wp_customize->add_control('single_post_builder_button', array(
-            'section' => 'saykoai_single_post_section',
-            'label'   => __('Single Post Builder', 'saykoai'),
-            'description' => sprintf(
-                /* translators: %s: URL to edit single post layouts */
-                __( 'Design your single post layout using Gutenberg blocks. %s', 'saykoai' ),
-                '<br><a href="' . esc_url( admin_url('edit.php?post_type=saykoai_template') ) . '" class="flex justify-center items-center bg-saykoai-green hover:bg-saykoai-green text-gray-50 dark:text-saykoai-dark-gray-2 font-medium px-4 py-2 w-full !not-italic mt-3" target="_top">' . esc_html__('Open Single Post Builder', 'saykoai') . '</a>'
-            ),
-            'type'    => 'hidden',
-        ));
-
-        // Active Single Post Layout
-        $wp_customize->add_setting( 'saykoai_active_single_post_layout', array(
-            'default'           => '',
-            'transport'         => 'postMessage',
-            'sanitize_callback' => array('Saykoai_Select_Box_Control', 'sanitize_select_box'),
-        ) );
-
-        $choices = array( '' => __( '— Default —', 'saykoai' ) );
-        $layouts = get_posts( array(
-            'post_type'      => 'saykoai_template',
-            'posts_per_page' => -1,
-            'post_status'    => array( 'publish', 'draft' ),
-            'meta_key'       => 'saykoai_template_driver_type',
-            'meta_value'     => 'single_post',
-        ) );
-        if ( ! is_wp_error( $layouts ) ) {
-            foreach ( $layouts as $layout ) {
-                // Skip null or invalid layout objects
-                if ( ! $layout || ! is_object( $layout ) || ! isset( $layout->ID ) ) {
-                    continue;
-                }
-                $choices[ (string) $layout->ID ] = $layout->post_title . ( 'publish' === $layout->post_status ? '' : ' (' . ucfirst( $layout->post_status ) . ')' );
-            }
-        }
-
-        $wp_customize->add_control(new Saykoai_Select_Box_Control(
-            $wp_customize,
-            'saykoai_active_single_post_layout',
-            array(
-                'label'       => __( 'Active Single Post Layout', 'saykoai' ),
-                'description' => __( 'Choose which single post layout to use. Falls back to the default layout if none selected.', 'saykoai' ),
-                'section'     => 'saykoai_single_post_section',
-                'choices'     => $choices,
-            )
-        ));
 
         // Post Title Display Toggle
         $wp_customize->add_setting('single_post_show_title', array(
@@ -276,8 +212,6 @@ class SaykoAI_Single_Post_Customizer {
         ));
 
         // Add tab classes to organize controls
-        Saykoai_React_Tabs_Control::add_control_to_tab('single_post_builder_button', 'general');
-        Saykoai_React_Tabs_Control::add_control_to_tab('saykoai_active_single_post_layout', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('single_post_show_title', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('single_post_show_excerpt', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('single_post_comments_enabled', 'general');

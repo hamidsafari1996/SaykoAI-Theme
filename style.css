@@ -5,17 +5,108 @@ Author: Hamid Safari
 Description: SaykoAI is a modern and highly customizable WordPress theme built for AI Chat, LLM Platforms, and SaaS websites.
 Version: 1.0.1
 Requires at least: 6.0
-Tested up to: 6.6
+Tested up to: 7.1
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: saykoai
-Tags: blog, block-patterns, wide-blocks, block-styles, grid-layout, one-column, two-columns, three-columns, four-columns, right-sidebar, left-sidebar, custom-colors, custom-logo, custom-menu, featured-images, footer-widgets, full-width-template, theme-options, threaded-comments
+Tags: blog, block-patterns, wide-blocks, block-styles, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, right-sidebar, footer-widgets, custom-colors, custom-logo, custom-menu, featured-images, theme-options, threaded-comments
 
 Copyright (C) 2026 Hamid Safari
 SaykoAI is distributed under the terms of the GNU General Public License v2 or later.
 */
 
-/* ===============================================================
-   Default WordPress CSS classes (required for Theme Check)
-   ============================================================== */
+/* WordPress alignment and required classes. Additional design CSS is in assets/css/customizer-front.scss. */
+
+.alignleft {
+	float: left;
+	margin-right: 1.5em;
+	margin-bottom: 1em;
+}
+
+.alignright {
+	float: right;
+	margin-left: 1.5em;
+	margin-bottom: 1em;
+}
+
+.aligncenter {
+	display: block;
+	clear: both;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.alignwide,
+.alignfull {
+	max-width: 100%;
+}
+
+.wp-caption {
+	max-width: 100%;
+	margin-bottom: 1.5em;
+}
+
+.wp-caption img[class*="wp-image-"] {
+	display: block;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.wp-caption-text,
+.gallery-caption {
+	margin: 0.5em 0 0;
+	font-size: 0.9em;
+}
+
+.sticky,
+.bypostauthor {
+	display: inherit;
+}
+
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	word-wrap: normal !important;
+	border: 0;
+}
+
+.screen-reader-text:focus {
+	top: 5px;
+	left: 5px;
+	z-index: 100000;
+	display: block;
+	width: auto;
+	height: auto;
+	padding: 15px 23px 14px;
+	clip: auto !important;
+	clip-path: none;
+	font-size: 0.875rem;
+	font-weight: 700;
+	line-height: normal;
+	text-decoration: none;
+	background-color: #f1f1f1;
+	color: #2171b1;
+	box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
+}
+
+.widget-area .widget,
+.footer-widgets .widget {
+	margin-bottom: 1.5rem;
+}
+
+.widget-title {
+	margin-bottom: 0.75rem;
+}
+
+.footer-widgets {
+	display: grid;
+	gap: 1.5rem;
+	margin-bottom: 1.5rem;
+}

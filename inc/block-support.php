@@ -23,18 +23,6 @@ add_action( 'after_setup_theme', function() {
     add_editor_style( 'inc/build/css/customizer-styles.css' );
     add_editor_style( 'inc/build/css/editor-template-settings-styles.css' );
 
-    // Register block patterns (you can add your own later)
-    if ( function_exists( 'register_block_pattern' ) ) {
-        register_block_pattern(
-            'saykoai/sample-pattern',
-            [
-                'title'       => __( 'Sample Pattern', 'saykoai' ),
-                'description' => __( 'A sample block pattern for SaykoAI theme.', 'saykoai' ),
-                'content'     => "<!-- wp:paragraph --><p>Sample content here</p><!-- /wp:paragraph -->",
-            ]
-        );
-    }
-
     // Register block styles (example for core/paragraph)
     if ( function_exists( 'register_block_style' ) ) {
         register_block_style(
@@ -47,13 +35,13 @@ add_action( 'after_setup_theme', function() {
     }
 });
 
-// Template Settings sidebar (post/page/saykoai_template)
+// Template Settings sidebar (post/page)
 add_action( 'enqueue_block_editor_assets', function() {
     $screen = get_current_screen();
     if ( ! $screen || ! $screen->is_block_editor() ) {
         return;
     }
-    $allowed = array( 'saykoai_template', 'post', 'page' );
+    $allowed = array( 'post', 'page' );
     if ( ! in_array( $screen->post_type, $allowed, true ) ) {
         return;
     }

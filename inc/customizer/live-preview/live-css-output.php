@@ -35,7 +35,7 @@ function saykoai_output_dynamic_css() {
     $css = apply_filters( 'saykoai_dynamic_css', $css );
 
     if ( ! empty( $css ) ) {
-        $css = wp_strip_all_tags( $css );
+        $css = function_exists( 'saykoai_finalize_dynamic_css' ) ? saykoai_finalize_dynamic_css( $css ) : wp_strip_all_tags( $css );
         wp_enqueue_style( 'saykoai-dynamic-css' );
         wp_add_inline_style( 'saykoai-dynamic-css', $css );
     }

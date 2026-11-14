@@ -25,6 +25,11 @@ function saykoai_inject_editor_variables( $settings, $editor_context ) {
     }
 
     $dynamic_css = saykoai_generate_css_variables(); // This returns :root { ... } with all variables
+    if ( function_exists( 'saykoai_finalize_dynamic_css' ) ) {
+        $dynamic_css = saykoai_finalize_dynamic_css( $dynamic_css );
+    } else {
+        $dynamic_css = wp_strip_all_tags( $dynamic_css );
+    }
 
     if ( empty( $dynamic_css ) ) {
         return $settings;

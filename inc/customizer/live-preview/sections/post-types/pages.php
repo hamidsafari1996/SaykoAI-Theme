@@ -17,18 +17,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 function saykoai_dynamic_css_pages() {
 	$css = '';
 
-	$pages_layout_raw  = get_theme_mod( 'pages_layout', json_encode( array( 'selected' => 'wide' ) ) );
+	$pages_layout_raw  = saykoai_theme_mod( 'pages_layout', json_encode( array( 'selected' => 'wide' ) ) );
 	$pages_layout_data = is_string( $pages_layout_raw ) ? json_decode( $pages_layout_raw, true ) : $pages_layout_raw;
 	$pages_layout      = isset( $pages_layout_data['selected'] ) ? $pages_layout_data['selected'] : 'wide';
 	$css .= " --theme-customizer-pages-layout: {$pages_layout};";
 
-	$pages_title_color        = get_theme_mod( 'pages_title_color', '#1f2937' );
-	$pages_background_color   = get_theme_mod( 'pages_background_color', '#ffffff' );
+	$pages_title_color        = saykoai_theme_mod( 'pages_title_color', '#1f2937' );
+	$pages_background_color   = saykoai_theme_mod( 'pages_background_color', '#ffffff' );
 	$css .= " --theme-customizer-pages-title-color: {$pages_title_color};";
 	$css .= " --theme-customizer-pages-background-color: {$pages_background_color};";
 
 	// Content spacing
-	$pages_content_spacing = get_theme_mod( 'pages_content_spacing', json_encode( array(
+	$pages_content_spacing = saykoai_theme_mod( 'pages_content_spacing', json_encode( array(
 		'desktop'        => array( 'top' => 40, 'right' => 0, 'bottom' => 40, 'left' => 0, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 30, 'right' => 0, 'bottom' => 30, 'left' => 0, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 20, 'right' => 0, 'bottom' => 20, 'left' => 0, 'unit' => 'px' ),
@@ -61,7 +61,7 @@ function saykoai_dynamic_css_pages() {
 	}
 
 	// Border radius
-	$pages_border_radius = get_theme_mod( 'pages_border_radius', json_encode( array(
+	$pages_border_radius = saykoai_theme_mod( 'pages_border_radius', json_encode( array(
 		'desktop'        => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px' ),

@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function saykoai_dynamic_css_pagination() {
 	$css = '';
 
-	$pagination_gap = get_theme_mod( 'pagination_gap', 2 );
+	$pagination_gap = saykoai_theme_mod( 'pagination_gap', 2 );
 	if ( is_numeric( $pagination_gap ) ) {
 		$css .= ' --theme-customizer-pagination-gap: ' . floatval( $pagination_gap ) . 'rem;';
 	}
@@ -33,7 +33,7 @@ function saykoai_dynamic_css_pagination() {
 	};
 
 	// Pagination Padding
-	$pagination_padding = get_theme_mod( 'pagination_padding', json_encode( array(
+	$pagination_padding = saykoai_theme_mod( 'pagination_padding', json_encode( array(
 		'desktop'        => array( 'top' => 40, 'right' => 40, 'bottom' => 40, 'left' => 40, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 20, 'right' => 20, 'bottom' => 20, 'left' => 20, 'unit' => 'px' ),
@@ -65,7 +65,7 @@ function saykoai_dynamic_css_pagination() {
 	}
 
 	// Pagination Margin
-	$pagination_margin = get_theme_mod( 'pagination_margin', json_encode( array(
+	$pagination_margin = saykoai_theme_mod( 'pagination_margin', json_encode( array(
 		'desktop'        => array( 'top' => 40, 'right' => 40, 'bottom' => 40, 'left' => 40, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 30, 'right' => 30, 'bottom' => 30, 'left' => 30, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 20, 'right' => 20, 'bottom' => 20, 'left' => 20, 'unit' => 'px' ),
@@ -96,24 +96,24 @@ function saykoai_dynamic_css_pagination() {
 		$css .= ' --theme-customizer-pagination-margin-mobile: 0;';
 	}
 
-	$current_radius = get_theme_mod( 'pagination_current_border_radius', 5 );
+	$current_radius = saykoai_theme_mod( 'pagination_current_border_radius', 5 );
 	if ( is_numeric( $current_radius ) ) {
 		$css .= ' --theme-customizer-pagination-current-border-radius: ' . floatval( $current_radius ) . 'px;';
 	}
 
-	$next_previous_radius = get_theme_mod( 'pagination_next_previous_border_radius', 20 );
+	$next_previous_radius = saykoai_theme_mod( 'pagination_next_previous_border_radius', 20 );
 	if ( is_numeric( $next_previous_radius ) ) {
 		$css .= ' --theme-customizer-pagination-next-previous-border-radius: ' . floatval( $next_previous_radius ) . 'px;';
 	}
 
-	$css .= ' --theme-customizer-pagination-page-numbers-color: ' . get_theme_mod( 'pagination_page_n_numbers_color', '#333333' ) . ';';
-	$css .= ' --theme-customizer-pagination-page-numbers-hover-color: ' . get_theme_mod( 'pagination_page_numbers_hover_color', '#0073aa' ) . ';';
-	$css .= ' --theme-customizer-pagination-page-numbers-active-color: ' . get_theme_mod( 'pagination_page_numbers_active_color', '#005177' ) . ';';
-	$css .= ' --theme-customizer-pagination-current-bg-color: ' . get_theme_mod( 'pagination_current_bg_color', '#0d0606' ) . ';';
-	$css .= ' --theme-customizer-pagination-current-text-color: ' . get_theme_mod( 'pagination_current_text_color', '#ffffff' ) . ';';
-	$css .= ' --theme-customizer-pagination-next-previous-bg-color: ' . get_theme_mod( 'pagination_next_previous_bg_color', '#f0f0f0' ) . ';';
-	$css .= ' --theme-customizer-pagination-next-previous-hover-bg-color: ' . get_theme_mod( 'pagination_next_previous_hover_bg_color', '#e0e0e0' ) . ';';
-	$css .= ' --theme-customizer-pagination-next-previous-active-bg-color: ' . get_theme_mod( 'pagination_next_previous_active_bg_color', '#d0d0d0' ) . ';';
+	$css .= ' --theme-customizer-pagination-page-numbers-color: ' . saykoai_theme_mod( 'pagination_page_n_numbers_color', '#333333' ) . ';';
+	$css .= ' --theme-customizer-pagination-page-numbers-hover-color: ' . saykoai_theme_mod( 'pagination_page_numbers_hover_color', '#0073aa' ) . ';';
+	$css .= ' --theme-customizer-pagination-page-numbers-active-color: ' . saykoai_theme_mod( 'pagination_page_numbers_active_color', '#005177' ) . ';';
+	$css .= ' --theme-customizer-pagination-current-bg-color: ' . saykoai_theme_mod( 'pagination_current_bg_color', '#0d0606' ) . ';';
+	$css .= ' --theme-customizer-pagination-current-text-color: ' . saykoai_theme_mod( 'pagination_current_text_color', '#ffffff' ) . ';';
+	$css .= ' --theme-customizer-pagination-next-previous-bg-color: ' . saykoai_theme_mod( 'pagination_next_previous_bg_color', '#f0f0f0' ) . ';';
+	$css .= ' --theme-customizer-pagination-next-previous-hover-bg-color: ' . saykoai_theme_mod( 'pagination_next_previous_hover_bg_color', '#e0e0e0' ) . ';';
+	$css .= ' --theme-customizer-pagination-next-previous-active-bg-color: ' . saykoai_theme_mod( 'pagination_next_previous_active_bg_color', '#d0d0d0' ) . ';';
 
 	return $css;
 }

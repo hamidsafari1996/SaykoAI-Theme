@@ -18,28 +18,28 @@ function saykoai_dynamic_css_categories() {
 	$css = '';
 
 	$layout_default         = function_exists( 'saykoai_get_archive_layout_default_json' ) ? saykoai_get_archive_layout_default_json() : wp_json_encode( array( 'selected' => 'grid' ) );
-	$categories_layout_raw  = get_theme_mod( 'categories_layout', $layout_default );
+	$categories_layout_raw  = saykoai_theme_mod( 'categories_layout', $layout_default );
 	$categories_layout_data = is_string( $categories_layout_raw ) ? json_decode( $categories_layout_raw, true ) : $categories_layout_raw;
 	$categories_layout      = isset( $categories_layout_data['selected'] ) ? $categories_layout_data['selected'] : 'grid';
 	$css .= " --theme-customizer-categories-layout: {$categories_layout};";
 
 	$card_design_default    = function_exists( 'saykoai_get_archive_card_design_default' ) ? saykoai_get_archive_card_design_default() : 'standard';
-	$categories_card_design = get_theme_mod( 'categories_card_design', $card_design_default );
+	$categories_card_design = saykoai_theme_mod( 'categories_card_design', $card_design_default );
 	if ( ! in_array( $categories_card_design, array( 'standard', 'editorial' ), true ) ) {
 		$categories_card_design = $card_design_default;
 	}
 	$css .= " --theme-customizer-categories-card-design: {$categories_card_design};";
 
 	$show_title_default    = function_exists( 'saykoai_get_archive_show_title_default' ) ? saykoai_get_archive_show_title_default() : false;
-	$categories_show_title = get_theme_mod( 'categories_show_title', $show_title_default ) ? '1' : '0';
+	$categories_show_title = saykoai_theme_mod( 'categories_show_title', $show_title_default ) ? '1' : '0';
 	$css .= " --theme-customizer-categories-show-title: {$categories_show_title};";
 
-	$categories_show_image      = get_theme_mod( 'categories_show_image', true ) ? '1' : '0';
-	$categories_show_post_title = get_theme_mod( 'categories_show_post_title', true ) ? '1' : '0';
-	$categories_show_excerpt    = get_theme_mod( 'categories_show_excerpt', true ) ? '1' : '0';
-	$categories_show_date       = get_theme_mod( 'categories_show_date', true ) ? '1' : '0';
-	$categories_show_read_more  = get_theme_mod( 'categories_show_read_more', true ) ? '1' : '0';
-	$categories_show_reading_time  = get_theme_mod( 'categories_show_reading_time', true ) ? '1' : '0';
+	$categories_show_image      = saykoai_theme_mod( 'categories_show_image', true ) ? '1' : '0';
+	$categories_show_post_title = saykoai_theme_mod( 'categories_show_post_title', true ) ? '1' : '0';
+	$categories_show_excerpt    = saykoai_theme_mod( 'categories_show_excerpt', true ) ? '1' : '0';
+	$categories_show_date       = saykoai_theme_mod( 'categories_show_date', true ) ? '1' : '0';
+	$categories_show_read_more  = saykoai_theme_mod( 'categories_show_read_more', true ) ? '1' : '0';
+	$categories_show_reading_time  = saykoai_theme_mod( 'categories_show_reading_time', true ) ? '1' : '0';
 
 	$css .= " --theme-customizer-categories-show-image: {$categories_show_image};";
 	$css .= " --theme-customizer-categories-show-post-title: {$categories_show_post_title};";
@@ -48,17 +48,17 @@ function saykoai_dynamic_css_categories() {
 	$css .= " --theme-customizer-categories-show-read-more: {$categories_show_read_more};";
 	$css .= " --theme-customizer-categories-show-reading-time: {$categories_show_reading_time};";
 
-	$categories_page_title_color = get_theme_mod( 'categories_page_title_color', '#1f2937' );
+	$categories_page_title_color = saykoai_theme_mod( 'categories_page_title_color', '#1f2937' );
 	$css .= " --theme-customizer-categories-page-title-color: {$categories_page_title_color};";
 
-	$categories_card_bg_color = get_theme_mod( 'categories_card_bg_color', '#ffffff' );
+	$categories_card_bg_color = saykoai_theme_mod( 'categories_card_bg_color', '#ffffff' );
 	$css .= " --theme-customizer-categories-card-bg-color: {$categories_card_bg_color};";
 
 	$posts_per_page_default    = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 6;
-	$categories_posts_per_page = get_theme_mod( 'categories_posts_per_page', $posts_per_page_default );
+	$categories_posts_per_page = saykoai_theme_mod( 'categories_posts_per_page', $posts_per_page_default );
 	$css .= " --theme-customizer-categories-posts-per-page: {$categories_posts_per_page};";
 
-	$categories_post_title_link_typography = get_theme_mod( 'categories_post_title_link_typography', '' );
+	$categories_post_title_link_typography = saykoai_theme_mod( 'categories_post_title_link_typography', '' );
 	if ( $categories_post_title_link_typography ) {
 		$data = is_array( $categories_post_title_link_typography ) ? $categories_post_title_link_typography : json_decode( $categories_post_title_link_typography, true );
 		if ( $data && is_array( $data ) ) {
@@ -116,7 +116,7 @@ function saykoai_dynamic_css_categories() {
 	}
 
 	// Card border radius
-	$categories_card_border_radius = get_theme_mod( 'categories_card_border_radius', json_encode( array(
+	$categories_card_border_radius = saykoai_theme_mod( 'categories_card_border_radius', json_encode( array(
 		'desktop'        => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px' ),
@@ -148,7 +148,7 @@ function saykoai_dynamic_css_categories() {
 	}
 
 	// Image border radius
-	$categories_image_border_radius = get_theme_mod( 'categories_image_border_radius', json_encode( array(
+	$categories_image_border_radius = saykoai_theme_mod( 'categories_image_border_radius', json_encode( array(
 		'desktop'        => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
@@ -179,11 +179,11 @@ function saykoai_dynamic_css_categories() {
 		$css .= ' --theme-customizer-categories-image-border-radius-mobile: 4px;';
 	}
 
-	$categories_border_style = get_theme_mod( 'categories_border_style', 'none' );
+	$categories_border_style = saykoai_theme_mod( 'categories_border_style', 'none' );
 	$css .= " --theme-customizer-categories-border-style: {$categories_border_style};";
 
 	// Border width
-	$categories_border_width = get_theme_mod( 'categories_border_width', json_encode( array(
+	$categories_border_width = saykoai_theme_mod( 'categories_border_width', json_encode( array(
 		'desktop'        => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px' ),
@@ -223,11 +223,11 @@ function saykoai_dynamic_css_categories() {
 		$css .= ' --theme-customizer-categories-border-width-mobile: 1px;';
 	}
 
-	$categories_border_color = get_theme_mod( 'categories_border_color', '#e5e7eb' );
+	$categories_border_color = saykoai_theme_mod( 'categories_border_color', '#e5e7eb' );
 	$css .= " --theme-customizer-categories-border-color: {$categories_border_color};";
 
 	$add_responsive_spacing_vars = static function( $setting_id, $variable_name, $defaults ) use ( &$css ) {
-		$value = get_theme_mod( $setting_id, wp_json_encode( array(
+		$value = saykoai_theme_mod( $setting_id, wp_json_encode( array(
 			'desktop'        => $defaults['desktop'],
 			'tablet'         => $defaults['tablet'],
 			'mobile'         => $defaults['mobile'],
@@ -252,24 +252,24 @@ function saykoai_dynamic_css_categories() {
 		}
 	};
 
-	$categories_title_color        = get_theme_mod( 'categories_title_color', '#1f2937' );
-	$categories_title_hover_color  = get_theme_mod( 'categories_title_hover_color', '#2563eb' );
+	$categories_title_color        = saykoai_theme_mod( 'categories_title_color', '#1f2937' );
+	$categories_title_hover_color  = saykoai_theme_mod( 'categories_title_hover_color', '#2563eb' );
 	$post_category_defaults = function_exists( 'saykoai_get_post_category_defaults' ) ? saykoai_get_post_category_defaults() : array(
 		'color'          => '#9ca3af',
 		'hover_color'    => '#9ca3af',
 		'bg_color'       => 'rgba(0, 0, 0, 0)',
 		'bg_hover_color' => 'rgba(0, 0, 0, 0)',
 	);
-	$categories_post_category_color          = get_theme_mod( 'categories_post_category_color', $post_category_defaults['color'] );
-	$categories_post_category_hover_color      = get_theme_mod( 'categories_post_category_hover_color', $post_category_defaults['hover_color'] );
-	$categories_post_category_bg_color         = get_theme_mod( 'categories_post_category_bg_color', $post_category_defaults['bg_color'] );
-	$categories_post_category_bg_hover_color   = get_theme_mod( 'categories_post_category_bg_hover_color', $post_category_defaults['bg_hover_color'] );
-	$categories_post_category_border_style = get_theme_mod( 'categories_post_category_border_style', 'none' );
-	$categories_post_category_border_color = get_theme_mod( 'categories_post_category_border_color', 'rgba(0, 0, 0, 0)' );
-	$categories_post_category_border_hover_color = get_theme_mod( 'categories_post_category_border_hover_color', 'rgba(0, 0, 0, 0)' );
-	$categories_description_color  = get_theme_mod( 'categories_description_color', '#6b7280' );
-	$categories_date_color         = get_theme_mod( 'categories_date_color', '#9ca3af' );
-	$categories_reading_time_color = get_theme_mod( 'categories_reading_time_color', '#9ca3af' );
+	$categories_post_category_color          = saykoai_theme_mod( 'categories_post_category_color', $post_category_defaults['color'] );
+	$categories_post_category_hover_color      = saykoai_theme_mod( 'categories_post_category_hover_color', $post_category_defaults['hover_color'] );
+	$categories_post_category_bg_color         = saykoai_theme_mod( 'categories_post_category_bg_color', $post_category_defaults['bg_color'] );
+	$categories_post_category_bg_hover_color   = saykoai_theme_mod( 'categories_post_category_bg_hover_color', $post_category_defaults['bg_hover_color'] );
+	$categories_post_category_border_style = saykoai_theme_mod( 'categories_post_category_border_style', 'none' );
+	$categories_post_category_border_color = saykoai_theme_mod( 'categories_post_category_border_color', 'rgba(0, 0, 0, 0)' );
+	$categories_post_category_border_hover_color = saykoai_theme_mod( 'categories_post_category_border_hover_color', 'rgba(0, 0, 0, 0)' );
+	$categories_description_color  = saykoai_theme_mod( 'categories_description_color', '#6b7280' );
+	$categories_date_color         = saykoai_theme_mod( 'categories_date_color', '#9ca3af' );
+	$categories_reading_time_color = saykoai_theme_mod( 'categories_reading_time_color', '#9ca3af' );
 	$css .= " --theme-customizer-categories-title-color: {$categories_title_color};";
 	$css .= " --theme-customizer-categories-title-hover-color: {$categories_title_hover_color};";
 	$css .= " --theme-customizer-categories-post-category-color: {$categories_post_category_color};";
@@ -310,14 +310,14 @@ function saykoai_dynamic_css_categories() {
 		'border_color'       => '#66c71c',
 		'border_hover_color' => '#52a816',
 	);
-	$read_more_bg_color         = get_theme_mod( 'categories_read_more_bg_color', $read_more_defaults['bg_color'] );
-	$read_more_bg_hover_color   = get_theme_mod( 'categories_read_more_bg_hover_color', $read_more_defaults['bg_hover_color'] );
-	$read_more_text_color       = get_theme_mod( 'categories_read_more_text_color', '#ffffff' );
-	$read_more_text_hover_color = get_theme_mod( 'categories_read_more_text_hover_color', '#ffffff' );
-	$read_more_border_style     = get_theme_mod( 'categories_read_more_border_style', 'solid' );
-	$read_more_border_width     = get_theme_mod( 'categories_read_more_border_width', 1 );
-	$read_more_border_color     = get_theme_mod( 'categories_read_more_border_color', $read_more_defaults['border_color'] );
-	$read_more_border_hover     = get_theme_mod( 'categories_read_more_border_hover_color', $read_more_defaults['border_hover_color'] );
+	$read_more_bg_color         = saykoai_theme_mod( 'categories_read_more_bg_color', $read_more_defaults['bg_color'] );
+	$read_more_bg_hover_color   = saykoai_theme_mod( 'categories_read_more_bg_hover_color', $read_more_defaults['bg_hover_color'] );
+	$read_more_text_color       = saykoai_theme_mod( 'categories_read_more_text_color', '#ffffff' );
+	$read_more_text_hover_color = saykoai_theme_mod( 'categories_read_more_text_hover_color', '#ffffff' );
+	$read_more_border_style     = saykoai_theme_mod( 'categories_read_more_border_style', 'solid' );
+	$read_more_border_width     = saykoai_theme_mod( 'categories_read_more_border_width', 1 );
+	$read_more_border_color     = saykoai_theme_mod( 'categories_read_more_border_color', $read_more_defaults['border_color'] );
+	$read_more_border_hover     = saykoai_theme_mod( 'categories_read_more_border_hover_color', $read_more_defaults['border_hover_color'] );
 
 	$css .= " --theme-customizer-categories-read-more-bg-color: {$read_more_bg_color};";
 	$css .= " --theme-customizer-categories-read-more-bg-hover-color: {$read_more_bg_hover_color};";
@@ -329,7 +329,7 @@ function saykoai_dynamic_css_categories() {
 	$css .= " --theme-customizer-categories-read-more-border-hover-color: {$read_more_border_hover};";
 
 	// Read more border radius
-	$read_more_border_radius = get_theme_mod( 'categories_read_more_border_radius', json_encode( array(
+	$read_more_border_radius = saykoai_theme_mod( 'categories_read_more_border_radius', json_encode( array(
 		'desktop'        => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
@@ -357,8 +357,8 @@ function saykoai_dynamic_css_categories() {
 	saykoai_dynamic_css_append_archive_card_spacing( $css, 'categories_card_spacing', 'categories-post-card' );
 
 	$card_gap_default      = function_exists( 'saykoai_get_archive_card_gap_default' ) ? (int) saykoai_get_archive_card_gap_default() : 25;
-	$categories_row_gap    = (int) get_theme_mod( 'categories_row_gap', $card_gap_default );
-	$categories_column_gap = (int) get_theme_mod( 'categories_column_gap', $card_gap_default );
+	$categories_row_gap    = (int) saykoai_theme_mod( 'categories_row_gap', $card_gap_default );
+	$categories_column_gap = (int) saykoai_theme_mod( 'categories_column_gap', $card_gap_default );
 	$css                  .= " --theme-customizer-categories-row-gap: {$categories_row_gap}px;";
 	$css                  .= " --theme-customizer-categories-column-gap: {$categories_column_gap}px;";
 

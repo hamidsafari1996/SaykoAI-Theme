@@ -17,13 +17,20 @@ function saykoai_enqueue_customizer_variables() {
 add_action( 'wp_enqueue_scripts', 'saykoai_enqueue_customizer_variables', 5 );
 
 function saykoai_scripts() {
+	wp_enqueue_style(
+		'saykoai-style',
+		get_stylesheet_uri(),
+		array(),
+		SAYKOAI_VERSION
+	);
+
 	// Core block styles (alignments, embeds, block layout) on the frontend.
 	wp_enqueue_style( 'wp-block-library' );
 
 	wp_enqueue_style(
 		'saykoai-customizer',
 		get_theme_file_uri( '/inc/build/css/customizer-front.css' ),
-		array( 'wp-block-library', 'saykoai-dynamic-css', 'saykoai-customizer-variables' ),
+		array( 'saykoai-style', 'wp-block-library', 'saykoai-dynamic-css', 'saykoai-customizer-variables' ),
 		SAYKOAI_VERSION
 	);
 
@@ -39,14 +46,6 @@ function saykoai_scripts() {
 		'saykoai-main',
 		get_theme_file_uri( '/assets/js/main.js' ),
 		array( 'jquery' ),
-		SAYKOAI_VERSION,
-		true
-	);
-
-	wp_enqueue_script(
-		'saykoai-cursor',
-		get_theme_file_uri( '/inc/build/js/cursor.js' ),
-		array(),
 		SAYKOAI_VERSION,
 		true
 	);

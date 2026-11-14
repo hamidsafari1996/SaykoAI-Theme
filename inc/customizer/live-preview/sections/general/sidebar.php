@@ -18,21 +18,21 @@ function saykoai_dynamic_css_sidebar() {
 	$css = '';
 
 	// Sidebar Background Color
-	$sidebar_bg_color = get_theme_mod( 'sidebar_bg_color', '#f8f9fa' );
+	$sidebar_bg_color = saykoai_theme_mod( 'sidebar_bg_color', '#f8f9fa' );
 	$css .= " --theme-customizer-sidebar-bg-color: {$sidebar_bg_color};";
 
 	// Sidebar Position
-	$sidebar_position_raw  = get_theme_mod( 'sidebar_position', json_encode( array( 'selected' => 'right' ) ) );
+	$sidebar_position_raw  = saykoai_theme_mod( 'sidebar_position', json_encode( array( 'selected' => 'right' ) ) );
 	$sidebar_position_data = is_string( $sidebar_position_raw ) ? json_decode( $sidebar_position_raw, true ) : $sidebar_position_raw;
 	$sidebar_position      = isset( $sidebar_position_data['selected'] ) ? $sidebar_position_data['selected'] : 'right';
 	$css .= " --theme-customizer-sidebar-position: {$sidebar_position};";
 
 	// Sidebar Sticky Enabled
-	$sidebar_sticky_enabled = get_theme_mod( 'sidebar_sticky_enabled', false );
+	$sidebar_sticky_enabled = saykoai_theme_mod( 'sidebar_sticky_enabled', false );
 	$css .= ' --theme-customizer-sidebar-sticky-enabled: ' . ( $sidebar_sticky_enabled ? '1' : '0' ) . ';';
 
 	// Sidebar Visibility (Responsive)
-	$sidebar_visibility = get_theme_mod( 'sidebar_visibility', array(
+	$sidebar_visibility = saykoai_theme_mod( 'sidebar_visibility', array(
 		'desktop'        => 'visible',
 		'tablet'         => 'visible',
 		'mobile'         => 'visible',
@@ -56,13 +56,13 @@ function saykoai_dynamic_css_sidebar() {
 	}
 
 	// Mobile Sidebar Position
-	$sidebar_mobile_position_raw  = get_theme_mod( 'sidebar_mobile_position', json_encode( array( 'selected' => 'top' ) ) );
+	$sidebar_mobile_position_raw  = saykoai_theme_mod( 'sidebar_mobile_position', json_encode( array( 'selected' => 'top' ) ) );
 	$sidebar_mobile_position_data = is_string( $sidebar_mobile_position_raw ) ? json_decode( $sidebar_mobile_position_raw, true ) : $sidebar_mobile_position_raw;
 	$sidebar_mobile_position      = isset( $sidebar_mobile_position_data['selected'] ) ? $sidebar_mobile_position_data['selected'] : 'top';
 	$css .= " --theme-customizer-sidebar-mobile-position: {$sidebar_mobile_position};";
 
 	// Sticky Top Offset (Responsive)
-	$sidebar_sticky_offset = get_theme_mod( 'sidebar_sticky_offset', '' );
+	$sidebar_sticky_offset = saykoai_theme_mod( 'sidebar_sticky_offset', '' );
 	if ( $sidebar_sticky_offset ) {
 		$data = is_array( $sidebar_sticky_offset ) ? $sidebar_sticky_offset : json_decode( $sidebar_sticky_offset, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {
@@ -87,19 +87,19 @@ function saykoai_dynamic_css_sidebar() {
 	}
 
 	// Border Type
-	$sidebar_border_type = get_theme_mod( 'sidebar_border_type', 'none' );
+	$sidebar_border_type = saykoai_theme_mod( 'sidebar_border_type', 'none' );
 	$css .= " --theme-customizer-sidebar-border-type: {$sidebar_border_type};";
 
 	// Border Size
-	$sidebar_border_size = get_theme_mod( 'sidebar_border_size', 1 );
+	$sidebar_border_size = saykoai_theme_mod( 'sidebar_border_size', 1 );
 	$css .= " --theme-customizer-sidebar-border-size: {$sidebar_border_size}px;";
 
 	// Border Color
-	$sidebar_border_color = get_theme_mod( 'sidebar_border_color', '#e1e5e9' );
+	$sidebar_border_color = saykoai_theme_mod( 'sidebar_border_color', '#e1e5e9' );
 	$css .= " --theme-customizer-sidebar-border-color: {$sidebar_border_color};";
 
 	// Border Radius (Responsive Spacing)
-	$sidebar_border_radius = get_theme_mod( 'sidebar_border_radius', '' );
+	$sidebar_border_radius = saykoai_theme_mod( 'sidebar_border_radius', '' );
 	if ( $sidebar_border_radius ) {
 		$data = is_array( $sidebar_border_radius ) ? $sidebar_border_radius : json_decode( $sidebar_border_radius, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {

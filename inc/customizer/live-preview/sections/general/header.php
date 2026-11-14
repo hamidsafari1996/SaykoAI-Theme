@@ -18,26 +18,26 @@ function saykoai_dynamic_css_header() {
 	$css = '';
 
 	// Header Background Colors
-	$header_bg_color = get_theme_mod( 'header_bg_color', '#ffffff' );
+	$header_bg_color = saykoai_theme_mod( 'header_bg_color', '#ffffff' );
 	$css .= " --theme-customizer-header-bg-color: {$header_bg_color};";
 
-	$header_sticky_bg_color = get_theme_mod( 'header_sticky_bg_color', '#ffffff' );
+	$header_sticky_bg_color = saykoai_theme_mod( 'header_sticky_bg_color', '#ffffff' );
 	$css .= " --theme-customizer-header-sticky-bg-color: {$header_sticky_bg_color};";
 
 	// Header Sticky Enabled
-	$header_sticky_enabled = get_theme_mod( 'header_sticky_enabled', false );
+	$header_sticky_enabled = saykoai_theme_mod( 'header_sticky_enabled', false );
 	$css .= ' --theme-customizer-header-sticky-enabled: ' . ( $header_sticky_enabled ? '1' : '0' ) . ';';
 
 	// Header Effects
-	$header_effects = get_theme_mod( 'header_effects', 'default' );
+	$header_effects = saykoai_theme_mod( 'header_effects', 'default' );
 	$css .= " --theme-customizer-header-effects: {$header_effects};";
 
 	// Header Animation Speed
-	$header_animation_speed = get_theme_mod( 'header_animation_speed', 300 );
+	$header_animation_speed = saykoai_theme_mod( 'header_animation_speed', 300 );
 	$css .= " --theme-customizer-header-animation-speed: {$header_animation_speed}ms;";
 
 	// Header Offset (Responsive)
-	$header_offset = get_theme_mod( 'header_offset', '' );
+	$header_offset = saykoai_theme_mod( 'header_offset', '' );
 	if ( $header_offset ) {
 		$data = is_array( $header_offset ) ? $header_offset : json_decode( $header_offset, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {
@@ -62,7 +62,7 @@ function saykoai_dynamic_css_header() {
 	}
 
 	// Header Visibility (Responsive)
-	$header_visibility = get_theme_mod( 'header_visibility', '' );
+	$header_visibility = saykoai_theme_mod( 'header_visibility', '' );
 	if ( $header_visibility ) {
 		$data = is_array( $header_visibility ) ? $header_visibility : json_decode( $header_visibility, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {
@@ -80,7 +80,7 @@ function saykoai_dynamic_css_header() {
 		$css .= ' --theme-customizer-header-visibility-mobile: 1;';
 	}
 	// Header Border Style
-	$header_border_style = get_theme_mod( 'header_border_style', 'none' );
+	$header_border_style = saykoai_theme_mod( 'header_border_style', 'none' );
 	$css .= " --theme-customizer-header-border-style: {$header_border_style};";
 
 	// Header Border Width (responsive spacing JSON → shorthand lengths)
@@ -92,7 +92,7 @@ function saykoai_dynamic_css_header() {
 			'_is_responsive' => true,
 		)
 	);
-	$header_border_width = get_theme_mod( 'header_border_width', $header_border_width_default );
+	$header_border_width = saykoai_theme_mod( 'header_border_width', $header_border_width_default );
 
 	if ( $header_border_width ) {
 		$border_data = is_string( $header_border_width ) ? json_decode( $header_border_width, true ) : $header_border_width;
@@ -140,7 +140,7 @@ function saykoai_dynamic_css_header() {
 	}
 
 	// Header Border Color
-	$header_border_color = get_theme_mod( 'header_border_color', '#e5e7eb' );
+	$header_border_color = saykoai_theme_mod( 'header_border_color', '#e5e7eb' );
 	$css .= " --theme-customizer-header-border-color: {$header_border_color};";
 
 	return $css;

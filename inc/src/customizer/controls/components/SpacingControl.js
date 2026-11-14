@@ -507,58 +507,9 @@ const SpacingControl = ({
         }
     };
     
-    // Get the parsed initial value
+    // Get the parsed initial value from the Customizer setting (no AJAX write-back).
     const parsedInitialValue = parseValue(initialValue);
 
-    // Function to retrieve stored value from WordPress database
-    const retrieveStoredValue = () => {
-        if (!window.jQuery || !window.ajaxurl || !controlId) {
-            return;
-        }
-        const nonce = (window.saykoai_nonce && window.saykoai_nonce.nonce) || '';
-        if (!nonce) {
-            return;
-        }
-        window.jQuery.ajax({
-            url: window.ajaxurl,
-            type: 'POST',
-            data: {
-                action: 'saykoai_get_spacing_value',
-                control_id: controlId,
-                nonce: nonce
-            },
-            success: function(response) {
-                if (response.success && response.data) {
-                    try {
-                        let storedValue = response.data;
-                        if (typeof storedValue === 'string') {
-                            storedValue = JSON.parse(storedValue);
-                        }
-                        if (storedValue && typeof storedValue === 'object' && typeof storedValue.top !== 'undefined') {
-                            const validValue = {
-                                top: parseFloat(storedValue.top) || 0,
-                                right: parseFloat(storedValue.right) || 0,
-                                bottom: parseFloat(storedValue.bottom) || 0,
-                                left: parseFloat(storedValue.left) || 0,
-                                unit: storedValue.unit || 'px',
-                                linked: typeof storedValue.linked === 'boolean' ? storedValue.linked : true
-                            };
-                        }
-                    } catch (e) {
-                        // Error parsing retrieved value
-                    }
-                }
-            }
-        });
-    };
-    
-    // Retrieve stored value when component mounts
-    useEffect(() => {
-        if (controlId) {
-            retrieveStoredValue();
-        }
-    }, [controlId]);
-    
     // Update the hidden input value - completely rewritten for reliability
     const updateHiddenInput = (newSpacing) => {
         // Make sure we have a valid object
@@ -593,40 +544,10 @@ const SpacingControl = ({
             if (typeof wp !== 'undefined' && wp.customize) {
                 const setting = wp.customize(controlId);
                 if (setting) {
-                    // Set the new value
                     setting.set(jsonValue);
-                    
-                    // Mark the setting as dirty
+
                     if (wp.customize.state) {
                         wp.customize.state('saved').set(false);
-                    }
-                    
-                    // Directly save to theme_mod and backup
-                    try {
-                        // Use AJAX to directly save the value
-                        if (window.jQuery && window.ajaxurl) {
-                            const nonce = (window.saykoai_nonce && window.saykoai_nonce.nonce) || '';
-                            const data = {
-                                action: 'saykoai_update_theme_mod',
-                                mod_name: controlId,
-                                mod_value: jsonValue,
-                                nonce: nonce
-                            };
-
-                            window.jQuery.post(window.ajaxurl, data);
-
-                            // Also save directly to option via AJAX for extra backup
-                            const backupData = {
-                                action: 'saykoai_update_option',
-                                option_name: 'saykoai_spacing_direct_' + controlId,
-                                option_value: jsonValue,
-                                nonce: nonce
-                            };
-
-                            window.jQuery.post(window.ajaxurl, backupData);
-                        }
-                    } catch (ajaxError) {
-                        // Error saving theme_mod via AJAX
                     }
                 }
             }

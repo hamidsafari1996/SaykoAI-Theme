@@ -1,8 +1,6 @@
 <?php
 /**
- * SaykoAI Companion plugin installer notice and AJAX handlers.
- *
- * Shown in wp-admin when the SaykoAI Companion plugin is not active.
+ * Optional SaykoAI Companion installer (WordPress.org slug only).
  *
  * @package SaykoAI
  */
@@ -12,44 +10,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Handles installation and activation of the SaykoAI Companion plugin.
+ * Installs and activates SaykoAI Companion from wordpress.org/plugins.
  */
 class SaykoAI_Theme_Engine_Installer {
 
-	const PLUGIN_SLUG             = 'saykoai-companion/saykoai-companion.php';
-	const LEGACY_PLUGIN_SLUG      = 'saykoai-engine/saykoai-engine.php';
-	const ORG_PLUGIN_SLUG         = 'saykoai-companion';
-	const NOTICE_DISMISSED_OPTION = 'saykoai_engine_notice_dismissed';
-	const THEME_ACTIVATED_OPTION  = 'saykoai_theme_activated';
+	const PLUGIN_SLUG        = 'saykoai-companion/saykoai-companion.php';
+	const LEGACY_PLUGIN_SLUG = 'saykoai-engine/saykoai-engine.php';
+	const ORG_PLUGIN_SLUG    = 'saykoai-companion';
+	const ORG_PLUGIN_URL     = 'https://wordpress.org/plugins/saykoai-companion/';
 
 	/**
 	 * Constructor.
 	 */
 	public function __construct() {
-		add_action( 'after_switch_theme', array( $this, 'track_theme_activation' ) );
-		add_action( 'admin_notices', array( $this, 'show_plugin_notice' ) );
-		add_action( 'network_admin_notices', array( $this, 'show_plugin_notice' ) );
 		add_action( 'wp_ajax_saykoai_install_engine_plugin', array( $this, 'ajax_install_plugin' ) );
 		add_action( 'wp_ajax_saykoai_activate_engine_plugin', array( $this, 'ajax_activate_plugin' ) );
-		add_action( 'wp_ajax_saykoai_dismiss_engine_notice', array( $this, 'ajax_dismiss_notice' ) );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
-	}
-
-	/**
-	 * Track theme activation and reset the dismissed notice.
-	 */
-	public function track_theme_activation() {
-		update_option( self::THEME_ACTIVATED_OPTION, true );
-		delete_option( self::NOTICE_DISMISSED_OPTION );
-	}
-
-	/**
-	 * Friendly message when the package is not yet on WordPress.org.
-	 *
-	 * @return string
-	 */
-	public function get_org_unavailable_message() {
-		return __( 'This feature will soon be available through the official WordPress.org repository.', 'saykoai' );
 	}
 
 	/**
@@ -85,18 +60,16 @@ class SaykoAI_Theme_Engine_Installer {
 	}
 
 	/**
-	 * Whether SaykoAI Companion is listed on WordPress.org with a download link.
+	 * Message when the WordPress.org download cannot be fetched.
 	 *
-	 * @return bool
+	 * @return string
 	 */
-	public function is_wordpress_org_available() {
-		$api = $this->get_org_plugin_api_info();
-
-		return ! is_wp_error( $api ) && ! empty( $api->download_link );
+	public function get_org_unavailable_message() {
+		return __( 'Could not download SaykoAI Companion from WordPress.org. Open Plugins → Add New and search for SaykoAI Companion.', 'saykoai' );
 	}
 
 	/**
-	 * Installed plugin basename (supports legacy Engine folder/slug).
+	 * Installed plugin basename (supports a legacy Engine folder).
 	 *
 	 * @return string
 	 */
@@ -171,44 +144,6 @@ class SaykoAI_Theme_Engine_Installer {
 	}
 
 	/**
-	 * Whether the notice should be displayed.
-	 *
-	 * @return bool
-	 */
-	public function should_show_notice() {
-		if ( saykoai_is_engine_active() ) {
-			return false;
-		}
-
-		if ( ! is_admin() ) {
-			return false;
-		}
-
-		if ( get_option( self::NOTICE_DISMISSED_OPTION ) ) {
-			return false;
-		}
-
-		return current_user_can( 'activate_plugins' ) || current_user_can( 'install_plugins' );
-	}
-
-	/**
-	 * Render the admin notice.
-	 */
-	public function show_plugin_notice() {
-		if ( ! $this->should_show_notice() ) {
-			return;
-		}
-
-		$this->render_install_box(
-			array(
-				'id'          => 'saykoai-companion-notice',
-				'context'     => 'notice',
-				'dismissible' => true,
-			)
-		);
-	}
-
-	/**
 	 * Render the Companion install prompt markup.
 	 *
 	 * @param array<string, mixed> $args Display arguments.
@@ -217,21 +152,22 @@ class SaykoAI_Theme_Engine_Installer {
 		$args = wp_parse_args(
 			$args,
 			array(
-				'id'          => 'saykoai-companion-notice',
-				'context'     => 'notice',
-				'dismissible' => true,
+				'id'          => 'saykoai-companion-installer',
+				'context'     => 'page',
+				'dismissible' => false,
 			)
 		);
 
-		$is_installed   = $this->is_plugin_installed();
-		$org_available  = $this->is_wordpress_org_available();
-		$action_text    = $is_installed
+		$is_installed       = $this->is_plugin_installed();
+		$can_install        = current_user_can( 'install_plugins' );
+		$can_activate       = current_user_can( 'activate_plugins' );
+		$action_text        = $is_installed
 			? __( 'Activate SaykoAI Companion', 'saykoai' )
 			: __( 'Install & Activate SaykoAI Companion', 'saykoai' );
-		$action_class   = $is_installed ? 'saykoai-activate-companion' : 'saykoai-install-companion';
-		$notice_title = __( 'Great, and thank you for installing SaykoAI!', 'saykoai' );
-		$notice_description = __( 'You’ll now have access to custom plugins, starter sites, and a page builder that lets you customize every part of your website, along with many other exciting features.', 'saykoai' );
-		$logo_url     = get_parent_theme_file_uri( '/assets/images/saykologo.svg' );
+		$action_class       = $is_installed ? 'saykoai-activate-companion' : 'saykoai-install-companion';
+		$notice_title       = __( 'Optional: SaykoAI Companion', 'saykoai' );
+		$notice_description = __( 'SaykoAI Companion is an optional plugin from WordPress.org. It adds template layouts and extra features. This theme works fully without it.', 'saykoai' );
+		$logo_url           = get_parent_theme_file_uri( '/assets/images/saykologo.svg' );
 
 		$wrapper_classes = array(
 			'saykoai-companion-notice',
@@ -242,7 +178,7 @@ class SaykoAI_Theme_Engine_Installer {
 			$wrapper_classes[] = 'saykoai-admin-card';
 		} else {
 			$wrapper_classes[] = 'notice';
-			$wrapper_classes[] = 'notice-warning';
+			$wrapper_classes[] = 'notice-info';
 
 			if ( ! empty( $args['dismissible'] ) ) {
 				$wrapper_classes[] = 'is-dismissible';
@@ -259,44 +195,34 @@ class SaykoAI_Theme_Engine_Installer {
 					<p class="saykoai-notice-description">
 						<?php echo esc_html( $notice_description ); ?>
 					</p>
-					<?php if ( current_user_can( 'activate_plugins' ) || current_user_can( 'install_plugins' ) ) : ?>
-						<div class="saykoai-notice-actions">
-							<?php if ( $is_installed ) : ?>
-								<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="activate">
-									<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
-									<span class="button-spinner">
-										<span class="spinner is-active saykoai-notice-spinner"></span>
-									</span>
-								</button>
-							<?php elseif ( $org_available && current_user_can( 'install_plugins' ) ) : ?>
-								<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="install">
-									<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
-									<span class="button-spinner">
-										<span class="spinner is-active saykoai-notice-spinner"></span>
-									</span>
-								</button>
-							<?php else : ?>
-								<p class="saykoai-notice-coming-soon"><?php echo esc_html( $this->get_org_unavailable_message() ); ?></p>
-							<?php endif; ?>
-						</div>
-					<?php endif; ?>
+					<div class="saykoai-notice-actions">
+						<?php if ( $is_installed && $can_activate ) : ?>
+							<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="activate">
+								<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
+								<span class="button-spinner">
+									<span class="spinner is-active saykoai-notice-spinner"></span>
+								</span>
+							</button>
+						<?php elseif ( ! $is_installed && $can_install ) : ?>
+							<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="install">
+								<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
+								<span class="button-spinner">
+									<span class="spinner is-active saykoai-notice-spinner"></span>
+								</span>
+							</button>
+						<?php endif; ?>
+						<a class="button button-secondary" href="<?php echo esc_url( self::ORG_PLUGIN_URL ); ?>" target="_blank" rel="noopener noreferrer">
+							<?php esc_html_e( 'View on WordPress.org', 'saykoai' ); ?>
+						</a>
+					</div>
 				</div>
 			</div>
-			<?php if ( 'notice' === $args['context'] && ! empty( $args['dismissible'] ) ) : ?>
-				<button type="button" class="notice-dismiss saykoai-dismiss-notice">
-					<span class="screen-reader-text"><?php esc_html_e( 'Dismiss this notice.', 'saykoai' ); ?></span>
-				</button>
-			<?php endif; ?>
 		</div>
 		<?php
 	}
 
 	/**
-	 * Resolve the installer script URL, preferring built assets with a source fallback.
-	 *
-	 * The production ZIP ships compiled files in inc/build/. When testing from a raw
-	 * checkout without running npm run build, assets/js/admin-plugin-installer.js is
-	 * still bundled via .distignore rules and can be used as a fallback.
+	 * Resolve the installer script URL.
 	 *
 	 * @return string
 	 */
@@ -313,28 +239,6 @@ class SaykoAI_Theme_Engine_Installer {
 		}
 
 		return get_parent_theme_file_uri( '/assets/js/admin-plugin-installer.js' );
-	}
-
-	/**
-	 * Enqueue notice styles and installer script.
-	 *
-	 * @param string $hook Current admin page hook.
-	 */
-	public function enqueue_scripts( $hook ) {
-		unset( $hook );
-
-		if ( ! $this->should_show_notice() ) {
-			return;
-		}
-
-		wp_enqueue_style(
-			'saykoai-companion-notice',
-			get_parent_theme_file_uri( '/assets/css/saykoai-companion-notice.css' ),
-			array(),
-			SAYKOAI_VERSION
-		);
-
-		$this->enqueue_installer_assets();
 	}
 
 	/**
@@ -369,7 +273,7 @@ class SaykoAI_Theme_Engine_Installer {
 	}
 
 	/**
-	 * AJAX: install the SaykoAI Companion plugin from the configured download URL.
+	 * AJAX: install SaykoAI Companion from WordPress.org.
 	 */
 	public function ajax_install_plugin() {
 		if ( ! current_user_can( 'install_plugins' ) ) {
@@ -392,30 +296,6 @@ class SaykoAI_Theme_Engine_Installer {
 			);
 		}
 
-		$plugin_path = WP_PLUGIN_DIR . '/saykoai-companion/saykoai-companion.php';
-
-		if ( file_exists( $plugin_path ) ) {
-			wp_clean_plugins_cache();
-			wp_send_json_success(
-				array(
-					'message'   => __( 'Plugin found locally.', 'saykoai' ),
-					'installed' => true,
-				)
-			);
-		}
-
-		$legacy_plugin_path = WP_PLUGIN_DIR . '/saykoai-engine/saykoai-engine.php';
-
-		if ( file_exists( $legacy_plugin_path ) ) {
-			wp_clean_plugins_cache();
-			wp_send_json_success(
-				array(
-					'message'   => __( 'Plugin found locally.', 'saykoai' ),
-					'installed' => true,
-				)
-			);
-		}
-
 		if ( ! function_exists( 'request_filesystem_credentials' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
@@ -433,27 +313,18 @@ class SaykoAI_Theme_Engine_Installer {
 		if ( is_wp_error( $api ) || empty( $api->download_link ) ) {
 			wp_send_json_error(
 				array(
-					'message'      => $this->get_org_unavailable_message(),
-					'coming_soon'  => true,
+					'message'     => $this->get_org_unavailable_message(),
+					'coming_soon' => true,
 				),
 				404
 			);
 		}
 
-		// Use WP_Ajax_Upgrader_Skin (not the default Plugin_Upgrader_Skin) because the
-		// default skin echoes raw HTML/CSS feedback during install(). In an AJAX request
-		// that stray output lands in the response body before wp_send_json_success() runs,
-		// corrupting the JSON payload the client tries to parse - jQuery then falls into
-		// the ajax `error:` callback even though the plugin was actually installed on disk,
-		// which is why a first click reports failure but a second click "succeeds" (it's
-		// just detecting the plugin files from the first, silently-successful install).
 		$skin     = new WP_Ajax_Upgrader_Skin();
 		$upgrader = new Plugin_Upgrader( $skin );
 
 		$install_result = $upgrader->install( $api->download_link );
 
-		// Belt-and-suspenders: discard any output the skin or a third-party hook may
-		// still have produced, so wp_send_json_* always emits clean, parseable JSON.
 		while ( ob_get_level() ) {
 			ob_end_clean();
 		}
@@ -476,10 +347,7 @@ class SaykoAI_Theme_Engine_Installer {
 		if ( ! $this->is_plugin_installed() ) {
 			wp_send_json_error(
 				array(
-					'message' => __(
-						'The plugin package was downloaded but could not be recognized after installation. Please check wp-content/plugins and activate it manually.',
-						'saykoai'
-					),
+					'message' => __( 'The plugin package was downloaded but could not be recognized after installation. Please activate it from Plugins.', 'saykoai' ),
 				),
 				500
 			);
@@ -494,7 +362,7 @@ class SaykoAI_Theme_Engine_Installer {
 	}
 
 	/**
-	 * AJAX: activate the SaykoAI Companion plugin.
+	 * AJAX: activate SaykoAI Companion.
 	 */
 	public function ajax_activate_plugin() {
 		if ( ! current_user_can( 'activate_plugins' ) ) {
@@ -512,11 +380,11 @@ class SaykoAI_Theme_Engine_Installer {
 			wp_send_json_error( array( 'message' => __( 'Plugin is not installed.', 'saykoai' ) ), 404 );
 		}
 
-		if ( saykoai_is_engine_active() ) {
+		if ( function_exists( 'saykoai_is_engine_active' ) && saykoai_is_engine_active() ) {
 			wp_send_json_success(
 				array(
-					'message'    => __( 'Plugin is already activated.', 'saykoai' ),
-					'activated'  => true,
+					'message'   => __( 'Plugin is already activated.', 'saykoai' ),
+					'activated' => true,
 				)
 			);
 		}
@@ -529,9 +397,6 @@ class SaykoAI_Theme_Engine_Installer {
 
 		$result = activate_plugin( $this->get_plugin_basename() );
 
-		// Discard any stray output from third-party activation hooks before responding,
-		// so a noisy dependent plugin can't corrupt this AJAX response the same way the
-		// unset Plugin_Upgrader skin did for installation above.
 		while ( ob_get_level() ) {
 			ob_end_clean();
 		}
@@ -546,22 +411,6 @@ class SaykoAI_Theme_Engine_Installer {
 				'activated' => true,
 			)
 		);
-	}
-
-	/**
-	 * AJAX: dismiss the companion notice.
-	 */
-	public function ajax_dismiss_notice() {
-		if ( ! current_user_can( 'activate_plugins' ) && ! current_user_can( 'install_plugins' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'saykoai' ) ), 403 );
-		}
-
-		if ( ! check_ajax_referer( 'saykoai_plugin_installer', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'saykoai' ) ), 403 );
-		}
-
-		update_option( self::NOTICE_DISMISSED_OPTION, true );
-		wp_send_json_success( array( 'message' => __( 'Notice dismissed.', 'saykoai' ) ) );
 	}
 }
 

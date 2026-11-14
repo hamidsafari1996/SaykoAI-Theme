@@ -16,17 +16,6 @@ class SaykoAI_Footer_Customizer {
      */
     public function __construct($wp_customize) {
         $this->register_footer_settings($wp_customize);
-
-        if ( isset( $wp_customize->selective_refresh ) ) {
-            $wp_customize->selective_refresh->add_partial( 'saykoai_active_footer_layout', array(
-                'selector' => '#sa-colophon',
-                'render_callback' => function() {
-                    ob_start();
-                    saykoai_footer();
-                    return ob_get_clean();
-                },
-            ) );
-        }
     }
 
     /**
@@ -39,59 +28,6 @@ class SaykoAI_Footer_Customizer {
             'title'    => __( 'Footer', 'saykoai' ),
             'priority' => 4,
         ) );
-
-        // Footer Builder Button
-        $wp_customize->add_setting('footer_builder_button', array(
-            'sanitize_callback' => '__return_empty_string',
-        ));
-
-        $wp_customize->add_control('footer_builder_button', array(
-            'section' => 'footer_section',
-            'label'   => __('Footer Builder', 'saykoai'),
-            'description' => sprintf(
-                /* translators: %s: URL to edit footer layouts */
-                __( 'Design your footer using Gutenberg blocks. %s', 'saykoai' ),
-                '<br><a href="' . esc_url( admin_url('edit.php?post_type=saykoai_template') ) . '" class="flex justify-center items-center bg-saykoai-green hover:bg-saykoai-green text-gray-50 dark:text-saykoai-dark-gray-2 font-medium px-4 py-2 w-full !not-italic mt-3" target="_top">' . esc_html__('Open Footer Builder', 'saykoai') . '</a>'
-            ),
-            'type'    => 'hidden',
-        ));
-
-        // Select specific footer layout
-        $wp_customize->add_setting('saykoai_active_footer_layout', array(
-            'default' => '',
-            'transport' => 'postMessage',
-            'sanitize_callback' => array('Saykoai_Select_Box_Control', 'sanitize_select_box'),
-        ));
-
-        // Build choices from existing footer layouts
-        $choices = array( '' => __('— Default —', 'saykoai') );
-        $layouts = get_posts(array(
-            'post_type'      => 'saykoai_template',
-            'posts_per_page' => -1,
-            'post_status'    => array('publish', 'draft'),
-            'meta_key'       => 'saykoai_template_driver_type',
-            'meta_value'     => 'footer',
-        ));
-        if ( ! is_wp_error($layouts) ) {
-            foreach ($layouts as $layout) {
-                // Skip null or invalid layout objects
-                if ( ! $layout || ! is_object( $layout ) || ! isset( $layout->ID ) ) {
-                    continue;
-                }
-                $choices[(string) $layout->ID] = $layout->post_title . ( 'publish' === $layout->post_status ? '' : ' (' . ucfirst($layout->post_status) . ')' );
-            }
-        }
-
-        $wp_customize->add_control(new Saykoai_Select_Box_Control(
-            $wp_customize,
-            'saykoai_active_footer_layout',
-            array(
-                'label'       => __('Active Footer Layout', 'saykoai'),
-                'description' => __('Choose which footer layout to use site-wide. Falls back to the default footer if none selected.', 'saykoai'),
-                'section'     => 'footer_section',
-                'choices'     => $choices,
-            )
-        ));
 
         // Footer Background - single color button with tabs (Color | Gradient | Image)
         $wp_customize->add_setting('footer_bg_color', [

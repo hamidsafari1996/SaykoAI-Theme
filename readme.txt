@@ -1,27 +1,23 @@
 === SaykoAI ===
 Contributors: hamidsafari
-Theme URI: https://saykoai.site
-License information: https://saykoai.site/gpl-license/
-Author: Hamid Safari
-Tags: ai, chatgpt, artificial-intelligence, saas, llm, openai, customizer, react, gutenberg, membership, dark-mode, one-click-demo, modern, multipurpose, ai-chatbot, elementor-compatible
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Tags: blog, block-patterns, wide-blocks, block-styles, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, right-sidebar, footer-widgets, custom-colors, custom-logo, custom-menu, featured-images, theme-options, threaded-comments
 
 SaykoAI is a modern, powerful and highly customizable WordPress theme built for AI Chat, LLM Platforms, and SaaS websites.
 
 == Description ==
 
-SaykoAI allows you to create professional AI-powered websites similar to ChatGPT with ease. It comes with a powerful live ReactJS Customizer, advanced layout options, and deep integration with membership systems.
+SaykoAI allows you to create professional AI-powered websites with ease. It comes with a live Customizer, advanced layout options, and membership-ready styling.
 
 **Main Features**
-• Live ReactJS Customizer with real-time changes
-• Fully customizable Header, Footer, Sidebar & Single Post layouts
+• Live Customizer with real-time changes
+• Header, footer, sidebar, and single post appearance options in the Customizer
 • Light / Dark Mode Support
-• Optional One Click Demo Import via the free SaykoAI Companion plugin
 • Side Panel, Mobile Menu, and advanced navigation
 • Optimized for performance and SEO
 
@@ -29,22 +25,24 @@ SaykoAI allows you to create professional AI-powered websites similar to ChatGPT
 
 1. Upload the saykoai.zip file through Appearance > Themes > Add New > Upload Theme
 2. Activate SaykoAI
-3. (Optional) Install and activate the free SaykoAI Companion plugin to enable additional features, such as Starter Sites demo import.
 
 == Documentation ==
 
-Full documentation is available online:  
-→ https://sayko.ai/documentation
+Full documentation: https://saykoai.site/document/
 
 == Screenshots ==
 
-1. screenshot.png - Main Homepage Demo
-2. ... (other screenshots if available)
+1. Default front-end appearance of the SaykoAI theme.
 
 == Changelog ==
 
 = 1.0.1 - January 23, 2026 =
 * Initial public release
+
+== Upgrade Notice ==
+
+= 1.0.1 =
+Initial public release.
 
 == Credits ==
 
@@ -73,7 +71,8 @@ https://scripts.sil.org/OFL
 
 = Libraries & Frameworks =
 
-* React, Copyright Meta Platforms, Inc. and affiliates, MIT License, https://github.com/facebook/react
+* Tailwind CSS v3.4.17, Copyright Tailwind Labs, Inc., MIT License, https://github.com/tailwindlabs/tailwindcss
+* Customizer and editor UI use WordPress core's wp.element (React). This theme does not bundle React. WordPress, GNU GPL v2 or later, https://wordpress.org
 
 = Development & Authorship =
 

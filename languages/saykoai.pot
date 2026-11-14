@@ -16,11 +16,6 @@ msgstr ""
 
 #. Theme Name of the theme
 #: style.css
-#: inc/class-saykoai-plugin-installer.php:255
-#: inc/class-saykoai-theme-admin-page.php:53
-#: inc/class-saykoai-theme-admin-page.php:54
-#: inc/class-saykoai-theme-admin-page.php:108
-#: inc/class-saykoai-theme-admin-page.php:126
 #: template-parts/footer/default.php:24
 msgid "SaykoAI"
 msgstr ""
@@ -89,153 +84,16 @@ msgstr ""
 msgid "Highlight"
 msgstr ""
 
-#: inc/class-saykoai-plugin-installer.php:52
-msgid "This feature will soon be available through the official WordPress.org repository."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:229
-msgid "Activate SaykoAI Companion"
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:230
-msgid "Install & Activate SaykoAI Companion"
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:232
-msgid "Great, and thank you for installing SaykoAI!"
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:233
-msgid "You’ll now have access to custom plugins, starter sites, and a page builder that lets you customize every part of your website, along with many other exciting features."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:287
-msgid "Dismiss this notice."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:359
-msgid "Installing..."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:360
-msgid "Activating..."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:361
-msgid "Plugin installed and activated successfully!"
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:362
-msgid "An error occurred. Please try again."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:363
-msgid "Failed to install plugin. Please try again."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:364
-msgid "Failed to activate plugin. Please try again."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:377
-msgid "You do not have permission to install plugins."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:383
-#: inc/class-saykoai-plugin-installer.php:508
-#: inc/class-saykoai-plugin-installer.php:560
 #: inc/customizer/options/general/manage-options.php:362
 #: inc/customizer/options/general/manage-options.php:383
 #: inc/customizer/options/general/manage-options.php:413
 msgid "Security check failed."
 msgstr ""
 
-#: inc/class-saykoai-plugin-installer.php:389
-msgid "Plugin is already installed."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:401
-#: inc/class-saykoai-plugin-installer.php:413
-msgid "Plugin found locally."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:469
-msgid "Installation failed."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:479
-msgid "The plugin package was downloaded but could not be recognized after installation. Please check wp-content/plugins and activate it manually."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:490
-msgid "Plugin installed successfully."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:502
-msgid "You do not have permission to activate plugins."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:512
-msgid "Plugin is not installed."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:518
-msgid "Plugin is already activated."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:545
-msgid "Plugin activated successfully."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:556
 #: inc/customizer/options/general/manage-options.php:358
 #: inc/customizer/options/general/manage-options.php:379
 #: inc/customizer/options/general/manage-options.php:409
 msgid "Permission denied."
-msgstr ""
-
-#: inc/class-saykoai-plugin-installer.php:564
-msgid "Notice dismissed."
-msgstr ""
-
-#: inc/class-saykoai-theme-admin-page.php:102
-msgid "You do not have permission to access this page."
-msgstr ""
-
-#: inc/class-saykoai-theme-admin-page.php:109
-msgid "SaykoAI Companion is installed. Open the SaykoAI dashboard to manage theme features."
-msgstr ""
-
-#: inc/class-saykoai-theme-admin-page.php:113
-msgid "Open SaykoAI Dashboard"
-msgstr ""
-
-#: inc/class-saykoai-theme-admin-page.php:144
-msgid "Need help or advice?"
-msgstr ""
-
-#: inc/class-saykoai-theme-admin-page.php:148
-msgid "Knowledge Base"
-msgstr ""
-
-#: inc/class-saykoai-theme-admin-page.php:150
-msgid "Dive in deeper with our documentation and learn advanced tips and tricks about SaykoAI and its components."
-msgstr ""
-
-#: inc/class-saykoai-theme-admin-page.php:153
-msgid "View Documentation"
-msgstr ""
-
-#: inc/class-saykoai-theme-admin-page.php:158
-msgid "Support"
-msgstr ""
-
-#: inc/class-saykoai-theme-admin-page.php:160
-msgid "If your questions that have not been answered by our documentation or video tutorials, just drop us a line."
-msgstr ""
-
-#: inc/class-saykoai-theme-admin-page.php:163
-msgid "Submit a Ticket"
 msgstr ""
 
 #: inc/classes/class-saykoai-font-manager.php:699
@@ -244,12 +102,6 @@ msgstr ""
 
 #: inc/classes/class-saykoai-font-manager.php:702
 msgid "Custom Fonts"
-msgstr ""
-
-#: inc/classes/class-saykoai-pro-button.php:39
-#: inc/customizer/customizer.php:122
-#: inc/customizer/customizer.php:125
-msgid "Get SaykoAI Pro"
 msgstr ""
 
 #: inc/customizer/controls/manage-options.php:26

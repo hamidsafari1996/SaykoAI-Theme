@@ -165,39 +165,6 @@ class SaykoAI_Author_Customizer {
             ]
         ));
 
-        $wp_customize->add_setting( 'saykoai_active_author_layout', array(
-            'default'           => '',
-            'transport'         => 'postMessage',
-            'sanitize_callback' => array( 'Saykoai_Select_Box_Control', 'sanitize_select_box' ),
-        ) );
-
-        $author_layout_template_choices = array( '' => __( '— Default —', 'saykoai' ) );
-        $author_layout_templates = get_posts( array(
-            'post_type'      => 'saykoai_template',
-            'posts_per_page' => -1,
-            'post_status'    => array( 'publish', 'draft' ),
-            'orderby'        => 'title',
-            'order'          => 'ASC',
-            'meta_key'       => 'saykoai_template_driver_type',
-            'meta_value'     => 'layout',
-        ) );
-        if ( ! is_wp_error( $author_layout_templates ) ) {
-            foreach ( $author_layout_templates as $layout_tpl ) {
-                $author_layout_template_choices[ (string) $layout_tpl->ID ] = $layout_tpl->post_title . ( 'publish' === $layout_tpl->post_status ? '' : ' (' . ucfirst( $layout_tpl->post_status ) . ')' );
-            }
-        }
-
-        $wp_customize->add_control( new Saykoai_Select_Box_Control(
-            $wp_customize,
-            'saykoai_active_author_layout',
-            array(
-                'label'       => __( 'Layout Template', 'saykoai' ),
-                'description' => __( 'Lists Template Builder items with Driver Type set to Layout. Used with the Gutenberg author layout.', 'saykoai' ),
-                'section'     => 'saykoai_author_section',
-                'choices'     => $author_layout_template_choices,
-            )
-        ) );
-
         // Show Post Image Toggle
         $wp_customize->add_setting('author_show_image', array(
             'default'           => true,
@@ -955,7 +922,6 @@ class SaykoAI_Author_Customizer {
         // Add tab classes to organize controls
         Saykoai_React_Tabs_Control::add_control_to_tab('author_show_title', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('author_layout', 'general');
-        Saykoai_React_Tabs_Control::add_control_to_tab('saykoai_active_author_layout', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('author_show_image', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('author_show_post_title', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('author_show_excerpt', 'general');

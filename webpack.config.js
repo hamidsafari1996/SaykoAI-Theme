@@ -2,10 +2,10 @@
  * Webpack configuration for SaykoAI Theme
  */
 
+const fs = require('fs');
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const { CleanWebpackPlugin } = require('clean-webpack-plugin');
-const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 
 const sassLoaderOptions = {
@@ -19,10 +19,8 @@ const sassLoaderOptions = {
 const BUILD_DIR = path.resolve(__dirname, 'inc/build');
 
 const entry = {
-    'admin-plugin-installer': './assets/js/admin-plugin-installer.js',
     'main': './assets/js/main.js',
     'slider-control': './assets/js/slider-control.js',
-    'cursor': './assets/js/cursor.js',
     'navigation': './assets/js/navigation.js',
     'customizer-controls': './inc/src/customizer/controls/index.js',
     'customizer-preview': './inc/src/customizer/preview/preview.js',
@@ -38,6 +36,27 @@ const output = {
     filename: 'js/[name].js',
 };
 
+/**
+ * MiniCssExtractPlugin emits empty JS files for CSS-only entries. Delete them.
+ */
+class SaykoAIRemoveCssEntryJsPlugin {
+    apply(compiler) {
+        compiler.hooks.afterEmit.tap('SaykoAIRemoveCssEntryJsPlugin', () => {
+            const stubs = [
+                'customizer-front.js',
+                'customizer-styles.js',
+                'editor-template-settings-styles.js',
+            ];
+            stubs.forEach((name) => {
+                const filePath = path.join(BUILD_DIR, 'js', name);
+                if (fs.existsSync(filePath)) {
+                    fs.unlinkSync(filePath);
+                }
+            });
+        });
+    }
+}
+
 const plugins = [
     new CleanWebpackPlugin({
         cleanStaleWebpackAssets: false
@@ -45,6 +64,7 @@ const plugins = [
     new MiniCssExtractPlugin({
         filename: 'css/[name].css',
     }),
+    new SaykoAIRemoveCssEntryJsPlugin(),
 ];
 
 const rules = [
@@ -118,14 +138,13 @@ module.exports = (env, argv) => {
                 rules: rules,
             },
             optimization: {
-                minimizer: [
-                    new CssMinimizerPlugin(),
-                ],
+                minimize: false,
             },
             plugins: [
                 new MiniCssExtractPlugin({
                     filename: 'css/[name].css',
                 }),
+                new SaykoAIRemoveCssEntryJsPlugin(),
             ],
         };
     }
@@ -139,7 +158,6 @@ module.exports = (env, argv) => {
         },
         optimization: {
             minimizer: [
-                new CssMinimizerPlugin(),
                 new TerserPlugin({
                     extractComments: false,
                 }),

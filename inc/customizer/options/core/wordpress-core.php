@@ -64,7 +64,9 @@ class SaykoAI_WordPress_Core_Customizer {
             $wp_customize->get_section( 'nav_menus' )->priority = 62;
         }
 
-        // Widgets panel removed via customize_loaded_components filter (theme does not use widgets)
+        if ( $wp_customize->get_panel( 'widgets' ) ) {
+            $wp_customize->get_panel( 'widgets' )->priority = 66;
+        }
 
         // Homepage Settings
         if ( $wp_customize->get_section( 'static_front_page' ) ) {

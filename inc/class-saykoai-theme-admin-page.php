@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Renders the theme settings page when Companion is not installed.
+ * Renders the theme settings page when Companion is not active.
  */
 class SaykoAI_Theme_Admin_Page {
 
@@ -30,15 +30,7 @@ class SaykoAI_Theme_Admin_Page {
 	 * @return bool
 	 */
 	public static function should_show_page() {
-		if ( function_exists( 'saykoai_is_engine_active' ) && saykoai_is_engine_active() ) {
-			return false;
-		}
-
-		if ( class_exists( 'SaykoAI_Theme_Engine_Installer' ) ) {
-			return ! SaykoAI_Theme_Engine_Installer::companion_is_installed();
-		}
-
-		return true;
+		return ! ( function_exists( 'saykoai_is_engine_active' ) && saykoai_is_engine_active() );
 	}
 
 	/**

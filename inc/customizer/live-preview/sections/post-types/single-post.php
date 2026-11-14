@@ -23,7 +23,7 @@ function saykoai_dynamic_css_single_post() {
 	$single_post_layout_fallback = function_exists( 'saykoai_get_single_post_layout_default_json' )
 		? saykoai_get_single_post_layout_default_json()
 		: wp_json_encode( array( 'selected' => 'narrow' ) );
-	$single_post_layout_raw  = get_theme_mod( 'single_post_layout', $single_post_layout_fallback );
+	$single_post_layout_raw  = saykoai_theme_mod( 'single_post_layout', $single_post_layout_fallback );
 	$single_post_layout_data = is_string( $single_post_layout_raw ) ? json_decode( $single_post_layout_raw, true ) : $single_post_layout_raw;
 	$single_post_layout      = isset( $single_post_layout_data['selected'] ) ? sanitize_key( (string) $single_post_layout_data['selected'] ) : $single_post_layout_default;
 	if ( ! in_array( $single_post_layout, array( 'narrow', 'wide', 'left-sidebar', 'right-sidebar' ), true ) ) {
@@ -31,16 +31,16 @@ function saykoai_dynamic_css_single_post() {
 	}
 	$css .= " --theme-customizer-single-post-layout: {$single_post_layout};";
 
-	$single_post_show_title = get_theme_mod( 'single_post_show_title', true ) ? '1' : '0';
+	$single_post_show_title = saykoai_theme_mod( 'single_post_show_title', true ) ? '1' : '0';
 	$css .= " --theme-customizer-single-post-show-title: {$single_post_show_title};";
 
-	$single_post_show_excerpt = get_theme_mod( 'single_post_show_excerpt', true ) ? '1' : '0';
+	$single_post_show_excerpt = saykoai_theme_mod( 'single_post_show_excerpt', true ) ? '1' : '0';
 	$css .= " --theme-customizer-single-post-show-excerpt: {$single_post_show_excerpt};";
 
-	$single_post_title_color = get_theme_mod( 'single_post_title_color', '#1f2937' );
+	$single_post_title_color = saykoai_theme_mod( 'single_post_title_color', '#1f2937' );
 	$css .= " --theme-customizer-single-post-title-color: {$single_post_title_color};";
 
-	$single_post_content_spacing = get_theme_mod( 'single_post_content_spacing', json_encode( array(
+	$single_post_content_spacing = saykoai_theme_mod( 'single_post_content_spacing', json_encode( array(
 		'desktop'        => array( 'top' => 20, 'right' => 0, 'bottom' => 20, 'left' => 0, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 20, 'right' => 0, 'bottom' => 20, 'left' => 0, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 20, 'right' => 0, 'bottom' => 20, 'left' => 0, 'unit' => 'px' ),

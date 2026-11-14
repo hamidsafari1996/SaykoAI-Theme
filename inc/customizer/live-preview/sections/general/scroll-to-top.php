@@ -18,7 +18,7 @@ function saykoai_dynamic_css_scroll_to_top() {
 	$css = '';
 
 	// Scroll to Top Icon
-	$scroll_to_top_icon = get_theme_mod( 'scroll_to_top_icon', '' );
+	$scroll_to_top_icon = saykoai_theme_mod( 'scroll_to_top_icon', '' );
 	if ( $scroll_to_top_icon ) {
 		$icon_data = is_array( $scroll_to_top_icon ) ? $scroll_to_top_icon : json_decode( $scroll_to_top_icon, true );
 		if ( $icon_data && isset( $icon_data['selected'] ) ) {
@@ -29,7 +29,7 @@ function saykoai_dynamic_css_scroll_to_top() {
 	}
 
 	// Scroll to Top Border Radius (Responsive)
-	$scroll_to_top_border_radius = get_theme_mod( 'scroll_to_top_border_radius', '' );
+	$scroll_to_top_border_radius = saykoai_theme_mod( 'scroll_to_top_border_radius', '' );
 	if ( $scroll_to_top_border_radius ) {
 		$data = is_array( $scroll_to_top_border_radius ) ? $scroll_to_top_border_radius : json_decode( $scroll_to_top_border_radius, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {
@@ -54,7 +54,7 @@ function saykoai_dynamic_css_scroll_to_top() {
 	}
 
 	// Scroll to Top Icon Size (Responsive)
-	$scroll_to_top_icon_size = get_theme_mod( 'scroll_to_top_icon_size', '' );
+	$scroll_to_top_icon_size = saykoai_theme_mod( 'scroll_to_top_icon_size', '' );
 	if ( $scroll_to_top_icon_size ) {
 		$data = is_array( $scroll_to_top_icon_size ) ? $scroll_to_top_icon_size : json_decode( $scroll_to_top_icon_size, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {
@@ -79,7 +79,7 @@ function saykoai_dynamic_css_scroll_to_top() {
 	}
 
 	// Scroll to Top Bottom Offset (Responsive)
-	$scroll_to_top_bottom_offset = get_theme_mod( 'scroll_to_top_bottom_offset', '' );
+	$scroll_to_top_bottom_offset = saykoai_theme_mod( 'scroll_to_top_bottom_offset', '' );
 	if ( $scroll_to_top_bottom_offset ) {
 		$data = is_array( $scroll_to_top_bottom_offset ) ? $scroll_to_top_bottom_offset : json_decode( $scroll_to_top_bottom_offset, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {
@@ -104,7 +104,7 @@ function saykoai_dynamic_css_scroll_to_top() {
 	}
 
 	// Scroll to Top Side Offset (Responsive)
-	$scroll_to_top_side_offset = get_theme_mod( 'scroll_to_top_side_offset', '' );
+	$scroll_to_top_side_offset = saykoai_theme_mod( 'scroll_to_top_side_offset', '' );
 	if ( $scroll_to_top_side_offset ) {
 		$data = is_array( $scroll_to_top_side_offset ) ? $scroll_to_top_side_offset : json_decode( $scroll_to_top_side_offset, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {
@@ -129,11 +129,11 @@ function saykoai_dynamic_css_scroll_to_top() {
 	}
 
 	// Scroll to Top Alignment
-	$scroll_to_top_alignment = get_theme_mod( 'scroll_to_top_alignment', false );
+	$scroll_to_top_alignment = saykoai_theme_mod( 'scroll_to_top_alignment', false );
 	$css .= ' --theme-customizer-scroll-to-top-alignment: ' . ( $scroll_to_top_alignment ? 'left' : 'right' ) . ';';
 
 	// Scroll to Top Visibility (Responsive)
-	$scroll_to_top_visibility = get_theme_mod( 'scroll_to_top_visibility', '' );
+	$scroll_to_top_visibility = saykoai_theme_mod( 'scroll_to_top_visibility', '' );
 	if ( $scroll_to_top_visibility ) {
 		$data = is_array( $scroll_to_top_visibility ) ? $scroll_to_top_visibility : json_decode( $scroll_to_top_visibility, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {
@@ -152,17 +152,17 @@ function saykoai_dynamic_css_scroll_to_top() {
 	}
 
 	// Scroll to Top Icon Colors
-	$scroll_to_top_icon_color = get_theme_mod( 'scroll_to_top_icon_color', '#ffffff' );
+	$scroll_to_top_icon_color = saykoai_theme_mod( 'scroll_to_top_icon_color', '#ffffff' );
 	$css .= " --theme-customizer-scroll-to-top-icon-color: {$scroll_to_top_icon_color};";
 
-	$scroll_to_top_icon_hover_color = get_theme_mod( 'scroll_to_top_icon_hover_color', '#f0f0f0' );
+	$scroll_to_top_icon_hover_color = saykoai_theme_mod( 'scroll_to_top_icon_hover_color', '#f0f0f0' );
 	$css .= " --theme-customizer-scroll-to-top-icon-hover-color: {$scroll_to_top_icon_hover_color};";
 
 	// Scroll to Top Background Colors
-	$scroll_to_top_bg_color = get_theme_mod( 'scroll_to_top_bg_color', '#66c71c' );
+	$scroll_to_top_bg_color = saykoai_theme_mod( 'scroll_to_top_bg_color', '#66c71c' );
 	$css .= " --theme-customizer-scroll-to-top-bg-color: {$scroll_to_top_bg_color};";
 
-	$scroll_to_top_bg_hover_color = get_theme_mod( 'scroll_to_top_bg_hover_color', '#005177' );
+	$scroll_to_top_bg_hover_color = saykoai_theme_mod( 'scroll_to_top_bg_hover_color', '#005177' );
 	$css .= " --theme-customizer-scroll-to-top-bg-hover-color: {$scroll_to_top_bg_hover_color};";
 
 	return $css;

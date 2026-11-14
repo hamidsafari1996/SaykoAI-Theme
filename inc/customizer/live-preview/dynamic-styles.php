@@ -7,7 +7,6 @@
 
 require_once get_parent_theme_file_path( '/inc/customizer/live-preview/helpers.php' );
 require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/general/notification.php' );
-require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/general/cursor.php' );
 require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/general/layout.php' );
 require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/general/colors.php' );
 require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/general/typography.php' );
@@ -27,14 +26,6 @@ require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/
 require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/post-types/search.php' );
 require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/post-types/pages.php' );
 require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/post-types/error-404.php' );
-require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/llm/single-chat.php' );
-require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/pmpro/general.php' );
-require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/pmpro/membership-login-page.php' );
-require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/pmpro/blocks-general.php' );
-require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/pmpro/blocks-button.php' );
-require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/pmpro/blocks-tag-a.php' );
-require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/pmpro/tables.php' );
-require_once get_parent_theme_file_path( '/inc/customizer/live-preview/sections/pmpro/success-tag.php' );
 
 function saykoai_generate_css_variables() {
 	$css = '';
@@ -42,7 +33,6 @@ function saykoai_generate_css_variables() {
 	$css .= ':root {';
 
     $css .= saykoai_dynamic_css_notification();
-    $css .= saykoai_dynamic_css_cursor();
     $css .= saykoai_dynamic_css_layout();
     $css .= saykoai_dynamic_css_colors();
     $css .= saykoai_dynamic_css_typography();
@@ -62,7 +52,6 @@ function saykoai_generate_css_variables() {
     $css .= saykoai_dynamic_css_author();
     $css .= saykoai_dynamic_css_search();
     $css .= saykoai_dynamic_css_error_404();
-    $css .= saykoai_dynamic_css_llm_single_chat();
 
     $css .= ' }';
 
@@ -77,24 +66,6 @@ function saykoai_generate_css_variables() {
     $css .= ':root {';
     $css .= saykoai_dynamic_css_pages();
     $css .= ' }';
-
-
-    // ===========================================
-    // PMPRO STYLES (General, Login Page, Blocks, Tables, Success Tag)
-    // ===========================================
-    // Only output styles if default template is selected (template_id = 0)
-    $popup_template_id = absint( get_theme_mod( 'pmpro_limit_popup_template_id', 0 ) );
-    if ( $popup_template_id !== 0 ) {
-        return $css;
-    }
-
-    $css .= saykoai_dynamic_css_pmpro_general();
-    $css .= saykoai_dynamic_css_pmpro_membership_login_page();
-    $css .= saykoai_dynamic_css_pmpro_blocks_general();
-    $css .= saykoai_dynamic_css_pmpro_blocks_button();
-    $css .= saykoai_dynamic_css_pmpro_blocks_tag_a();
-    $css .= saykoai_dynamic_css_pmpro_tables();
-    $css .= saykoai_dynamic_css_pmpro_success_tag();
 
     return $css;
 }

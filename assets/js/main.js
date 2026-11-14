@@ -573,20 +573,4 @@
         initSidebarPosition();
     });
 
-})(jQuery); 
-document.addEventListener('DOMContentLoaded', function() {
-    const copyButtons = document.querySelectorAll('.copy-link-btn');
-    copyButtons.forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            const url = this.getAttribute('data-url');
-            navigator.clipboard.writeText(url).then(() => {
-                const originalText = this.innerHTML;
-                this.innerHTML = '✅ ' + saykoaiCopy?.copiedText || 'Copied!';
-                setTimeout(() => {
-                    this.innerHTML = originalText;
-                }, 2000);
-            });
-        });
-    });
-});
+})(jQuery);

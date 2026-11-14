@@ -77,16 +77,6 @@ function saykoai_optimize_font_loading() {
 add_action( 'wp_enqueue_scripts', 'saykoai_optimize_font_loading', 20 );
 
 /**
- * GDPR compliance log
- */
-function saykoai_check_gdpr_compliance() {
-    if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-        echo '<!-- SaykoAI Font System: GDPR Compliant - All fonts served locally -->';
-    }
-}
-add_action( 'wp_head', 'saykoai_check_gdpr_compliance' );
-
-/**
  * Font cache duration
  */
 add_filter( 'saykoai_font_cache_duration', function( $cache_time ) {
@@ -108,25 +98,7 @@ function saykoai_font_subsets() {
  */
 add_filter( 'saykoai_blocks_font_scan_content', 'saykoai_font_scan_header_footer_layouts', 10, 1 );
 function saykoai_font_scan_header_footer_layouts( array $contents ): array {
-    if ( function_exists( 'saykoai_get_active_header_layout_id' ) ) {
-        $header_id = saykoai_get_active_header_layout_id();
-        if ( $header_id > 0 ) {
-            $post = get_post( (int) $header_id );
-            if ( $post && ! empty( $post->post_content ) && has_blocks( $post->post_content ) ) {
-                $contents[] = $post->post_content;
-            }
-        }
-    }
-    if ( function_exists( 'saykoai_get_active_footer_layout_id' ) ) {
-        $footer_id = saykoai_get_active_footer_layout_id();
-        if ( $footer_id > 0 ) {
-            $post = get_post( (int) $footer_id );
-            if ( $post && ! empty( $post->post_content ) && has_blocks( $post->post_content ) ) {
-                $contents[] = $post->post_content;
-            }
-        }
-    }
-    return $contents;
+    return apply_filters( 'saykoai_font_scan_layout_contents', $contents );
 }
 
 /**
@@ -152,65 +124,3 @@ function saykoai_filter_blocks_font_options( $default_options ) {
     }
     return $options;
 }
-
-/**
- * Font Optimization Class (only preconnect & prefetch)
- */
-class SaykoAI_Font_Optimization {
-    public static function init() {
-        add_action( 'wp_enqueue_scripts', [ __CLASS__, 'optimize_font_delivery' ], 1 );
-    }
-
-    public static function optimize_font_delivery() {
-        self::output_font_preconnect();
-        self::output_font_prefetch();
-    }
-
-    private static function output_font_preconnect() {
-        echo '<link rel="preconnect" href="' . esc_url( get_parent_theme_file_uri( '' ) ) . '">';
-    }
-
-    private static function output_font_prefetch() {
-        $font_manager = SaykoAI_Font_Manager::get_instance();
-        $used_fonts   = $font_manager->get_used_fonts();
-
-        foreach ( $used_fonts as $font_family ) {
-            $font_slug = sanitize_title( $font_family );
-            $font_dir  = get_parent_theme_file_uri( "/assets/fonts/{$font_slug}/" );
-            echo '<link rel="dns-prefetch" href="' . esc_url( $font_dir ) . '">';
-        }
-    }
-}
-SaykoAI_Font_Optimization::init();
-
-/**
- * Font loading fallback JS
- */
-function saykoai_font_loading_fallback() {
-    ?>
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        if (!document.fonts || !document.fonts.check) return;
-        setTimeout(function() {
-            var loaded = Array.from(document.fonts.values()).filter(f => f.status === 'loaded');
-        }, 3000);
-    });
-    </script>
-    <?php
-}
-add_action( 'wp_footer', 'saykoai_font_loading_fallback' );
-
-/**
- * Font security headers
- */
-function saykoai_font_security_headers() {
-    if ( headers_sent() ) return;
-    header('X-Content-Type-Options: nosniff');
-
-    $request_uri = home_url( add_query_arg( null, null ) );
-    if ( preg_match( '/\.(woff2?|ttf|otf|eot)$/i', $request_uri ) ) {
-        header('Access-Control-Allow-Origin: ' . esc_url_raw( home_url() ) );
-        header('Cache-Control: public, max-age=31536000');
-    }
-}
-add_action( 'send_headers', 'saykoai_font_security_headers' );

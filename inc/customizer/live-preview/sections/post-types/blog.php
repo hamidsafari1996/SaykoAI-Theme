@@ -18,28 +18,28 @@ function saykoai_dynamic_css_blog() {
 	$css = '';
 
 	$layout_default   = function_exists( 'saykoai_get_archive_layout_default_json' ) ? saykoai_get_archive_layout_default_json() : wp_json_encode( array( 'selected' => 'grid' ) );
-	$blog_layout_raw  = get_theme_mod( 'blog_layout', $layout_default );
+	$blog_layout_raw  = saykoai_theme_mod( 'blog_layout', $layout_default );
 	$blog_layout_data = is_string( $blog_layout_raw ) ? json_decode( $blog_layout_raw, true ) : $blog_layout_raw;
 	$blog_layout      = isset( $blog_layout_data['selected'] ) ? $blog_layout_data['selected'] : 'grid';
 	$css .= " --theme-customizer-blog-layout: {$blog_layout};";
 
 	$card_design_default = function_exists( 'saykoai_get_archive_card_design_default' ) ? saykoai_get_archive_card_design_default() : 'standard';
-	$blog_card_design    = get_theme_mod( 'blog_card_design', $card_design_default );
+	$blog_card_design    = saykoai_theme_mod( 'blog_card_design', $card_design_default );
 	if ( ! in_array( $blog_card_design, array( 'standard', 'editorial' ), true ) ) {
 		$blog_card_design = $card_design_default;
 	}
 	$css .= " --theme-customizer-blog-card-design: {$blog_card_design};";
 
 	$show_title_default = function_exists( 'saykoai_get_archive_show_title_default' ) ? saykoai_get_archive_show_title_default() : false;
-	$blog_show_title    = get_theme_mod( 'blog_show_title', $show_title_default ) ? '1' : '0';
+	$blog_show_title    = saykoai_theme_mod( 'blog_show_title', $show_title_default ) ? '1' : '0';
 	$css .= " --theme-customizer-blog-show-title: {$blog_show_title};";
 
-	$blog_show_image         = get_theme_mod( 'blog_show_image', true ) ? '1' : '0';
-	$blog_show_post_title    = get_theme_mod( 'blog_show_post_title', true ) ? '1' : '0';
-	$blog_show_excerpt       = get_theme_mod( 'blog_show_excerpt', true ) ? '1' : '0';
-	$blog_show_date          = get_theme_mod( 'blog_show_date', true ) ? '1' : '0';
-	$blog_show_read_more     = get_theme_mod( 'blog_show_read_more', true ) ? '1' : '0';
-	$blog_show_reading_time  = get_theme_mod( 'blog_show_reading_time', true ) ? '1' : '0';
+	$blog_show_image         = saykoai_theme_mod( 'blog_show_image', true ) ? '1' : '0';
+	$blog_show_post_title    = saykoai_theme_mod( 'blog_show_post_title', true ) ? '1' : '0';
+	$blog_show_excerpt       = saykoai_theme_mod( 'blog_show_excerpt', true ) ? '1' : '0';
+	$blog_show_date          = saykoai_theme_mod( 'blog_show_date', true ) ? '1' : '0';
+	$blog_show_read_more     = saykoai_theme_mod( 'blog_show_read_more', true ) ? '1' : '0';
+	$blog_show_reading_time  = saykoai_theme_mod( 'blog_show_reading_time', true ) ? '1' : '0';
 
 	$css .= " --theme-customizer-blog-show-image: {$blog_show_image};";
 	$css .= " --theme-customizer-blog-show-post-title: {$blog_show_post_title};";
@@ -48,17 +48,17 @@ function saykoai_dynamic_css_blog() {
 	$css .= " --theme-customizer-blog-show-read-more: {$blog_show_read_more};";
 	$css .= " --theme-customizer-blog-show-reading-time: {$blog_show_reading_time};";
 
-	$blog_page_title_color = get_theme_mod( 'blog_page_title_color', '#1f2937' );
+	$blog_page_title_color = saykoai_theme_mod( 'blog_page_title_color', '#1f2937' );
 	$css .= " --theme-customizer-blog-page-title-color: {$blog_page_title_color};";
 
-	$blog_card_bg_color = get_theme_mod( 'blog_card_bg_color', '#ffffff' );
+	$blog_card_bg_color = saykoai_theme_mod( 'blog_card_bg_color', '#ffffff' );
 	$css .= " --theme-customizer-blog-card-bg-color: {$blog_card_bg_color};";
 
 	$posts_per_page_default = function_exists( 'saykoai_get_archive_posts_per_page_default' ) ? saykoai_get_archive_posts_per_page_default() : 6;
-	$blog_posts_per_page    = get_theme_mod( 'blog_posts_per_page', $posts_per_page_default );
+	$blog_posts_per_page    = saykoai_theme_mod( 'blog_posts_per_page', $posts_per_page_default );
 	$css .= " --theme-customizer-blog-posts-per-page: {$blog_posts_per_page};";
 
-	$blog_post_title_link_typography = get_theme_mod( 'blog_post_title_link_typography', '' );
+	$blog_post_title_link_typography = saykoai_theme_mod( 'blog_post_title_link_typography', '' );
 	if ( $blog_post_title_link_typography ) {
 		$data = is_array( $blog_post_title_link_typography ) ? $blog_post_title_link_typography : json_decode( $blog_post_title_link_typography, true );
 		if ( $data && is_array( $data ) ) {
@@ -116,7 +116,7 @@ function saykoai_dynamic_css_blog() {
 	}
 
 	// Card border radius
-	$blog_card_border_radius = get_theme_mod( 'blog_card_border_radius', json_encode( array(
+	$blog_card_border_radius = saykoai_theme_mod( 'blog_card_border_radius', json_encode( array(
 		'desktop'        => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px' ),
@@ -148,7 +148,7 @@ function saykoai_dynamic_css_blog() {
 	}
 
 	// Image border radius
-	$blog_image_border_radius = get_theme_mod( 'blog_image_border_radius', json_encode( array(
+	$blog_image_border_radius = saykoai_theme_mod( 'blog_image_border_radius', json_encode( array(
 		'desktop'        => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
@@ -179,11 +179,11 @@ function saykoai_dynamic_css_blog() {
 		$css .= ' --theme-customizer-blog-image-border-radius-mobile: 4px;';
 	}
 
-	$blog_border_style = get_theme_mod( 'blog_border_style', 'solid' );
+	$blog_border_style = saykoai_theme_mod( 'blog_border_style', 'solid' );
 	$css .= " --theme-customizer-blog-border-style: {$blog_border_style};";
 
 	// Border width
-	$blog_border_width = get_theme_mod( 'blog_border_width', json_encode( array(
+	$blog_border_width = saykoai_theme_mod( 'blog_border_width', json_encode( array(
 		'desktop'        => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px' ),
@@ -223,11 +223,11 @@ function saykoai_dynamic_css_blog() {
 		$css .= ' --theme-customizer-blog-border-width-mobile: 1px;';
 	}
 
-	$blog_border_color = get_theme_mod( 'blog_border_color', '#e5e7eb' );
+	$blog_border_color = saykoai_theme_mod( 'blog_border_color', '#e5e7eb' );
 	$css .= " --theme-customizer-blog-border-color: {$blog_border_color};";
 
 	$add_responsive_spacing_vars = static function( $setting_id, $variable_name, $defaults ) use ( &$css ) {
-		$value = get_theme_mod( $setting_id, wp_json_encode( array(
+		$value = saykoai_theme_mod( $setting_id, wp_json_encode( array(
 			'desktop'        => $defaults['desktop'],
 			'tablet'         => $defaults['tablet'],
 			'mobile'         => $defaults['mobile'],
@@ -252,24 +252,24 @@ function saykoai_dynamic_css_blog() {
 		}
 	};
 
-	$blog_title_color        = get_theme_mod( 'blog_title_color', '#1f2937' );
-	$blog_title_hover_color  = get_theme_mod( 'blog_title_hover_color', '#2563eb' );
+	$blog_title_color        = saykoai_theme_mod( 'blog_title_color', '#1f2937' );
+	$blog_title_hover_color  = saykoai_theme_mod( 'blog_title_hover_color', '#2563eb' );
 	$post_category_defaults = function_exists( 'saykoai_get_post_category_defaults' ) ? saykoai_get_post_category_defaults() : array(
 		'color'          => '#9ca3af',
 		'hover_color'    => '#9ca3af',
 		'bg_color'       => 'rgba(0, 0, 0, 0)',
 		'bg_hover_color' => 'rgba(0, 0, 0, 0)',
 	);
-	$blog_post_category_color            = get_theme_mod( 'blog_post_category_color', $post_category_defaults['color'] );
-	$blog_post_category_hover_color      = get_theme_mod( 'blog_post_category_hover_color', $post_category_defaults['hover_color'] );
-	$blog_post_category_bg_color         = get_theme_mod( 'blog_post_category_bg_color', $post_category_defaults['bg_color'] );
-	$blog_post_category_bg_hover_color   = get_theme_mod( 'blog_post_category_bg_hover_color', $post_category_defaults['bg_hover_color'] );
-	$blog_post_category_border_style = get_theme_mod( 'blog_post_category_border_style', 'none' );
-	$blog_post_category_border_color = get_theme_mod( 'blog_post_category_border_color', 'rgba(0, 0, 0, 0)' );
-	$blog_post_category_border_hover_color = get_theme_mod( 'blog_post_category_border_hover_color', 'rgba(0, 0, 0, 0)' );
-	$blog_description_color  = get_theme_mod( 'blog_description_color', '#6b7280' );
-	$blog_date_color         = get_theme_mod( 'blog_date_color', '#9ca3af' );
-	$blog_reading_time_color = get_theme_mod( 'blog_reading_time_color', '#9ca3af' );
+	$blog_post_category_color            = saykoai_theme_mod( 'blog_post_category_color', $post_category_defaults['color'] );
+	$blog_post_category_hover_color      = saykoai_theme_mod( 'blog_post_category_hover_color', $post_category_defaults['hover_color'] );
+	$blog_post_category_bg_color         = saykoai_theme_mod( 'blog_post_category_bg_color', $post_category_defaults['bg_color'] );
+	$blog_post_category_bg_hover_color   = saykoai_theme_mod( 'blog_post_category_bg_hover_color', $post_category_defaults['bg_hover_color'] );
+	$blog_post_category_border_style = saykoai_theme_mod( 'blog_post_category_border_style', 'none' );
+	$blog_post_category_border_color = saykoai_theme_mod( 'blog_post_category_border_color', 'rgba(0, 0, 0, 0)' );
+	$blog_post_category_border_hover_color = saykoai_theme_mod( 'blog_post_category_border_hover_color', 'rgba(0, 0, 0, 0)' );
+	$blog_description_color  = saykoai_theme_mod( 'blog_description_color', '#6b7280' );
+	$blog_date_color         = saykoai_theme_mod( 'blog_date_color', '#9ca3af' );
+	$blog_reading_time_color = saykoai_theme_mod( 'blog_reading_time_color', '#9ca3af' );
 	$css .= " --theme-customizer-blog-title-color: {$blog_title_color};";
 	$css .= " --theme-customizer-blog-title-hover-color: {$blog_title_hover_color};";
 	$css .= " --theme-customizer-blog-post-category-color: {$blog_post_category_color};";
@@ -310,14 +310,14 @@ function saykoai_dynamic_css_blog() {
 		'border_color'       => '#66c71c',
 		'border_hover_color' => '#52a816',
 	);
-	$read_more_bg_color         = get_theme_mod( 'blog_read_more_bg_color', $read_more_defaults['bg_color'] );
-	$read_more_bg_hover_color   = get_theme_mod( 'blog_read_more_bg_hover_color', $read_more_defaults['bg_hover_color'] );
-	$read_more_text_color       = get_theme_mod( 'blog_read_more_text_color', '#ffffff' );
-	$read_more_text_hover_color = get_theme_mod( 'blog_read_more_text_hover_color', '#ffffff' );
-	$read_more_border_style     = get_theme_mod( 'blog_read_more_border_style', 'solid' );
-	$read_more_border_width     = get_theme_mod( 'blog_read_more_border_width', 1 );
-	$read_more_border_color     = get_theme_mod( 'blog_read_more_border_color', $read_more_defaults['border_color'] );
-	$read_more_border_hover     = get_theme_mod( 'blog_read_more_border_hover_color', $read_more_defaults['border_hover_color'] );
+	$read_more_bg_color         = saykoai_theme_mod( 'blog_read_more_bg_color', $read_more_defaults['bg_color'] );
+	$read_more_bg_hover_color   = saykoai_theme_mod( 'blog_read_more_bg_hover_color', $read_more_defaults['bg_hover_color'] );
+	$read_more_text_color       = saykoai_theme_mod( 'blog_read_more_text_color', '#ffffff' );
+	$read_more_text_hover_color = saykoai_theme_mod( 'blog_read_more_text_hover_color', '#ffffff' );
+	$read_more_border_style     = saykoai_theme_mod( 'blog_read_more_border_style', 'solid' );
+	$read_more_border_width     = saykoai_theme_mod( 'blog_read_more_border_width', 1 );
+	$read_more_border_color     = saykoai_theme_mod( 'blog_read_more_border_color', $read_more_defaults['border_color'] );
+	$read_more_border_hover     = saykoai_theme_mod( 'blog_read_more_border_hover_color', $read_more_defaults['border_hover_color'] );
 
 	$css .= " --theme-customizer-blog-read-more-bg-color: {$read_more_bg_color};";
 	$css .= " --theme-customizer-blog-read-more-bg-hover-color: {$read_more_bg_hover_color};";
@@ -329,7 +329,7 @@ function saykoai_dynamic_css_blog() {
 	$css .= " --theme-customizer-blog-read-more-border-hover-color: {$read_more_border_hover};";
 
 	// Read more border radius
-	$read_more_border_radius = get_theme_mod( 'blog_read_more_border_radius', json_encode( array(
+	$read_more_border_radius = saykoai_theme_mod( 'blog_read_more_border_radius', json_encode( array(
 		'desktop'        => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
 		'tablet'         => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
 		'mobile'         => array( 'top' => 4, 'right' => 4, 'bottom' => 4, 'left' => 4, 'unit' => 'px' ),
@@ -357,8 +357,8 @@ function saykoai_dynamic_css_blog() {
 	saykoai_dynamic_css_append_archive_card_spacing( $css, 'blog_card_spacing', 'blog-post-card' );
 
 	$card_gap_default = function_exists( 'saykoai_get_archive_card_gap_default' ) ? (int) saykoai_get_archive_card_gap_default() : 25;
-	$blog_row_gap     = (int) get_theme_mod( 'blog_row_gap', $card_gap_default );
-	$blog_column_gap  = (int) get_theme_mod( 'blog_column_gap', $card_gap_default );
+	$blog_row_gap     = (int) saykoai_theme_mod( 'blog_row_gap', $card_gap_default );
+	$blog_column_gap  = (int) saykoai_theme_mod( 'blog_column_gap', $card_gap_default );
 	$css             .= " --theme-customizer-blog-row-gap: {$blog_row_gap}px;";
 	$css             .= " --theme-customizer-blog-column-gap: {$blog_column_gap}px;";
 

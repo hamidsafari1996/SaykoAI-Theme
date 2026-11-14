@@ -18,23 +18,23 @@ function saykoai_dynamic_css_breadcrumbs() {
 	$css  = '';
 	$mods = get_theme_mods();
 
-	$breadcrumbs_text_color = get_theme_mod( 'breadcrumbs_text_color', '#666666' );
+	$breadcrumbs_text_color = saykoai_theme_mod( 'breadcrumbs_text_color', '#666666' );
 	$css .= " --theme-customizer-breadcrumbs-text-color: {$breadcrumbs_text_color};";
 
-	$breadcrumbs_text_hover_color = get_theme_mod( 'breadcrumbs_text_hover_color', '#333333' );
+	$breadcrumbs_text_hover_color = saykoai_theme_mod( 'breadcrumbs_text_hover_color', '#333333' );
 	if ( ! isset( $mods['breadcrumbs_text_hover_color'] ) && isset( $mods['breadcrumbs_hover_color'] ) && is_string( $mods['breadcrumbs_hover_color'] ) && $mods['breadcrumbs_hover_color'] !== '' ) {
 		$breadcrumbs_text_hover_color = $mods['breadcrumbs_hover_color'];
 	}
 	$css .= " --theme-customizer-breadcrumbs-text-hover-color: {$breadcrumbs_text_hover_color};";
 
-	$breadcrumbs_separator_color = get_theme_mod( 'breadcrumbs_separator_color', '#999999' );
+	$breadcrumbs_separator_color = saykoai_theme_mod( 'breadcrumbs_separator_color', '#999999' );
 	if ( ! isset( $mods['breadcrumbs_separator_color'] ) && isset( $mods['breadcrumbs_link_color'] ) && is_string( $mods['breadcrumbs_link_color'] ) && $mods['breadcrumbs_link_color'] !== '' ) {
 		$breadcrumbs_separator_color = $mods['breadcrumbs_link_color'];
 	}
 	$css .= " --theme-customizer-breadcrumbs-separator-color: {$breadcrumbs_separator_color};";
 
 	// Breadcrumbs Separator Icon
-	$breadcrumb_separator_icon = get_theme_mod( 'breadcrumb_separator_icon', '' );
+	$breadcrumb_separator_icon = saykoai_theme_mod( 'breadcrumb_separator_icon', '' );
 	if ( $breadcrumb_separator_icon ) {
 		$icon_data = is_array( $breadcrumb_separator_icon ) ? $breadcrumb_separator_icon : json_decode( $breadcrumb_separator_icon, true );
 		if ( $icon_data && isset( $icon_data['selected'] ) ) {

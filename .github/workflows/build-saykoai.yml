@@ -162,16 +162,16 @@ jobs:
             echo "::error::inc/build/ is empty. Run npm run build before packaging."
             missing=1
           fi
-          if [ ! -f "$THEME/inc/class-saykoai-plugin-installer.php" ]; then
-            echo "::error::Companion installer is missing: inc/class-saykoai-plugin-installer.php"
+          if [ ! -d "$THEME/inc/src" ]; then
+            echo "::error::inc/src/ source folder is missing from the ZIP."
             missing=1
           fi
-          if [ ! -f "$THEME/inc/build/js/admin-plugin-installer.js" ] && [ ! -f "$THEME/assets/js/admin-plugin-installer.js" ]; then
-            echo "::error::admin-plugin-installer.js is missing from both inc/build/ and assets/js/."
+          if [ ! -f "$THEME/package.json" ] || [ ! -f "$THEME/webpack.config.js" ]; then
+            echo "::error::package.json and webpack.config.js must ship so reviewers can rebuild assets."
             missing=1
           fi
           if [ -d "$THEME/inc/admin" ]; then
-            echo "::error::inc/admin/ must not ship with the theme (admin dashboard moved to saykoai-companion)."
+            echo "::error::inc/admin/ must not ship with the theme."
             missing=1
           fi
           exit $missing

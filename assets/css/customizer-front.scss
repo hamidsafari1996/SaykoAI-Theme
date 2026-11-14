@@ -1084,6 +1084,17 @@ input[type="reset"].sa-btn:hover,
     padding-right: 1.5rem;
 }
 
+.sa-site-footer .footer-widgets {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.sa-site-footer .footer-widgets .widget {
+    margin-bottom: 0;
+}
+
 .sa-site-footer .site-info {
     text-align: center;
     padding: 2rem 0 2.5rem;

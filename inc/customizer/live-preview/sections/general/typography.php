@@ -18,12 +18,12 @@ function saykoai_dynamic_css_typography() {
 	$css = '';
 
 	// Fallback Font Family
-	$fallback_font_family = get_theme_mod( 'fallback_font_family', 'sans-serif' );
+	$fallback_font_family = saykoai_theme_mod( 'fallback_font_family', 'sans-serif' );
 	$css .= " --theme-customizer-fallback-font-family: {$fallback_font_family};";
 
 	// Base Font Typography (use default when empty so fresh install gets Roboto)
 	$base_font_default   = function_exists( 'saykoai_get_default_base_font_typography' ) ? saykoai_get_default_base_font_typography() : '';
-	$base_font_typography = get_theme_mod( 'base_font_typography', $base_font_default );
+	$base_font_typography = saykoai_theme_mod( 'base_font_typography', $base_font_default );
 	if ( $base_font_typography ) {
 		$data = is_array( $base_font_typography ) ? $base_font_typography : json_decode( $base_font_typography, true );
 		if ( $data && is_array( $data ) ) {
@@ -115,7 +115,7 @@ function saykoai_dynamic_css_typography() {
 			$typography_default = saykoai_get_default_breadcrumbs_font_typography_json();
 		}
 
-		$typography_data = get_theme_mod( $setting_name, $typography_default );
+		$typography_data = saykoai_theme_mod( $setting_name, $typography_default );
 		if ( $typography_data ) {
 			$data = is_array( $typography_data ) ? $typography_data : json_decode( $typography_data, true );
 			if ( $data && is_array( $data ) ) {

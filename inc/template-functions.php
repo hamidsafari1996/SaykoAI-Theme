@@ -6,9 +6,9 @@
  */
 
 /**
- * Whether SaykoAI Companion is available.
+ * Whether the optional template engine is loaded.
  *
- * Uses the plugin bootstrap class (Theme Check–compliant; do not use is_plugin_active() in themes).
+ * Uses a bootstrap class check (Theme Check-compliant; do not use is_plugin_active() in themes).
  *
  * @return bool
  */
@@ -56,31 +56,22 @@ function saykoai_body_classes( $classes ) {
 
     // Add sidebar classes on single post and page templates
     if ( is_single() ) {
-		// Check if sidebar is active (custom layout only)
-		$active_sidebar_layout = (int) get_theme_mod('saykoai_active_sidebar_layout', 0);
-		$has_custom_sidebar = $active_sidebar_layout > 0 && get_post_type( $active_sidebar_layout ) === 'sayko_sidebar';
-
 		$post_id_single = get_queried_object_id();
 
 		if ( $post_id_single && saykoai_is_sidebar_disabled_for_post_id( $post_id_single ) ) {
 			$classes[] = 'no-sidebar';
-		} elseif ( $has_custom_sidebar ) {
+		} elseif ( saykoai_single_post_has_sidebar() && saykoai_has_displayable_sidebar() ) {
 			$classes[] = 'has-sidebar';
 		} else {
 			$classes[] = 'no-sidebar';
 		}
     } elseif ( is_page() ) {
-        // Pages: respect layout selection + available sidebars
-        $active_sidebar_layout = (int) get_theme_mod('saykoai_active_sidebar_layout', 0);
-        $has_custom_sidebar = $active_sidebar_layout > 0 && get_post_type( $active_sidebar_layout ) === 'sayko_sidebar';
-        
-        if ( saykoai_pages_has_sidebar() && $has_custom_sidebar ) {
+        if ( saykoai_pages_has_sidebar() && saykoai_has_displayable_sidebar() ) {
             $classes[] = 'has-sidebar';
         } else {
             $classes[] = 'no-sidebar';
         }
     } else {
-        // Other templates
         $classes[] = 'no-sidebar';
 	}
 
@@ -229,232 +220,68 @@ function saykoai_get_llm_single_chat_layout() {
 
 /**
  * Get the header template
- * 
+ *
  * @return string Header template path
  */
 function saykoai_get_header_template() {
-    $template = get_theme_file_path( '/template-parts/header/default.php' );
-    $active_layout_id = saykoai_get_active_header_layout_id();
-
-    // If a header layout is selected, use dynamic template
-    if ( $active_layout_id > 0 ) {
-        $post = get_post( $active_layout_id );
-        if ( $post ) {
-            $post_type = $post->post_type;
-            // Support both old 'sayko_header' post type and new 'saykoai_template' with meta
-            if ( $post_type === 'sayko_header' ) {
-                $template = get_theme_file_path( '/template-parts/header/dynamic.php' );
-            } elseif ( $post_type === 'saykoai_template' ) {
-                // Check if this template is a header type via meta field
-                $driver_type = get_post_meta( $active_layout_id, 'saykoai_template_driver_type', true );
-                if ( $driver_type === 'header' ) {
-        $template = get_theme_file_path( '/template-parts/header/dynamic.php' );
-                }
-            }
-        }
-    }
-
-    return apply_filters( 'saykoai_header_template', $template );
+    return apply_filters( 'saykoai_header_template', get_theme_file_path( '/template-parts/header/default.php' ) );
 }
 
 /**
  * Get the active header layout ID based on context
- * 
+ *
  * @return int Header layout ID, 0 if none
  */
 function saykoai_get_active_header_layout_id() {
-    // Check if we're on a single chat page and a custom header is selected
-    if ( saykoai_is_single_chat_page() ) {
-        $single_chat_header_id = (int) get_theme_mod('llm_single_chat_header', 0);
-        if ( $single_chat_header_id > 0 ) {
-            $post = get_post( $single_chat_header_id );
-            if ( $post ) {
-                $post_type = $post->post_type;
-                // Verify this is a valid header
-                $is_valid_header = false;
-                if ( $post_type === 'sayko_header' ) {
-                    $is_valid_header = true;
-                } elseif ( $post_type === 'saykoai_template' ) {
-                    $driver_type = get_post_meta( $single_chat_header_id, 'saykoai_template_driver_type', true );
-                    if ( $driver_type === 'header' ) {
-                        $is_valid_header = true;
-                    }
-                }
-                
-                if ( $is_valid_header ) {
-                    return $single_chat_header_id;
-                }
-            }
-        }
-    }
-    
-    // Fall back to default header
-    return (int) get_theme_mod('saykoai_active_header_layout', 0);
+    return (int) apply_filters( 'saykoai_active_header_layout_id', 0 );
 }
 
 /**
  * Include the header template
  */
 function saykoai_header() {
-
-    // Disable header when post / page / layout-template meta asks to hide chrome (includes Gutenberg archives & 404 layout shells).
     if ( ! saykoai_should_show_header() ) {
         return;
     }
 
-
-
-    $template = saykoai_get_header_template();
-    $active_layout_id = saykoai_get_active_header_layout_id();
-
-    if ( file_exists( $template ) ) {
-        if ( basename( $template ) === 'dynamic.php' ) {
-            echo '<header id="sa-masthead" class="site-header sa-site-header" data-effect="' . esc_attr(get_theme_mod('header_effects', 'default')) . '"' . (get_theme_mod('header_sticky_enabled', false) ? ' data-sticky="true"' : '') . '><div class="sa-container">';
-            if ( $active_layout_id > 0 ) {
-                // Render Gutenberg content of the selected header layout
-                $post = get_post( $active_layout_id );
-                if ( $post ) {
-                    $post_type = $post->post_type;
-                    // Verify this is a valid header post type
-                    $is_valid_header = false;
-                    if ( $post_type === 'sayko_header' ) {
-                        $is_valid_header = true;
-                    } elseif ( $post_type === 'saykoai_template' ) {
-                        $driver_type = get_post_meta( $active_layout_id, 'saykoai_template_driver_type', true );
-                        if ( $driver_type === 'header' ) {
-                            $is_valid_header = true;
-                        }
-                    }
-                    
-                    if ( $is_valid_header ) {
-                    $can_view = ( 'publish' === $post->post_status ) || current_user_can( 'edit_post', $active_layout_id );
-                    if ( $can_view ) {
-                        $content = $post->post_content;
-                            if ( ! empty( $content ) ) {
-                        echo do_blocks( $content );
-                            }
-                        }
-                    }
-                }
-            }
-            echo '</div></header>';
-        } else {
-            get_template_part( 'template-parts/header/default' );
-        }
+    if ( apply_filters( 'saykoai_render_custom_header', false ) ) {
+        return;
     }
+
+    get_template_part( 'template-parts/header/default' );
 }
 
 /**
  * Get the active footer layout ID based on context
- * 
+ *
  * @return int Footer layout ID, 0 if none
  */
 function saykoai_get_active_footer_layout_id() {
-    // Check if we're on a single chat page and a custom footer is selected
-    if ( saykoai_is_single_chat_page() ) {
-        $single_chat_footer_id = (int) get_theme_mod('llm_single_chat_footer', 0);
-        if ( $single_chat_footer_id > 0 ) {
-            $post = get_post( $single_chat_footer_id );
-            if ( $post ) {
-                $post_type = $post->post_type;
-                // Verify this is a valid footer
-                $is_valid_footer = false;
-                if ( $post_type === 'sayko_footer' ) {
-                    $is_valid_footer = true;
-                } elseif ( $post_type === 'saykoai_template' ) {
-                    $driver_type = get_post_meta( $single_chat_footer_id, 'saykoai_template_driver_type', true );
-                    if ( $driver_type === 'footer' ) {
-                        $is_valid_footer = true;
-                    }
-                }
-                
-                if ( $is_valid_footer ) {
-                    return $single_chat_footer_id;
-                }
-            }
-        }
-    }
-    
-    // Fall back to default footer
-    return (int) get_theme_mod('saykoai_active_footer_layout', 0);
+    return (int) apply_filters( 'saykoai_active_footer_layout_id', 0 );
 }
 
 /**
  * Get the footer template
- * 
+ *
  * @return string Footer template path
  */
 function saykoai_get_footer_template() {
-    $template = get_theme_file_path( '/template-parts/footer/default.php' );
-    $active_layout_id = saykoai_get_active_footer_layout_id();
-
-    // If a footer layout is selected, use dynamic template
-    if ( $active_layout_id > 0 ) {
-        $post = get_post( $active_layout_id );
-        if ( $post ) {
-            $post_type = $post->post_type;
-            // Support both old 'sayko_footer' post type and new 'saykoai_template' with meta
-            if ( $post_type === 'sayko_footer' ) {
-                $template = get_theme_file_path( '/template-parts/footer/dynamic.php' );
-            } elseif ( $post_type === 'saykoai_template' ) {
-                // Check if this template is a footer type via meta field
-                $driver_type = get_post_meta( $active_layout_id, 'saykoai_template_driver_type', true );
-                if ( $driver_type === 'footer' ) {
-        $template = get_theme_file_path( '/template-parts/footer/dynamic.php' );
-                }
-            }
-        }
-    }
-
-    return apply_filters( 'saykoai_footer_template', $template );
+    return apply_filters( 'saykoai_footer_template', get_theme_file_path( '/template-parts/footer/default.php' ) );
 }
 
 /**
- * Include the footer template or render blocks for selected layout
+ * Include the footer template
  */
 function saykoai_footer() {
-
     if ( ! saykoai_should_show_footer() ) {
         return;
     }
 
-    $template = saykoai_get_footer_template();
-    $active_layout_id = saykoai_get_active_footer_layout_id();
-
-    if ( file_exists( $template ) ) {
-        if ( basename( $template ) === 'dynamic.php' ) {
-            echo '<footer id="sa-colophon" class="site-footer sa-site-footer"><div class="sa-container">';
-            if ( $active_layout_id > 0 ) {
-                $post = get_post( $active_layout_id );
-                if ( $post ) {
-                    $post_type = $post->post_type;
-                    // Verify this is a valid footer post type
-                    $is_valid_footer = false;
-                    if ( $post_type === 'sayko_footer' ) {
-                        $is_valid_footer = true;
-                    } elseif ( $post_type === 'saykoai_template' ) {
-                        $driver_type = get_post_meta( $active_layout_id, 'saykoai_template_driver_type', true );
-                        if ( $driver_type === 'footer' ) {
-                            $is_valid_footer = true;
-                        }
-                    }
-                    
-                    if ( $is_valid_footer ) {
-                    $can_view = ( 'publish' === $post->post_status ) || current_user_can( 'edit_post', $active_layout_id );
-                    if ( $can_view ) {
-                            $content = $post->post_content;
-                            if ( ! empty( $content ) ) {
-                                echo do_blocks( $content );
-                            }
-                        }
-                    }
-                }
-            }
-            echo '</div></footer>';
-        } else {
-            get_template_part( 'template-parts/footer/default' );
-        }
+    if ( apply_filters( 'saykoai_render_custom_footer', false ) ) {
+        return;
     }
+
+    get_template_part( 'template-parts/footer/default' );
 }
 
 /**
@@ -503,90 +330,96 @@ function saykoai_get_sidebar_position() {
 }
 
 /**
- * Render dynamic sidebar layout if selected
+ * Whether a sidebar has widgets or a builder layout.
+ *
+ * @return bool
+ */
+function saykoai_has_displayable_sidebar() {
+    if ( apply_filters( 'saykoai_has_builder_sidebar', false ) ) {
+        return true;
+    }
+
+    return is_active_sidebar( 'sidebar-1' );
+}
+
+/**
+ * Attributes for the sidebar wrapper.
+ *
+ * @param string $scope_class Scope class (single-post-sidebar or page-sidebar).
+ * @param string $layout      Layout slug.
+ * @return array
+ */
+function saykoai_get_sidebar_wrapper_attributes( $scope_class, $layout ) {
+    $sidebar_sticky_enabled      = get_theme_mod( 'sidebar_sticky_enabled', false );
+    $sidebar_visibility          = get_theme_mod( 'sidebar_visibility', '' );
+    $sidebar_mobile_position_raw = get_theme_mod( 'sidebar_mobile_position', wp_json_encode( array( 'selected' => 'top' ) ) );
+    $sidebar_mobile_position_data = is_string( $sidebar_mobile_position_raw ) ? json_decode( $sidebar_mobile_position_raw, true ) : $sidebar_mobile_position_raw;
+    $sidebar_mobile_position     = isset( $sidebar_mobile_position_data['selected'] ) ? $sidebar_mobile_position_data['selected'] : 'top';
+
+    $classes = array( 'widget-area', $scope_class );
+    if ( $sidebar_sticky_enabled ) {
+        $classes[] = 'sticky';
+    }
+
+    $classes[] = 'sidebar-' . str_replace( '-sidebar', '', $layout );
+
+    if ( $sidebar_visibility ) {
+        $data = is_array( $sidebar_visibility ) ? $sidebar_visibility : json_decode( $sidebar_visibility, true );
+        if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {
+            if ( ( $data['desktop'] ?? 'visible' ) !== 'visible' ) {
+                $classes[] = 'hidden-desktop';
+            }
+            if ( ( $data['tablet'] ?? 'visible' ) !== 'visible' ) {
+                $classes[] = 'hidden-tablet';
+            }
+            if ( ( $data['mobile'] ?? 'visible' ) !== 'visible' ) {
+                $classes[] = 'hidden-mobile';
+            }
+        }
+    }
+
+    return array(
+        'class'           => implode( ' ', $classes ),
+        'layout'          => $layout,
+        'mobile_position' => $sidebar_mobile_position,
+    );
+}
+
+/**
+ * Render the sidebar widget area.
  */
 function saykoai_sidebar() {
-    // Determine context and whether sidebar should be shown
     $is_single = is_single();
     $is_page   = is_page();
-    
+
     if ( $is_single ) {
         if ( ! saykoai_single_post_has_sidebar() ) {
             return;
         }
-        $layout = saykoai_get_single_post_layout();
+        $layout      = saykoai_get_single_post_layout();
         $scope_class = 'single-post-sidebar';
     } elseif ( $is_page ) {
         if ( ! saykoai_pages_has_sidebar() ) {
             return;
         }
-        $layout = saykoai_get_pages_layout();
+        $layout      = saykoai_get_pages_layout();
         $scope_class = 'page-sidebar';
     } else {
         return;
     }
 
-    $active_layout_id = (int) get_theme_mod('saykoai_active_sidebar_layout', 0);
-    
-    // Get additional sidebar settings
-    $sidebar_sticky_enabled = get_theme_mod('sidebar_sticky_enabled', false);
-    $sidebar_visibility = get_theme_mod('sidebar_visibility', '');
-    $sidebar_mobile_position_raw = get_theme_mod('sidebar_mobile_position', json_encode(['selected' => 'top']));
-    $sidebar_mobile_position_data = is_string($sidebar_mobile_position_raw) ? json_decode($sidebar_mobile_position_raw, true) : $sidebar_mobile_position_raw;
-    $sidebar_mobile_position = isset($sidebar_mobile_position_data['selected']) ? $sidebar_mobile_position_data['selected'] : 'top';
-    
-    // Build CSS classes
-    $classes = array('widget-area', $scope_class);
-    if ($sidebar_sticky_enabled) {
-        $classes[] = 'sticky';
-    }
-    
-    // Add layout-specific classes
-    $classes[] = 'sidebar-' . str_replace('-sidebar', '', $layout);
-    
-    // Add visibility classes based on settings
-    if ($sidebar_visibility) {
-        $data = is_array($sidebar_visibility) ? $sidebar_visibility : json_decode($sidebar_visibility, true);
-        if ($data && is_array($data) && isset($data['_is_responsive'])) {
-            if (($data['desktop'] ?? 'visible') !== 'visible') {
-                $classes[] = 'hidden-desktop';
-            }
-            if (($data['tablet'] ?? 'visible') !== 'visible') {
-                $classes[] = 'hidden-tablet';
-            }
-            if (($data['mobile'] ?? 'visible') !== 'visible') {
-                $classes[] = 'hidden-mobile';
-            }
-        }
-    }
-    
-    $class_string = implode( ' ', $classes );
-
-    echo '<aside id="sidebar" class="' . esc_attr( $class_string ) . '" data-position="' . esc_attr( $layout ) . '" data-mobile-position="' . esc_attr( $sidebar_mobile_position ) . '">';
-
-    if ( $active_layout_id > 0 ) {
-        $post = get_post( $active_layout_id );
-        if ( $post ) {
-            $post_type         = $post->post_type;
-            $is_valid_sidebar  = false;
-            if ( 'sayko_sidebar' === $post_type ) {
-                $is_valid_sidebar = true;
-            } elseif ( 'saykoai_template' === $post_type ) {
-                $driver_type = get_post_meta( $active_layout_id, 'saykoai_template_driver_type', true );
-                if ( 'sidebar' === $driver_type ) {
-                    $is_valid_sidebar = true;
-                }
-            }
-
-            if ( $is_valid_sidebar ) {
-                $can_view = ( 'publish' === $post->post_status ) || current_user_can( 'edit_post', $active_layout_id );
-                if ( $can_view && ! empty( $post->post_content ) ) {
-                    echo do_blocks( $post->post_content );
-                }
-            }
-        }
+    if ( apply_filters( 'saykoai_render_custom_sidebar', false ) ) {
+        return;
     }
 
+    if ( ! is_active_sidebar( 'sidebar-1' ) ) {
+        return;
+    }
+
+    $attrs = saykoai_get_sidebar_wrapper_attributes( $scope_class, $layout );
+
+    echo '<aside id="sidebar" class="' . esc_attr( $attrs['class'] ) . '" data-position="' . esc_attr( $attrs['layout'] ) . '" data-mobile-position="' . esc_attr( $attrs['mobile_position'] ) . '">';
+    dynamic_sidebar( 'sidebar-1' );
     echo '</aside>';
 }
 
@@ -1114,108 +947,19 @@ function saykoai_render_single_post_breadcrumb() {
 }
 
 /**
- * Render default single post sharing links.
- */
-function saykoai_render_single_post_share_links() {
-    $permalink      = get_permalink();
-    $encoded_url    = rawurlencode( $permalink );
-    $encoded_title  = rawurlencode( get_the_title() );
-
-    $share_links = array(
-        'x'        => array(
-            'url'   => 'https://x.com/intent/tweet?url=' . $encoded_url . '&text=' . $encoded_title,
-            'label' => 'X',
-            'icon'  => 'x',
-        ),
-        'linkedin' => array(
-            'url'   => 'https://www.linkedin.com/sharing/share-offsite/?url=' . $encoded_url,
-            'label' => 'LinkedIn',
-            'icon'  => 'linkedin',
-        ),
-        'facebook' => array(
-            'url'   => 'https://www.facebook.com/sharer/sharer.php?u=' . $encoded_url,
-            'label' => 'Facebook',
-            'icon'  => 'facebook',
-        ),
-    );
-
-    echo '<div class="sa-post-share-box" aria-label="' . esc_attr__( 'Share this post', 'saykoai' ) . '">';
-    foreach ( $share_links as $key => $share_link ) {
-        echo '<a class="sa-share-link sa-share-' . esc_attr( $key ) . '" href="' . esc_url( $share_link['url'] ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $share_link['label'] ) . '">';
-        saykoai_get_social_icon( $share_link['icon'] );
-        echo '</a>';
-    }
-
-    echo '<a href="#" class="sa-copy-post-link" data-post-link="' . esc_url( $permalink ) . '" aria-label="' . esc_attr__( 'Copy post link', 'saykoai' ) . '"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122.88 122.88"><path d="M60.54,34.07A7.65,7.65,0,0,1,49.72,23.25l13-12.95a35.38,35.38,0,0,1,49.91,0l.07.08a35.37,35.37,0,0,1-.07,49.83l-13,12.95A7.65,7.65,0,0,1,88.81,62.34l13-13a20.08,20.08,0,0,0,0-28.23l-.11-.11a20.08,20.08,0,0,0-28.2.07l-12.95,13Zm14,3.16A7.65,7.65,0,0,1,85.31,48.05L48.05,85.31A7.65,7.65,0,0,1,37.23,74.5L74.5,37.23ZM62.1,89.05A7.65,7.65,0,0,1,72.91,99.87l-12.7,12.71a35.37,35.37,0,0,1-49.76.14l-.28-.27a35.38,35.38,0,0,1,.13-49.78L23,50A7.65,7.65,0,1,1,33.83,60.78L21.12,73.49a20.09,20.09,0,0,0,0,28.25l0,0a20.07,20.07,0,0,0,28.27,0L62.1,89.05Z"></path></svg></a>';
-    echo '</div>';
-}
-
-/**
  * Render dynamic single post layout if selected, else default content template
  */
 function saykoai_single_post_layout() {
-    // Only render custom layout on single post pages
     if ( ! is_single() ) {
         get_template_part( 'template-parts/content', get_post_type() );
         return;
     }
 
-    $active_layout_id = (int) get_theme_mod('saykoai_active_single_post_layout', 0);
     $layout_classes = saykoai_get_single_post_classes();
     $show_title = saykoai_single_post_show_title();
 
-    if ( $active_layout_id > 0 ) {
-        $post_obj = get_post( $active_layout_id );
-        if ( $post_obj ) {
-            $post_type = $post_obj->post_type;
-            // Verify this is a valid single post template
-            $is_valid_single_post = false;
-            if ( $post_type === 'sayko_single_post' ) {
-                $is_valid_single_post = true;
-            } elseif ( $post_type === 'saykoai_template' ) {
-                $driver_type = get_post_meta( $active_layout_id, 'saykoai_template_driver_type', true );
-                if ( $driver_type === 'single_post' ) {
-                    $is_valid_single_post = true;
-                }
-            }
-            
-            if ( $is_valid_single_post ) {
-            $can_view = ( 'publish' === $post_obj->post_status ) || current_user_can( 'edit_post', $active_layout_id );
-            if ( $can_view ) {
-                    echo '<div class="' . esc_attr( implode( ' ', $layout_classes ) ) . '">';
-                    // Render the template content (which may include post content blocks)
-                    // The post data is already set up by the_post() in single.php
-                    echo '<div class="is-layout-constrained">';
-                    $content = $post_obj->post_content;
-                    if ( ! empty( $content ) ) {
-                        echo do_blocks( $content );
-                    } else {
-                        // If template is empty, show title and post content as fallback
-                        echo '<article id="post-' . get_the_ID() . '" class="' . esc_attr(implode(' ', get_post_class())) . '">';
-                if ( $show_title ) {
-                    echo '<header class="entry-header">';
-                    the_title( '<h1 class="entry-title">', '</h1>' );
-                    echo '</header>';
-                }
-                saykoai_render_single_post_excerpt();
-                echo '<div class="entry-content is-layout-constrained">';
-                        the_content();
-                        wp_link_pages(
-                            array(
-                                'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'saykoai' ),
-                                'after'  => '</div>',
-                            )
-                        );
-                echo '</div>';
-                        echo '</article>';
-                    }
-                    echo '</div>'; // Close is-layout-constrained
-                
-                echo '</div>'; // Close layout container
-                return;
-                }
-            }
-        }
+    if ( apply_filters( 'saykoai_render_custom_single_post', false ) ) {
+        return;
     }
 
     // Fallback to structured default single post layout (layout classes on article for sidebar pairing).
@@ -1254,9 +998,11 @@ function saykoai_single_post_layout() {
     ) . '</span>';
     echo '</div>';
     echo '</div>';
-    echo '<div class="sa-single-meta-right">';
-    saykoai_render_single_post_share_links();
-    echo '</div>';
+    if ( has_action( 'saykoai_single_post_meta_extra' ) ) {
+        echo '<div class="sa-single-meta-right">';
+        do_action( 'saykoai_single_post_meta_extra' );
+        echo '</div>';
+    }
     echo '</div>';
     echo '<hr class="sa-single-divider sa-single-divider-bottom" />';
 
@@ -1303,8 +1049,6 @@ function saykoai_single_post_layout() {
     if ( saykoai_single_post_should_display_comments() ) {
         comments_template();
     }
-
-    echo '<script>(function(){"use strict";document.addEventListener("click",function(e){var btn=e.target.closest(".sa-copy-post-link");if(!btn){return;}e.preventDefault();var link=btn.getAttribute("data-post-link")||"";if(!link){return;}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link);}else{var input=document.createElement("input");input.value=link;document.body.appendChild(input);input.select();document.execCommand("copy");document.body.removeChild(input);}btn.classList.add("copied");setTimeout(function(){btn.classList.remove("copied");},1200);});})();</script>';
 
     echo '</article>';
 }
@@ -1388,80 +1132,54 @@ add_filter('body_class', function($classes) {
 });
 
 /**
- * Add data attributes to body for single post and categories settings
+ * Attach archive/single visibility flags to the body without printing a raw script tag.
  */
-add_action('wp_head', function() {
-    // Author archive data attributes
-    if (is_author()) {
-        $layout = saykoai_get_author_layout();
-        $show_title = saykoai_author_show_title() ? '1' : '0';
-        $show_image = get_theme_mod('author_show_image', true) ? '1' : '0';
-        $show_post_title = get_theme_mod('author_show_post_title', true) ? '1' : '0';
-        $show_excerpt = get_theme_mod('author_show_excerpt', true) ? '1' : '0';
-        $show_date = get_theme_mod('author_show_date', true) ? '1' : '0';
-        $show_read_more = get_theme_mod('author_show_read_more', true) ? '1' : '0';
-        $show_reading_time = get_theme_mod('author_show_reading_time', true) ? '1' : '0';
-        echo '<script>
-            (function() { "use strict";
-            document.addEventListener("DOMContentLoaded", function() {
-                if (document.body) {
-                    document.body.setAttribute("data-author-layout", "' . esc_js($layout) . '");
-                    document.body.setAttribute("data-author-show-title", "' . $show_title . '");
-                    document.body.setAttribute("data-author-show-image", "' . $show_image . '");
-                    document.body.setAttribute("data-author-show-post-title", "' . $show_post_title . '");
-                    document.body.setAttribute("data-author-show-excerpt", "' . $show_excerpt . '");
-                    document.body.setAttribute("data-author-show-date", "' . $show_date . '");
-                    document.body.setAttribute("data-author-show-read-more", "' . $show_read_more . '");
-                    document.body.setAttribute("data-author-show-reading-time", "' . $show_reading_time . '");
-                }
-            });
-            })();
-        </script>';
-    }
-    // Search archive data attributes
-    if (is_search()) {
-        $layout = saykoai_get_search_layout();
-        $show_title = saykoai_search_show_title() ? '1' : '0';
-        $show_image = get_theme_mod('search_show_image', true) ? '1' : '0';
-        $show_post_title = get_theme_mod('search_show_post_title', true) ? '1' : '0';
-        $show_excerpt = get_theme_mod('search_show_excerpt', true) ? '1' : '0';
-        $show_date = get_theme_mod('search_show_date', true) ? '1' : '0';
-        $show_read_more = get_theme_mod('search_show_read_more', true) ? '1' : '0';
-        $show_reading_time = get_theme_mod('search_show_reading_time', true) ? '1' : '0';
-        echo '<script>
-            (function() { "use strict";
-            document.addEventListener("DOMContentLoaded", function() {
-                if (document.body) {
-                    document.body.setAttribute("data-search-layout", "' . esc_js($layout) . '");
-                    document.body.setAttribute("data-search-show-title", "' . $show_title . '");
-                    document.body.setAttribute("data-search-show-image", "' . $show_image . '");
-                    document.body.setAttribute("data-search-show-post-title", "' . $show_post_title . '");
-                    document.body.setAttribute("data-search-show-excerpt", "' . $show_excerpt . '");
-                    document.body.setAttribute("data-search-show-date", "' . $show_date . '");
-                    document.body.setAttribute("data-search-show-read-more", "' . $show_read_more . '");
-                    document.body.setAttribute("data-search-show-reading-time", "' . $show_reading_time . '");
-                }
-            });
-            })();
-        </script>';
-    }
-    
-    // Single post data attributes
-    if ( is_single() ) {
-        $show_excerpt = saykoai_single_post_show_excerpt() ? '1' : '0';
-        echo '<script>
-            (function() { "use strict";
-            document.addEventListener("DOMContentLoaded", function() {
-                if (document.body) {
-                    document.body.setAttribute("data-single-post-show-excerpt", "' . $show_excerpt . '");
-                }
-            });
-            })();
-        </script>';
-    }
+function saykoai_enqueue_body_data_attributes() {
+	if ( is_admin() || ! wp_script_is( 'saykoai-main', 'enqueued' ) ) {
+		return;
+	}
 
-    // Pages data attributes not needed - using PHP conditional rendering
-});
+	$attrs = array();
+
+	if ( is_author() ) {
+		$attrs['data-author-layout']            = saykoai_get_author_layout();
+		$attrs['data-author-show-title']        = saykoai_author_show_title() ? '1' : '0';
+		$attrs['data-author-show-image']        = get_theme_mod( 'author_show_image', true ) ? '1' : '0';
+		$attrs['data-author-show-post-title']   = get_theme_mod( 'author_show_post_title', true ) ? '1' : '0';
+		$attrs['data-author-show-excerpt']      = get_theme_mod( 'author_show_excerpt', true ) ? '1' : '0';
+		$attrs['data-author-show-date']         = get_theme_mod( 'author_show_date', true ) ? '1' : '0';
+		$attrs['data-author-show-read-more']    = get_theme_mod( 'author_show_read_more', true ) ? '1' : '0';
+		$attrs['data-author-show-reading-time'] = get_theme_mod( 'author_show_reading_time', true ) ? '1' : '0';
+	}
+
+	if ( is_search() ) {
+		$attrs['data-search-layout']            = saykoai_get_search_layout();
+		$attrs['data-search-show-title']        = saykoai_search_show_title() ? '1' : '0';
+		$attrs['data-search-show-image']        = get_theme_mod( 'search_show_image', true ) ? '1' : '0';
+		$attrs['data-search-show-post-title']   = get_theme_mod( 'search_show_post_title', true ) ? '1' : '0';
+		$attrs['data-search-show-excerpt']      = get_theme_mod( 'search_show_excerpt', true ) ? '1' : '0';
+		$attrs['data-search-show-date']         = get_theme_mod( 'search_show_date', true ) ? '1' : '0';
+		$attrs['data-search-show-read-more']    = get_theme_mod( 'search_show_read_more', true ) ? '1' : '0';
+		$attrs['data-search-show-reading-time'] = get_theme_mod( 'search_show_reading_time', true ) ? '1' : '0';
+	}
+
+	if ( is_single() ) {
+		$attrs['data-single-post-show-excerpt'] = saykoai_single_post_show_excerpt() ? '1' : '0';
+	}
+
+	if ( empty( $attrs ) ) {
+		return;
+	}
+
+	$js = 'document.addEventListener("DOMContentLoaded",function(){var b=document.body;if(!b){return;}';
+	foreach ( $attrs as $name => $value ) {
+		$js .= 'b.setAttribute(' . wp_json_encode( $name ) . ',' . wp_json_encode( (string) $value ) . ');';
+	}
+	$js .= '});';
+
+	wp_add_inline_script( 'saykoai-main', $js, 'after' );
+}
+add_action( 'wp_enqueue_scripts', 'saykoai_enqueue_body_data_attributes', 20 );
 
 /**
  * Get pages layout settings
@@ -1805,68 +1523,7 @@ function saykoai_render_categories_gutenberg_archive( $show_title ) {
         return false;
     }
 
-    $template_id = saykoai_get_archive_gutenberg_layout_post_id();
-    if ( ! $template_id ) {
-        return false;
-    }
-
-    $post = get_post( $template_id );
-    if ( ! $post ) {
-        return false;
-    }
-
-    $is_valid_layout = false;
-    if ( 'sayko_template' === $post->post_type ) {
-        $is_valid_layout = true;
-    } elseif ( 'saykoai_template' === $post->post_type ) {
-        $driver_type = get_post_meta( $template_id, 'saykoai_template_driver_type', true );
-        $is_valid_layout = ( 'layout' === $driver_type );
-    }
-
-    if ( ! $is_valid_layout ) {
-        return false;
-    }
-
-    $can_view = ( 'publish' === $post->post_status ) || current_user_can( 'edit_post', $template_id );
-    if ( ! $can_view ) {
-        return false;
-    }
-
-    $content = $post->post_content;
-    if ( '' === trim( (string) $content ) ) {
-        return false;
-    }
-
-    if ( $show_title ) {
-        if ( is_author() ) {
-            echo '<h1 class="page-title author-title">' . esc_html( get_the_author() ) . '</h1>';
-            $desc = get_the_author_meta( 'description' );
-            if ( $desc ) {
-                echo '<p class="archive-description author-description">' . esc_html( $desc ) . '</p>';
-            }
-        } elseif ( is_search() ) {
-            echo '<h1 class="page-title search-title">' . esc_html( get_search_query() ) . '</h1>';
-        } elseif ( is_home() ) {
-            saykoai_render_blog_archive_header();
-        } elseif ( is_category() ) {
-            echo '<h1 class="page-title category-title">' . esc_html( single_cat_title( '', false ) ) . '</h1>';
-        } else {
-            the_archive_title( '<h1 class="page-title category-title">', '</h1>' );
-        }
-        if ( ! is_home() ) {
-            the_archive_description( '<p class="archive-description">', '</p>' );
-        }
-    }
-
-    echo '<div class="saykoai-archive-gutenberg-entry entry-content">';
-    if ( function_exists( 'do_blocks' ) ) {
-        echo do_blocks( $content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted Gutenberg layout content.
-    } else {
-        echo apply_filters( 'the_content', $content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted Gutenberg layout content.
-    }
-    echo '</div>';
-
-    return true;
+    return (bool) apply_filters( 'saykoai_render_custom_archive_layout', false, $show_title );
 }
 
 /**
@@ -2054,38 +1711,6 @@ add_action('pre_get_posts', function($query) {
         }
     }
 });
-
-/**
- * Force SaykoAI single post builder to take priority over other single post templates
- */
-add_filter('template_include', function($template) {
-    if ( is_singular('post') ) {
-        $active_layout_id = (int) get_theme_mod('saykoai_active_single_post_layout', 0);
-        if ( $active_layout_id > 0 ) {
-            $post_obj = get_post( $active_layout_id );
-            if ( $post_obj ) {
-                $post_type = $post_obj->post_type;
-                $is_valid = false;
-                if ( $post_type === 'sayko_single_post' ) {
-                    $is_valid = true;
-                } elseif ( $post_type === 'saykoai_template' ) {
-                    $driver_type = get_post_meta( $active_layout_id, 'saykoai_template_driver_type', true );
-                    if ( $driver_type === 'single_post' ) {
-                        $is_valid = true;
-                    }
-                }
-                
-                if ( $is_valid ) {
-            $our_single = get_theme_file_path( '/single.php' );
-            if ( file_exists( $our_single ) ) {
-                return $our_single;
-                    }
-                }
-            }
-        }
-    }
-    return $template;
-}, 9999);
 
 // Remove custom template meta box from post edit screen (if any)
 add_action('admin_menu', function() {

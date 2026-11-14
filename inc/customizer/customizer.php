@@ -49,14 +49,12 @@ require_once get_template_directory() . '/inc/customizer/controls/manage-options
 // Load section classes
 require_once get_template_directory() . '/inc/customizer/options/general/general.php';
 require_once get_template_directory() . '/inc/customizer/options/general/notification.php';
-require_once get_template_directory() . '/inc/customizer/options/general/cursor.php';
 require_once get_template_directory() . '/inc/customizer/options/general/layout.php';
 require_once get_template_directory() . '/inc/customizer/options/general/buttons.php';
 require_once get_template_directory() . '/inc/customizer/options/general/breadcrumbs.php';
 require_once get_template_directory() . '/inc/customizer/options/general/comments-defaults.php';
 require_once get_template_directory() . '/inc/customizer/options/general/comments.php';
 require_once get_template_directory() . '/inc/customizer/options/general/scroll-to-top.php';
-require_once get_template_directory() . '/inc/customizer/options/general/manage-options.php';
 require_once get_template_directory() . '/inc/customizer/options/general/header.php';
 require_once get_template_directory() . '/inc/customizer/options/general/footer.php';
 require_once get_template_directory() . '/inc/customizer/options/general/typography.php';
@@ -73,24 +71,14 @@ require_once get_template_directory() . '/inc/customizer/options/post-types/auth
 require_once get_template_directory() . '/inc/customizer/options/post-types/search.php';
 require_once get_template_directory() . '/inc/customizer/options/post-types/error-404.php';
 require_once get_template_directory() . '/inc/customizer/options/core/wordpress-core.php';
-require_once get_template_directory() . '/inc/customizer/options/llm/single-chat.php';
-// PMPro presentational options (only load if PMPro is active)
-if ( function_exists( 'pmpro_getAllLevels' ) || class_exists( 'PMPro' ) ) {
-	require_once get_template_directory() . '/inc/customizer/options/PMPro/membership-login-page.php';
-	require_once get_template_directory() . '/inc/customizer/options/PMPro/blocks.php';
-	require_once get_template_directory() . '/inc/customizer/options/PMPro/blocks-button.php';
-	require_once get_template_directory() . '/inc/customizer/options/PMPro/blocks-tag-a.php';
-	require_once get_template_directory() . '/inc/customizer/options/PMPro/tables.php';
-}
+require_once get_template_directory() . '/inc/customizer/options/general/manage-options.php';
 
 add_action('customize_register', function($wp_customize) {
 	require get_template_directory() . '/inc/classes/class-saykoai-group-title.php';
-	require get_template_directory() . '/inc/classes/class-saykoai-pro-button.php';
 
 	// Ensure WordPress recognizes our custom section type
 	if (method_exists($wp_customize, 'register_section_type')) {
 		$wp_customize->register_section_type('SaykoAI_Group_Title');
-		$wp_customize->register_section_type('SaykoAI_Pro_Button');
 	}
 
 	$wp_customize->get_setting('blogname')->transport = 'postMessage';
@@ -112,34 +100,6 @@ add_action('customize_register', function($wp_customize) {
 		$wp_customize->remove_section('header_image');
 		$wp_customize->remove_section('colors');
 	}
-
-	// Pro purchase button at the top of General Options
-	$wp_customize->add_section(
-		new SaykoAI_Pro_Button(
-			$wp_customize,
-			'saykoai_pro_button',
-			[
-				'title'           => esc_html__( 'Get SaykoAI Pro', 'saykoai' ),
-				'priority'        => 0,
-				'button_url'      => 'https://saykoai.site/#Pricing',
-				'button_text'     => esc_html__( 'Get SaykoAI Pro', 'saykoai' ),
-				'active_callback' => '__return_true',
-			]
-		)
-	);
-	$wp_customize->add_setting(
-		'saykoai_pro_button_dummy',
-		[
-			'sanitize_callback' => '__return_empty_string',
-		]
-	);
-	$wp_customize->add_control(
-		'saykoai_pro_button_dummy',
-		[
-			'type'    => 'hidden',
-			'section' => 'saykoai_pro_button',
-		]
-	);
 
 	// Register main panels
 	// Root-level non-clickable title above the first page list
@@ -187,53 +147,6 @@ add_action('customize_register', function($wp_customize) {
 		'section' => 'saykoai_root_post_type_title',
 	]);
 
-	// Root-level non-clickable title for LLM group
-	$wp_customize->add_section(
-		new SaykoAI_Group_Title(
-			$wp_customize,
-			'saykoai_root_llm_title',
-			[
-				'title'            => esc_html__('LLM', 'saykoai'),
-				'priority'         => 10,
-				'kind'             => 'option',
-				'active_callback'  => '__return_true',
-			]
-		)
-	);
-	$wp_customize->add_setting('saykoai_root_llm_title_dummy', [
-		'sanitize_callback' => '__return_empty_string',
-	]);
-	$wp_customize->add_control('saykoai_root_llm_title_dummy', [
-		'type'    => 'hidden',
-		'section' => 'saykoai_root_llm_title',
-	]);
-
-	// Sections under LLM are registered by their respective class files
-	// OpenAI (priority 11), Custom AI Model (priority 12), Single Chat (priority 13)
-
-	// Root-level non-clickable title for PMPro group (only if PMPro is active)
-	if ( function_exists( 'pmpro_getAllLevels' ) || class_exists( 'PMPro' ) ) {
-		$wp_customize->add_section(
-			new SaykoAI_Group_Title(
-				$wp_customize,
-				'saykoai_root_pmpro_title',
-				[
-					'title'            => esc_html__('PMPro', 'saykoai'),
-					'priority'         => 20, // After LLM (priority 10)
-					'kind'             => 'option',
-					'active_callback'  => '__return_true',
-				]
-			)
-		);
-		$wp_customize->add_setting('saykoai_root_pmpro_title_dummy', [
-			'sanitize_callback' => '__return_empty_string',
-		]);
-		$wp_customize->add_control('saykoai_root_pmpro_title_dummy', [
-			'type'    => 'hidden',
-			'section' => 'saykoai_root_pmpro_title',
-		]);
-	}
-
 	// Removed old panel-specific General Options title
 
 	// Add Core as a special section using the group title class
@@ -262,13 +175,11 @@ add_action('customize_register', function($wp_customize) {
 	// Instantiate section classes (each class registers its own section and controls)
 	new SaykoAI_General_Customizer($wp_customize);
 	new SaykoAI_Notification_Customizer($wp_customize);
-	new SaykoAI_Cursor_Customizer($wp_customize);
 	new SaykoAI_Layout_Customizer($wp_customize);
 	new SaykoAI_Buttons_Customizer($wp_customize);
 	new SaykoAI_Breadcrumbs_Customizer($wp_customize);
 	new SaykoAI_Comments_Customizer($wp_customize);
 	new SaykoAI_Scroll_To_Top_Customizer($wp_customize);
-	new SaykoAI_Manage_Options_Customizer($wp_customize);
 	new SaykoAI_Header_Customizer($wp_customize);
 	new SaykoAI_Footer_Customizer($wp_customize);
 	new SaykoAI_Typography_Customizer($wp_customize);
@@ -284,17 +195,7 @@ add_action('customize_register', function($wp_customize) {
 	new SaykoAI_Post_Category_Customizer($wp_customize);
     new SaykoAI_404_Customizer($wp_customize);
 	new SaykoAI_WordPress_Core_Customizer($wp_customize);
-    new SaykoAI_LLM_Single_Chat_Customizer($wp_customize);
-	
-	// PMPro presentational controls (only if active)
-	if ( function_exists( 'pmpro_getAllLevels' ) || class_exists( 'PMPro' ) ) {
-		new SaykoAI_PMPro_Blocks_Customizer($wp_customize);
-		new SaykoAI_PMPro_Blocks_Button_Customizer($wp_customize);
-		new SaykoAI_PMPro_Blocks_Tag_A_Customizer($wp_customize);
-		new SaykoAI_PMPro_Membership_Login_Page_Customizer($wp_customize);
-		new SaykoAI_PMPro_Tables_Customizer($wp_customize);
-	}
-	// ... (instantiate other section classes as needed)
+	new SaykoAI_Manage_Options_Customizer($wp_customize);
 
 });
 

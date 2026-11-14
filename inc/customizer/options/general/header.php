@@ -16,17 +16,6 @@ class SaykoAI_Header_Customizer {
      */
     public function __construct($wp_customize) {
         $this->register_header_settings($wp_customize);
-
-        if ( isset( $wp_customize->selective_refresh ) ) {
-            $wp_customize->selective_refresh->add_partial( 'saykoai_active_header_layout', array(
-                'selector' => '#sa-masthead',
-                'render_callback' => function() {
-                    ob_start();
-                    saykoai_header();
-                    return ob_get_clean();
-                },
-            ) );
-        }
     }
 
     /**
@@ -70,59 +59,6 @@ class SaykoAI_Header_Customizer {
         // ===========================================
         // GENERAL TAB
         // ===========================================
-
-        // Header Builder Button
-        $wp_customize->add_setting('header_builder_button', array(
-            'sanitize_callback' => '__return_empty_string',
-        ));
-
-        $wp_customize->add_control('header_builder_button', array(
-            'section' => 'header_section',
-            'label'   => __('Header Builder', 'saykoai'),
-            'description' => sprintf(
-                /* translators: %s: URL to edit header layouts */
-                __( 'Design your header using Gutenberg blocks. %s', 'saykoai' ),
-                '<br><a href="' . esc_url( admin_url('edit.php?post_type=saykoai_template') ) . '" class="flex justify-center items-center bg-saykoai-green hover:bg-saykoai-green text-gray-50 dark:text-saykoai-dark-gray-2 font-medium px-4 py-2 w-full !not-italic mt-3" target="_top">' . esc_html__('Open Header Builder', 'saykoai') . '</a>'
-            ),
-            'type'    => 'hidden',
-        ));
-
-        // Select specific header layout
-        $wp_customize->add_setting('saykoai_active_header_layout', array(
-            'default' => '',
-            'transport' => 'postMessage',
-            'sanitize_callback' => array('Saykoai_Select_Box_Control', 'sanitize_select_box'),
-        ));
-
-        // Build choices from existing header layouts
-        $choices = array( '' => __('— Default —', 'saykoai') );
-        $layouts = get_posts(array(
-            'post_type'      => 'saykoai_template',
-            'posts_per_page' => -1,
-            'post_status'    => array('publish', 'draft'),
-            'meta_key'       => 'saykoai_template_driver_type',
-            'meta_value'     => 'header',
-        ));
-        if ( ! is_wp_error($layouts) ) {
-            foreach ($layouts as $layout) {
-                // Skip null or invalid layout objects
-                if ( ! $layout || ! is_object( $layout ) || ! isset( $layout->ID ) ) {
-                    continue;
-                }
-                $choices[(string) $layout->ID] = $layout->post_title . ( 'publish' === $layout->post_status ? '' : ' (' . ucfirst($layout->post_status) . ')' );
-            }
-        }
-
-        $wp_customize->add_control(new Saykoai_Select_Box_Control(
-            $wp_customize,
-            'saykoai_active_header_layout',
-            array(
-                'label'       => __('Active Header Layout', 'saykoai'),
-                'description' => __('Choose which header layout to use site-wide. Falls back to the default header if none selected.', 'saykoai'),
-                'section'     => 'header_section',
-                'choices'     => $choices,
-            )
-        ));
 
         // Sticky Header Toggle
         $wp_customize->add_setting('header_sticky_enabled', array(
@@ -366,8 +302,6 @@ class SaykoAI_Header_Customizer {
         ));
 
         // Add tab classes to organize controls
-        Saykoai_React_Tabs_Control::add_control_to_tab('header_builder_button', 'general');
-        Saykoai_React_Tabs_Control::add_control_to_tab('saykoai_active_header_layout', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('header_sticky_enabled', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('header_bg_color', 'design');
         Saykoai_React_Tabs_Control::add_control_to_tab('header_sticky_bg_color', 'design');

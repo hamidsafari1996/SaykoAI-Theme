@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function saykoai_dynamic_css_layout() {
 	$css = '';
 
-	$maximum_site_width = get_theme_mod( 'maximum_site_width_responsive', '' );
+	$maximum_site_width = saykoai_theme_mod( 'maximum_site_width_responsive', '' );
 	if ( empty( $maximum_site_width ) && isset( $GLOBALS['wp_customize'] ) ) {
 		$customizer_setting = $GLOBALS['wp_customize']->get_setting( 'maximum_site_width_responsive' );
 		if ( $customizer_setting ) {
@@ -55,7 +55,7 @@ function saykoai_dynamic_css_layout() {
 		$css .= ' --theme-customizer-container-max-width-mobile: 700px;';
 	}
 
-	$content_area_spacing = get_theme_mod( 'content_area_spacing_responsive', '' );
+	$content_area_spacing = saykoai_theme_mod( 'content_area_spacing_responsive', '' );
 	if ( $content_area_spacing ) {
 		$data = is_array( $content_area_spacing ) ? $content_area_spacing : json_decode( $content_area_spacing, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {
@@ -75,7 +75,7 @@ function saykoai_dynamic_css_layout() {
 		}
 	}
 
-	$content_edge_spacing = get_theme_mod( 'content_edge_spacing_responsive', '' );
+	$content_edge_spacing = saykoai_theme_mod( 'content_edge_spacing_responsive', '' );
 	if ( $content_edge_spacing ) {
 		$data = is_array( $content_edge_spacing ) ? $content_edge_spacing : json_decode( $content_edge_spacing, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {
@@ -95,7 +95,7 @@ function saykoai_dynamic_css_layout() {
 		}
 	}
 
-	$narrow_container_max_width = get_theme_mod( 'narrow_container_max_width_responsive', '' );
+	$narrow_container_max_width = saykoai_theme_mod( 'narrow_container_max_width_responsive', '' );
 	if ( $narrow_container_max_width ) {
 		$data = is_array( $narrow_container_max_width ) ? $narrow_container_max_width : json_decode( $narrow_container_max_width, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {
@@ -113,7 +113,7 @@ function saykoai_dynamic_css_layout() {
 		}
 	}
 
-	$wide_alignment_offset = get_theme_mod( 'wide_alignment_offset_responsive', '' );
+	$wide_alignment_offset = saykoai_theme_mod( 'wide_alignment_offset_responsive', '' );
 	if ( $wide_alignment_offset ) {
 		$data = is_array( $wide_alignment_offset ) ? $wide_alignment_offset : json_decode( $wide_alignment_offset, true );
 		if ( $data && is_array( $data ) && isset( $data['_is_responsive'] ) ) {

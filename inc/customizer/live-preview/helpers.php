@@ -125,7 +125,7 @@ function saykoai_generate_font_family_css( $font_family ) {
 	}
 	$font_manager  = SaykoAI_Font_Manager::get_instance();
 	$base_family   = $font_manager->get_font_css_family( $font_family );
-	$fallback      = get_theme_mod( 'fallback_font_family', 'sans-serif' );
+	$fallback      = saykoai_theme_mod( 'fallback_font_family', 'sans-serif' );
 	$allowed       = array( 'sans-serif', 'serif', 'monospace', 'cursive', 'fantasy' );
 	$fallback      = in_array( $fallback, $allowed, true ) ? $fallback : 'sans-serif';
 	$primary       = $base_family;
@@ -257,7 +257,7 @@ function saykoai_dynamic_css_append_archive_page_padding( &$css, $theme_mod_key,
 			)
 		);
 
-	$raw  = get_theme_mod( $theme_mod_key, $default_json );
+	$raw  = saykoai_theme_mod( $theme_mod_key, $default_json );
 	$data = is_string( $raw ) ? json_decode( $raw, true ) : $raw;
 
 	if ( ! is_array( $data ) ) {
@@ -345,7 +345,7 @@ function saykoai_dynamic_css_append_archive_card_spacing( &$css, $theme_mod_key,
 			)
 		);
 
-	$raw  = get_theme_mod( $theme_mod_key, $default_json );
+	$raw  = saykoai_theme_mod( $theme_mod_key, $default_json );
 	$data = is_string( $raw ) ? json_decode( $raw, true ) : $raw;
 
 	if ( ! is_array( $data ) ) {
@@ -424,5 +424,194 @@ if ( ! function_exists( 'saykoai_get_default_breadcrumbs_font_typography_json' )
 				'text_decoration' => 'none',
 			)
 		);
+	}
+}
+
+if ( ! function_exists( 'saykoai_value_looks_like_color' ) ) {
+	/**
+	 * Whether a value looks like a CSS color or gradient.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return bool
+	 */
+	function saykoai_value_looks_like_color( $value ) {
+		$value = trim( (string) $value );
+		if ( '' === $value ) {
+			return false;
+		}
+
+		return (bool) preg_match( '/^(#|rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color|linear-gradient|radial-gradient|conic-gradient|repeating-linear-gradient|repeating-radial-gradient|var\()/i', $value );
+	}
+}
+
+if ( ! function_exists( 'saykoai_sanitize_css_string' ) ) {
+	/**
+	 * Strip characters that must not appear in a CSS custom-property value.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string
+	 */
+	function saykoai_sanitize_css_string( $value ) {
+		$value = wp_strip_all_tags( (string) $value );
+		$value = str_ireplace( array( 'expression', 'javascript:', 'vbscript:', 'behavior:', '-moz-binding' ), '', $value );
+		$value = preg_replace( '/[^a-zA-Z0-9_\-#.,:%\s()\'\"\/\\\\]/', '', $value );
+
+		return is_string( $value ) ? $value : '';
+	}
+}
+
+if ( ! function_exists( 'saykoai_revalidate_mod_array' ) ) {
+	/**
+	 * Recursively re-validate stored Customizer array/JSON data.
+	 *
+	 * @param mixed $data Raw array.
+	 * @return array
+	 */
+	function saykoai_revalidate_mod_array( $data ) {
+		if ( ! is_array( $data ) ) {
+			return array();
+		}
+
+		$allowed_units = array( 'px', 'rem', 'em', '%', 'vw', 'vh', 'pt', 'ch', 'ex', '' );
+		$out           = array();
+
+		foreach ( $data as $key => $item ) {
+			$clean_key = is_int( $key ) ? $key : preg_replace( '/[^a-zA-Z0-9_\-]/', '', (string) $key );
+
+			if ( is_array( $item ) ) {
+				$out[ $clean_key ] = saykoai_revalidate_mod_array( $item );
+				continue;
+			}
+
+			if ( is_bool( $item ) ) {
+				$out[ $clean_key ] = $item;
+				continue;
+			}
+
+			if ( is_int( $item ) || is_float( $item ) ) {
+				$out[ $clean_key ] = $item;
+				continue;
+			}
+
+			if ( is_numeric( $item ) ) {
+				$out[ $clean_key ] = $item + 0;
+				continue;
+			}
+
+			$as_string = saykoai_sanitize_css_string( $item );
+
+			if ( 'unit' === $clean_key ) {
+				$out[ $clean_key ] = in_array( $as_string, $allowed_units, true ) ? $as_string : 'px';
+				continue;
+			}
+
+			if ( saykoai_value_looks_like_color( $as_string ) && function_exists( 'saykoai_sanitize_color' ) ) {
+				$color = saykoai_sanitize_color( $as_string );
+				$out[ $clean_key ] = '' !== $color ? $color : $as_string;
+				continue;
+			}
+
+			$out[ $clean_key ] = $as_string;
+		}
+
+		return $out;
+	}
+}
+
+if ( ! function_exists( 'saykoai_revalidate_theme_mod_value' ) ) {
+	/**
+	 * Re-validate a stored theme_mod before it is printed into CSS.
+	 *
+	 * @param mixed $value   Stored value.
+	 * @param mixed $default Default used when the setting was read.
+	 * @return mixed
+	 */
+	function saykoai_revalidate_theme_mod_value( $value, $default ) {
+		if ( is_bool( $default ) ) {
+			return ( true === $value || 1 === $value || '1' === $value || 'true' === $value || 'yes' === $value || 'on' === $value );
+		}
+
+		if ( is_int( $default ) ) {
+			return (int) $value;
+		}
+
+		if ( is_float( $default ) ) {
+			return (float) $value;
+		}
+
+		if ( is_array( $value ) ) {
+			return saykoai_revalidate_mod_array( $value );
+		}
+
+		if ( is_numeric( $value ) && ! is_string( $value ) ) {
+			return $value + 0;
+		}
+
+		if ( ! is_string( $value ) ) {
+			return $default;
+		}
+
+		$trim = trim( $value );
+		if ( '' === $trim ) {
+			return $default;
+		}
+
+		$first = $trim[0];
+		if ( '{' === $first || '[' === $first ) {
+			$decoded = json_decode( $trim, true );
+			if ( is_array( $decoded ) ) {
+				return wp_json_encode( saykoai_revalidate_mod_array( $decoded ) );
+			}
+		}
+
+		if ( saykoai_value_looks_like_color( $trim ) || ( is_string( $default ) && saykoai_value_looks_like_color( $default ) ) ) {
+			if ( function_exists( 'saykoai_sanitize_color' ) ) {
+				$color = saykoai_sanitize_color( $trim );
+				if ( '' !== $color ) {
+					return $color;
+				}
+			}
+
+			$hex = sanitize_hex_color( $trim );
+			if ( $hex ) {
+				return $hex;
+			}
+
+			return is_string( $default ) ? $default : '';
+		}
+
+		if ( preg_match( '#^(https?:)?//#i', $trim ) ) {
+			return esc_url_raw( $trim );
+		}
+
+		return saykoai_sanitize_css_string( $trim );
+	}
+}
+
+if ( ! function_exists( 'saykoai_theme_mod' ) ) {
+	/**
+	 * Read a theme_mod and re-validate it for CSS output.
+	 *
+	 * @param string $name    Theme mod name.
+	 * @param mixed  $default Default value.
+	 * @return mixed
+	 */
+	function saykoai_theme_mod( $name, $default = false ) {
+		return saykoai_revalidate_theme_mod_value( get_theme_mod( $name, $default ), $default );
+	}
+}
+
+if ( ! function_exists( 'saykoai_finalize_dynamic_css' ) ) {
+	/**
+	 * Final pass over generated dynamic CSS before enqueue.
+	 *
+	 * @param string $css CSS.
+	 * @return string
+	 */
+	function saykoai_finalize_dynamic_css( $css ) {
+		$css = wp_strip_all_tags( (string) $css );
+		$css = str_ireplace( array( 'expression(', 'javascript:', 'vbscript:', 'behavior:', '-moz-binding' ), '', $css );
+
+		return $css;
 	}
 }

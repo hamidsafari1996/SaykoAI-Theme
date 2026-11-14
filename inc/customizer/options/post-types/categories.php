@@ -163,52 +163,6 @@ class SaykoAI_Categories_Customizer {
             ]
         ));
 
-        // Template Builder layouts (saykoai_template meta: Driver Type — Layout)
-        $wp_customize->add_setting( 'saykoai_active_category_layout', array(
-            'default'           => '',
-            'transport'         => 'postMessage',
-            'sanitize_callback' => array( 'Saykoai_Select_Box_Control', 'sanitize_select_box' ),
-        ) );
-
-        $category_layout_template_choices = array( '' => __( '— Default —', 'saykoai' ) );
-        $category_layout_templates = get_posts( array(
-            'post_type'      => 'saykoai_template',
-            'posts_per_page' => -1,
-            'post_status'    => array( 'publish', 'draft' ),
-            'orderby'        => 'title',
-            'order'          => 'ASC',
-            'meta_key'       => 'saykoai_template_driver_type',
-            'meta_value'     => 'layout',
-        ) );
-        if ( ! is_wp_error( $category_layout_templates ) ) {
-            foreach ( $category_layout_templates as $layout_tpl ) {
-                if ( ! $layout_tpl || ! is_object( $layout_tpl ) || ! isset( $layout_tpl->ID ) ) {
-                    continue;
-                }
-                $category_layout_template_choices[ (string) $layout_tpl->ID ] = $layout_tpl->post_title . ( 'publish' === $layout_tpl->post_status ? '' : ' (' . ucfirst( $layout_tpl->post_status ) . ')' );
-            }
-        }
-
-        $wp_customize->add_control( new Saykoai_Select_Box_Control(
-            $wp_customize,
-            'saykoai_active_category_layout',
-            array(
-                'label'             => __( 'Layout Template', 'saykoai' ),
-                'description'       => __( 'Lists Template Builder items with Driver Type set to Layout. Used with the Gutenberg category layout.', 'saykoai' ),
-                'section'           => 'saykoai_categories_section',
-                'choices'           => $category_layout_template_choices,
-                'active_callback'   => static function ( WP_Customize_Control $control ) {
-                    $setting = $control->manager->get_setting( 'categories_layout' );
-                    if ( ! $setting ) {
-                        return false;
-                    }
-                    $raw  = $setting->value();
-                    $data = is_string( $raw ) ? json_decode( $raw, true ) : $raw;
-                    return is_array( $data ) && isset( $data['selected'] ) && 'gutenberg' === $data['selected'];
-                },
-            )
-        ) );
-
         // Show Post Image Toggle
         $wp_customize->add_setting('categories_show_image', array(
             'default'           => true,
@@ -969,7 +923,6 @@ class SaykoAI_Categories_Customizer {
         // Add tab classes to organize controls
         Saykoai_React_Tabs_Control::add_control_to_tab('categories_show_title', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('categories_layout', 'general');
-        Saykoai_React_Tabs_Control::add_control_to_tab('saykoai_active_category_layout', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('categories_show_image', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('categories_show_post_title', 'general');
         Saykoai_React_Tabs_Control::add_control_to_tab('categories_show_excerpt', 'general');

@@ -28,21 +28,15 @@ vendor/
 .env.*
 !.env.example
 
-# Package managers (not needed on buyer sites)
-package.json
-package-lock.json
+# Package managers not used by this theme's WordPress.org build
 yarn.lock
 pnpm-lock.yaml
 composer.json
 composer.lock
 composer.phar
 
-# Build & bundler configuration
-webpack.config.js
+# Unused bundler configs (webpack, babel, postcss, and Tailwind ship with sources)
 webpack.mix.js
-babel.config.js
-postcss.config.js
-tailwind.config.js
 jest.config.js
 gulpfile.js
 gulpfile.babel.js
@@ -88,12 +82,7 @@ coverage/
 *.spec.ts
 *.spec.tsx
 
-# React / JS source (compiled output lives in inc/build/)
-inc/src/
-
-# SCSS / Sass / Less / Stylus sources (compiled CSS is shipped)
-assets/scss/
-*.scss
+# Unused CSS preprocessors (SCSS sources ship so reviewers can rebuild)
 *.sass
 *.less
 *.stylus

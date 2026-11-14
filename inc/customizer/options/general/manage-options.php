@@ -124,7 +124,7 @@ function saykoai_build_pages_ids_options( $options = null ) {
 }
 
 /**
- * Resolve a page ID from its title (used during demo finish step).
+ * Resolve a page ID from its title during Customizer option import.
  *
  * @param string $title Page title.
  * @return int
@@ -135,25 +135,30 @@ function saykoai_resolve_page_id_by_title( $title ) {
 		return 0;
 	}
 
-	$page = get_page_by_title( $title, OBJECT, 'page' );
-	if ( $page ) {
-		return (int) $page->ID;
-	}
-
-	$posts = get_posts(
+	$query = new WP_Query(
 		array(
-			'post_type'      => 'page',
-			'title'          => $title,
-			'posts_per_page' => 1,
-			'post_status'    => 'any',
+			'post_type'              => 'page',
+			'title'                  => $title,
+			'post_status'            => 'any',
+			'posts_per_page'         => 1,
+			'no_found_rows'          => true,
+			'ignore_sticky_posts'    => true,
+			'update_post_term_cache' => false,
+			'update_post_meta_cache' => false,
+			'orderby'                => 'post_date ID',
+			'order'                  => 'ASC',
 		)
 	);
 
-	return ! empty( $posts ) ? (int) $posts[0]->ID : 0;
+	if ( ! empty( $query->posts ) ) {
+		return (int) $query->posts[0]->ID;
+	}
+
+	return 0;
 }
 
 /**
- * Import Manage Options payload (shared by customizer AJAX and demo install).
+ * Import Manage Options payload used by the Customizer export/import UI.
  *
  * @param array<string, mixed> $decoded Decoded options JSON.
  * @param array<string, mixed> $args    Import arguments.
@@ -271,37 +276,6 @@ function saykoai_import_manage_options_payload( $decoded, $args = array() ) {
 }
 
 /**
- * Resolve pages_ids_options from stored demo payload and apply homepage settings.
- *
- * @param array<string, mixed> $decoded Decoded options JSON.
- * @return true|WP_Error
- */
-function saykoai_apply_pages_ids_options( $decoded ) {
-	if ( empty( $decoded['pages_ids_options'] ) || ! is_array( $decoded['pages_ids_options'] ) ) {
-		return true;
-	}
-
-	$pages_ids = $decoded['pages_ids_options'];
-
-	if ( ! empty( $pages_ids['page_on_front'] ) ) {
-		$page_id = saykoai_resolve_page_id_by_title( $pages_ids['page_on_front'] );
-		if ( $page_id > 0 ) {
-			update_option( 'show_on_front', 'page' );
-			update_option( 'page_on_front', $page_id );
-		}
-	}
-
-	if ( ! empty( $pages_ids['page_for_posts'] ) ) {
-		$page_id = saykoai_resolve_page_id_by_title( $pages_ids['page_for_posts'] );
-		if ( $page_id > 0 ) {
-			update_option( 'page_for_posts', $page_id );
-		}
-	}
-
-	return true;
-}
-
-/**
  * Build the Manage Options export payload.
  *
  * @return array<string, mixed>
@@ -354,7 +328,7 @@ function saykoai_get_manage_options_export_data() {
 
 // Export theme options
 add_action( 'wp_ajax_saykoai_export_options', function () {
-    if ( ! current_user_can( 'customize' ) ) {
+    if ( ! current_user_can( 'edit_theme_options' ) ) {
         wp_send_json_error( [ 'message' => __( 'Permission denied.', 'saykoai' ) ], 403 );
     }
 
@@ -375,7 +349,7 @@ add_action( 'wp_ajax_saykoai_export_options', function () {
 
 // Import theme options
 add_action( 'wp_ajax_saykoai_import_options', function () {
-    if ( ! current_user_can( 'customize' ) ) {
+    if ( ! current_user_can( 'edit_theme_options' ) ) {
         wp_send_json_error( [ 'message' => __( 'Permission denied.', 'saykoai' ) ], 403 );
     }
 
@@ -405,7 +379,7 @@ add_action( 'wp_ajax_saykoai_import_options', function () {
 
 // Reset theme options
 add_action( 'wp_ajax_saykoai_reset_options', function () {
-    if ( ! current_user_can( 'customize' ) ) {
+    if ( ! current_user_can( 'edit_theme_options' ) ) {
         wp_send_json_error( [ 'message' => __( 'Permission denied.', 'saykoai' ) ], 403 );
     }
 

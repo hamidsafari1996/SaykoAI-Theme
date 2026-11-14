@@ -9,6 +9,11 @@
  ?>
  <footer id="sa-colophon" class="site-footer sa-site-footer">
      <div class="sa-container">
+         <?php if ( is_active_sidebar( 'footer-1' ) ) : ?>
+         <div class="footer-widgets">
+             <?php dynamic_sidebar( 'footer-1' ); ?>
+         </div>
+         <?php endif; ?>
          <div class="site-info">
              <?php
              printf(
