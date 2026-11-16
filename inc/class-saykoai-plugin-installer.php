@@ -119,6 +119,19 @@ class SaykoAI_Theme_Engine_Installer {
 	}
 
 	/**
+	 * Admin URL to open after Companion is activated.
+	 *
+	 * @return string
+	 */
+	private function get_post_activation_redirect() {
+		if ( current_user_can( 'manage_options' ) ) {
+			return admin_url( 'admin.php?page=saykoai-dashboard' );
+		}
+
+		return admin_url( 'index.php' );
+	}
+
+	/**
 	 * Message when the WordPress.org download cannot be fetched.
 	 *
 	 * @return string
@@ -345,9 +358,10 @@ class SaykoAI_Theme_Engine_Installer {
 			'saykoai-plugin-installer',
 			'saykoaiPluginInstaller',
 			array(
-				'ajax_url' => admin_url( 'admin-ajax.php' ),
-				'nonce'    => wp_create_nonce( 'saykoai_plugin_installer' ),
-				'i18n'     => array(
+				'ajax_url'      => admin_url( 'admin-ajax.php' ),
+				'nonce'         => wp_create_nonce( 'saykoai_plugin_installer' ),
+				'dashboard_url' => $this->get_post_activation_redirect(),
+				'i18n'          => array(
 					'installing'     => __( 'Installing...', 'saykoai' ),
 					'activating'     => __( 'Activating...', 'saykoai' ),
 					'success'        => __( 'Plugin installed and activated successfully!', 'saykoai' ),
@@ -473,6 +487,7 @@ class SaykoAI_Theme_Engine_Installer {
 				array(
 					'message'   => __( 'Plugin is already activated.', 'saykoai' ),
 					'activated' => true,
+					'redirect'  => $this->get_post_activation_redirect(),
 				)
 			);
 		}
@@ -497,6 +512,7 @@ class SaykoAI_Theme_Engine_Installer {
 			array(
 				'message'   => __( 'Plugin activated successfully.', 'saykoai' ),
 				'activated' => true,
+				'redirect'  => $this->get_post_activation_redirect(),
 			)
 		);
 	}

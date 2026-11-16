@@ -104,7 +104,7 @@
 								originalText
 							);
 						} else {
-							reloadPage();
+							goToCompanionDashboard( response );
 						}
 					} else {
 						var message =
@@ -149,7 +149,7 @@
 				},
 				success: function ( response ) {
 					if ( response.success ) {
-						reloadPage();
+						goToCompanionDashboard( response );
 					} else {
 						showError(
 							$button,
@@ -174,8 +174,13 @@
 			} );
 		}
 
-		function reloadPage() {
-			window.location.reload();
+		function goToCompanionDashboard( response ) {
+			var url =
+				response && response.data && response.data.redirect
+					? response.data.redirect
+					: saykoaiPluginInstaller.dashboard_url;
+
+			window.location.href = url || 'index.php';
 		}
 
 		function showError(
