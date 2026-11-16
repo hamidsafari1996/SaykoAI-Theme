@@ -44,7 +44,6 @@ if ( defined( 'JETPACK__VERSION' ) ) {
 }
 
 require_once SAYKOAI_PATH . '/inc/block-support.php';
-require_once SAYKOAI_PATH . '/inc/companion-notice.php';
 
 if ( is_admin() ) {
 	if ( ! function_exists( 'saykoai_is_engine_active' ) || ! saykoai_is_engine_active() ) {

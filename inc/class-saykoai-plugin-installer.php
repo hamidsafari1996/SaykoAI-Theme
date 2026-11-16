@@ -18,13 +18,72 @@ class SaykoAI_Theme_Engine_Installer {
 	const LEGACY_PLUGIN_SLUG = 'saykoai-engine/saykoai-engine.php';
 	const ORG_PLUGIN_SLUG    = 'saykoai-companion';
 	const ORG_PLUGIN_URL     = 'https://wordpress.org/plugins/saykoai-companion/';
+	const NOTICE_DISMISSED_META = 'saykoai_companion_notice_dismissed';
 
 	/**
 	 * Constructor.
 	 */
 	public function __construct() {
+		add_action( 'admin_notices', array( $this, 'show_plugin_notice' ) );
+		add_action( 'network_admin_notices', array( $this, 'show_plugin_notice' ) );
 		add_action( 'wp_ajax_saykoai_install_engine_plugin', array( $this, 'ajax_install_plugin' ) );
 		add_action( 'wp_ajax_saykoai_activate_engine_plugin', array( $this, 'ajax_activate_plugin' ) );
+		add_action( 'wp_ajax_saykoai_dismiss_engine_notice', array( $this, 'ajax_dismiss_notice' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
+	}
+
+	/**
+	 * Whether the current user has dismissed the dashboard notice.
+	 *
+	 * @return bool
+	 */
+	private function is_notice_dismissed() {
+		$user_id = get_current_user_id();
+
+		return (bool) ( $user_id && get_user_meta( $user_id, self::NOTICE_DISMISSED_META, true ) );
+	}
+
+	/**
+	 * Whether the dashboard install notice should be displayed.
+	 *
+	 * @return bool
+	 */
+	public function should_show_notice() {
+		if ( function_exists( 'saykoai_is_engine_active' ) && saykoai_is_engine_active() ) {
+			return false;
+		}
+
+		if ( ! is_admin() ) {
+			return false;
+		}
+
+		if ( $this->is_notice_dismissed() ) {
+			return false;
+		}
+
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && 'appearance_page_saykoai-theme' === $screen->id ) {
+			return false;
+		}
+
+		return current_user_can( 'activate_plugins' ) || current_user_can( 'install_plugins' );
+	}
+
+	/**
+	 * Render the admin notice.
+	 */
+	public function show_plugin_notice() {
+		if ( ! $this->should_show_notice() ) {
+			return;
+		}
+
+		$this->render_install_box(
+			array(
+				'id'          => 'saykoai-companion-notice',
+				'context'     => 'notice',
+				'dismissible' => true,
+			)
+		);
 	}
 
 	/**
@@ -165,8 +224,8 @@ class SaykoAI_Theme_Engine_Installer {
 			? __( 'Activate SaykoAI Companion', 'saykoai' )
 			: __( 'Install & Activate SaykoAI Companion', 'saykoai' );
 		$action_class       = $is_installed ? 'saykoai-activate-companion' : 'saykoai-install-companion';
-		$notice_title       = __( 'Optional: SaykoAI Companion', 'saykoai' );
-		$notice_description = __( 'SaykoAI Companion is an optional plugin from WordPress.org. It adds template layouts and extra features. This theme works fully without it.', 'saykoai' );
+		$notice_title       = __( 'Great, and thank you for installing SaykoAI!', 'saykoai' );
+		$notice_description = __( 'You’ll now have access to custom plugins, starter sites, and a page builder that lets you customize every part of your website, along with many other exciting features.', 'saykoai' );
 		$logo_url           = get_parent_theme_file_uri( '/assets/images/saykologo.svg' );
 
 		$wrapper_classes = array(
@@ -178,7 +237,7 @@ class SaykoAI_Theme_Engine_Installer {
 			$wrapper_classes[] = 'saykoai-admin-card';
 		} else {
 			$wrapper_classes[] = 'notice';
-			$wrapper_classes[] = 'notice-info';
+			$wrapper_classes[] = 'notice-warning';
 
 			if ( ! empty( $args['dismissible'] ) ) {
 				$wrapper_classes[] = 'is-dismissible';
@@ -211,14 +270,43 @@ class SaykoAI_Theme_Engine_Installer {
 								</span>
 							</button>
 						<?php endif; ?>
-						<a class="button button-secondary" href="<?php echo esc_url( self::ORG_PLUGIN_URL ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php esc_html_e( 'View on WordPress.org', 'saykoai' ); ?>
-						</a>
+						<?php if ( 'page' === $args['context'] ) : ?>
+							<a class="button button-secondary" href="<?php echo esc_url( self::ORG_PLUGIN_URL ); ?>" target="_blank" rel="noopener noreferrer">
+								<?php esc_html_e( 'View on WordPress.org', 'saykoai' ); ?>
+							</a>
+						<?php endif; ?>
 					</div>
 				</div>
 			</div>
+			<?php if ( 'notice' === $args['context'] && ! empty( $args['dismissible'] ) ) : ?>
+				<button type="button" class="notice-dismiss saykoai-dismiss-notice">
+					<span class="screen-reader-text"><?php esc_html_e( 'Dismiss this notice.', 'saykoai' ); ?></span>
+				</button>
+			<?php endif; ?>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Enqueue notice styles and installer script.
+	 *
+	 * @param string $hook Current admin page hook.
+	 */
+	public function enqueue_scripts( $hook ) {
+		unset( $hook );
+
+		if ( ! $this->should_show_notice() ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'saykoai-companion-notice',
+			get_parent_theme_file_uri( '/assets/css/saykoai-companion-notice.css' ),
+			array(),
+			SAYKOAI_VERSION
+		);
+
+		$this->enqueue_installer_assets();
 	}
 
 	/**
@@ -411,6 +499,26 @@ class SaykoAI_Theme_Engine_Installer {
 				'activated' => true,
 			)
 		);
+	}
+
+	/**
+	 * AJAX: persist dashboard notice dismissal in user meta.
+	 */
+	public function ajax_dismiss_notice() {
+		if ( ! current_user_can( 'activate_plugins' ) && ! current_user_can( 'install_plugins' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'saykoai' ) ), 403 );
+		}
+
+		if ( ! check_ajax_referer( 'saykoai_plugin_installer', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'saykoai' ) ), 403 );
+		}
+
+		$user_id = get_current_user_id();
+		if ( $user_id ) {
+			update_user_meta( $user_id, self::NOTICE_DISMISSED_META, '1' );
+		}
+
+		wp_send_json_success( array( 'message' => __( 'Notice dismissed.', 'saykoai' ) ) );
 	}
 }
 

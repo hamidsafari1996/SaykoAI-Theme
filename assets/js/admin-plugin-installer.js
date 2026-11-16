@@ -64,7 +64,7 @@
 						action: 'saykoai_dismiss_engine_notice',
 						nonce: saykoaiPluginInstaller.nonce,
 					},
-					success: function () {
+					complete: function () {
 						$notice.fadeOut( 300, function () {
 							$( this ).remove();
 						} );
