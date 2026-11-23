@@ -3,7 +3,7 @@ Contributors: hamidsafari
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, block-patterns, wide-blocks, block-styles, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, right-sidebar, footer-widgets, custom-colors, custom-logo, custom-menu, featured-images, theme-options, threaded-comments
@@ -36,12 +36,12 @@ Full documentation: https://saykoai.site/document/
 
 == Changelog ==
 
-= 1.0.1 - January 23, 2026 =
+= 1.0.2 - november 16, 2026 =
 * Initial public release
 
 == Upgrade Notice ==
 
-= 1.0.1 =
+= 1.0.2 =
 Initial public release.
 
 == Credits ==
