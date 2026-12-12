@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'SAYKOAI_VERSION' ) ) {
-    define( 'SAYKOAI_VERSION', '1.0.3' );
+    define( 'SAYKOAI_VERSION', '1.0.4' );
 }
 
 // Theme Constants
