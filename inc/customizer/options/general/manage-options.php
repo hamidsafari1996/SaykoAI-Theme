@@ -168,11 +168,18 @@ function saykoai_import_manage_options_payload( $decoded, $args = array() ) {
 	$args = wp_parse_args(
 		$args,
 		array(
-			'defer_page_ids'    => false,
-			'resolve_page_ids'  => true,
-			'skip_page_options' => false,
+			'defer_page_ids'        => false,
+			'resolve_page_ids'      => true,
+			'skip_page_options'     => false,
+			'import_site_options'   => false,
+			'import_custom_css'     => false,
 		)
 	);
+
+	// Legacy: starter-site import defers homepage IDs and must not apply site options here.
+	if ( ! empty( $args['skip_page_options'] ) ) {
+		$args['import_site_options'] = false;
+	}
 
 	if ( ! is_array( $decoded ) ) {
 		return new WP_Error( 'invalid_payload', __( 'Invalid import file.', 'saykoai' ) );
@@ -214,7 +221,7 @@ function saykoai_import_manage_options_payload( $decoded, $args = array() ) {
 		}
 	}
 
-	if ( ! empty( $decoded['options'] ) && is_array( $decoded['options'] ) && ! $args['skip_page_options'] ) {
+	if ( ! empty( $args['import_site_options'] ) && ! empty( $decoded['options'] ) && is_array( $decoded['options'] ) ) {
 		$opts = $decoded['options'];
 
 		if ( isset( $opts['blogname'] ) ) {
@@ -265,7 +272,7 @@ function saykoai_import_manage_options_payload( $decoded, $args = array() ) {
 		}
 	}
 
-	if ( isset( $decoded['custom_css'] ) && is_string( $decoded['custom_css'] ) && function_exists( 'wp_update_custom_css_post' ) ) {
+	if ( ! empty( $args['import_custom_css'] ) && isset( $decoded['custom_css'] ) && is_string( $decoded['custom_css'] ) && function_exists( 'wp_update_custom_css_post' ) ) {
 		wp_update_custom_css_post(
 			wp_strip_all_tags( $decoded['custom_css'] ),
 			array( 'stylesheet' => get_stylesheet() )
@@ -278,43 +285,47 @@ function saykoai_import_manage_options_payload( $decoded, $args = array() ) {
 /**
  * Build the Manage Options export payload.
  *
+ * @param array<string, mixed> $args Export arguments.
  * @return array<string, mixed>
  */
-function saykoai_get_manage_options_export_data() {
+function saykoai_get_manage_options_export_data( $args = array() ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'include_site_settings' => false,
+		)
+	);
+
 	$mods = get_theme_mods();
 	if ( ! is_array( $mods ) ) {
 		$mods = array();
 	}
 
-	// Site Identity (options, not theme_mods)
-	$options = array(
-		'blogname'        => get_option( 'blogname', '' ),
-		'blogdescription' => get_option( 'blogdescription', '' ),
-		'site_icon'       => get_option( 'site_icon', 0 ),
-	);
-
-	// Homepage Settings
-	$options['show_on_front']  = get_option( 'show_on_front', 'posts' );
-	$options['page_on_front']  = (int) get_option( 'page_on_front', 0 );
-	$options['page_for_posts'] = (int) get_option( 'page_for_posts', 0 );
-
-	// Additional CSS
-	$custom_css = '';
-	if ( function_exists( 'wp_get_custom_css' ) ) {
-		$custom_css = wp_get_custom_css();
-	}
-
-	// Menus: nav_menu_locations (include in mods - do not unset)
-	// Already in $mods from get_theme_mods()
-
 	$export = array(
-		'theme'              => get_stylesheet(),
-		'generated_at'       => gmdate( 'c' ),
-		'mods'               => $mods,
-		'options'            => $options,
-		'pages_ids_options'  => saykoai_build_pages_ids_options( $options ),
-		'custom_css'         => $custom_css,
+		'theme'        => get_stylesheet(),
+		'generated_at' => gmdate( 'c' ),
+		'mods'         => $mods,
 	);
+
+	if ( ! empty( $args['include_site_settings'] ) ) {
+		$options = array(
+			'blogname'        => get_option( 'blogname', '' ),
+			'blogdescription' => get_option( 'blogdescription', '' ),
+			'site_icon'       => get_option( 'site_icon', 0 ),
+			'show_on_front'   => get_option( 'show_on_front', 'posts' ),
+			'page_on_front'   => (int) get_option( 'page_on_front', 0 ),
+			'page_for_posts'  => (int) get_option( 'page_for_posts', 0 ),
+		);
+
+		$custom_css = '';
+		if ( function_exists( 'wp_get_custom_css' ) ) {
+			$custom_css = wp_get_custom_css();
+		}
+
+		$export['options']           = $options;
+		$export['pages_ids_options'] = saykoai_build_pages_ids_options( $options );
+		$export['custom_css']        = $custom_css;
+	}
 
 	/**
 	 * Filter the Manage Options export payload.
@@ -336,7 +347,22 @@ add_action( 'wp_ajax_saykoai_export_options', function () {
         wp_send_json_error( [ 'message' => __( 'Security check failed.', 'saykoai' ) ], 403 );
     }
 
-    $export = saykoai_get_manage_options_export_data();
+    $include_site_settings = ! empty( $_POST['include_site_settings'] );
+
+    if ( ! $include_site_settings ) {
+        wp_send_json_error(
+            array(
+                'message' => __( 'Enable the site settings checkbox before exporting or importing.', 'saykoai' ),
+            ),
+            400
+        );
+    }
+
+    $export = saykoai_get_manage_options_export_data(
+        array(
+            'include_site_settings' => $include_site_settings,
+        )
+    );
 
     // JSON directly (no base64)
     $payload = wp_json_encode( $export );
@@ -368,13 +394,30 @@ add_action( 'wp_ajax_saykoai_import_options', function () {
         wp_send_json_error( [ 'message' => __( 'Invalid import file.', 'saykoai' ) ], 400 );
     }
 
-    $result = saykoai_import_manage_options_payload( $decoded );
+    $import_site_settings = ! empty( $_POST['import_site_settings'] );
+
+    if ( ! $import_site_settings ) {
+        wp_send_json_error(
+            array(
+                'message' => __( 'Enable the site settings checkbox before exporting or importing.', 'saykoai' ),
+            ),
+            400
+        );
+    }
+
+    $result = saykoai_import_manage_options_payload(
+        $decoded,
+        array(
+            'import_site_options' => $import_site_settings,
+            'import_custom_css'     => $import_site_settings,
+        )
+    );
 
     if ( is_wp_error( $result ) ) {
         wp_send_json_error( [ 'message' => $result->get_error_message() ], 400 );
     }
 
-    wp_send_json_success( [ 'message' => __( 'Options imported successfully. Reloading…', 'saykoai' ) ] );
+    wp_send_json_success( [ 'message' => __( 'Theme and site settings imported successfully. Reloading…', 'saykoai' ) ] );
 } );
 
 // Reset theme options
@@ -419,9 +462,12 @@ add_action( 'customize_controls_enqueue_scripts', function () {
 		'ajax_url' => admin_url( 'admin-ajax.php' ),
 		'nonce'    => wp_create_nonce( 'saykoai_manage_options' ),
 		'i18n'     => array(
-			'reset_confirm'  => esc_html__( 'Are you sure you want to reset all options to default?', 'saykoai' ),
-			'import_failed'  => esc_html__( 'Import failed', 'saykoai' ),
-			'reset_failed'   => esc_html__( 'Reset failed', 'saykoai' ),
+			'reset_confirm'        => esc_html__( 'Are you sure you want to reset all options to default?', 'saykoai' ),
+			'import_failed'        => esc_html__( 'Import failed', 'saykoai' ),
+			'reset_failed'         => esc_html__( 'Reset failed', 'saykoai' ),
+			'import_core_confirm'  => esc_html__( 'This will overwrite WordPress site settings from the file (site title, tagline, site icon, homepage display, and Additional CSS). Continue?', 'saykoai' ),
+			'site_settings_required' => esc_html__( 'Enable the site settings checkbox before exporting or importing.', 'saykoai' ),
+			'export_failed'          => esc_html__( 'Export failed', 'saykoai' ),
 		),
 	) );
 } );

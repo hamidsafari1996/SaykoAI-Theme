@@ -17,7 +17,9 @@ function saykoai_output_dynamic_css() {
     if ( class_exists( 'SaykoAI_Font_Manager' ) ) {
         $font_manager = SaykoAI_Font_Manager::get_instance();
         $used_fonts = $font_manager->get_used_fonts();
-        if ( current_user_can( 'edit_theme_options' ) && isset( $_GET['saykoai_font_debug'] ) ) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin-only debug flag; presence checked after capability check.
+        $saykoai_font_debug = isset( $_GET['saykoai_font_debug'] ) ? sanitize_text_field( wp_unslash( $_GET['saykoai_font_debug'] ) ) : '';
+        if ( current_user_can( 'edit_theme_options' ) && '' !== $saykoai_font_debug ) {
             echo '<!-- SaykoAI Font Debug: used_fonts=' . esc_attr( wp_json_encode( $used_fonts ) ) . ' -->' . "\n";
         }
         $font_css = $font_manager->generate_font_face_css();

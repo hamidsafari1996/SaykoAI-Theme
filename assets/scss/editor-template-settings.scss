@@ -346,3 +346,23 @@ h6 {
     text-decoration: var(--theme-customizer-h6-text-decoration);
     margin-bottom: 1.5em;
 }
+
+/* Preformatted / code blocks — match front-end; scroll inside the block in the editor */
+pre,
+.wp-block-code,
+.wp-block-preformatted {
+    background-color: var(--theme-customizer-pre-background-color, #f2f5f7);
+    overflow: auto;
+    max-width: 100%;
+    padding: 15px 20px;
+    border-radius: 4px;
+    box-sizing: border-box;
+
+    code {
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+        white-space: pre;
+    }
+}
