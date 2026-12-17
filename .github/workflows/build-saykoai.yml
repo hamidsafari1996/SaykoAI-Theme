@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release version (e.g. 1.0.4). Leave empty to read from style.css'
+        description: 'Release version (e.g. 1.0.5). Leave empty to read from style.css'
         required: false
         default: ''
 

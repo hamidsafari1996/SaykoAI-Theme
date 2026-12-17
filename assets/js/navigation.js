@@ -38,9 +38,75 @@
 		} );
 	}
 
+	const FOCUSABLE_SELECTOR =
+		'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+
+	/**
+	 * Focusable menu links/toggles in the panel (close button handled separately).
+	 */
+	function getMenuPanelMenuFocusables() {
+		const panel = menuPanel || menu;
+		if ( ! panel ) {
+			return [];
+		}
+
+		return Array.from( panel.querySelectorAll( FOCUSABLE_SELECTOR ) ).filter( function( el ) {
+			if ( closeButton && el === closeButton ) {
+				return false;
+			}
+			return el.offsetParent !== null && ! el.hasAttribute( 'hidden' ) && ! el.closest( '[hidden]' );
+		} );
+	}
+
+	/**
+	 * Keep keyboard focus inside the mobile menu panel (Theme Review / a11y).
+	 */
+	function handleMobileMenuTab( event ) {
+		if ( event.key !== 'Tab' || ! siteNavigation.classList.contains( 'toggled' ) || ! mq.matches ) {
+			return;
+		}
+
+		if ( ! closeButton ) {
+			return;
+		}
+
+		const menuFocusables = getMenuPanelMenuFocusables();
+		if ( ! menuFocusables.length ) {
+			return;
+		}
+
+		const firstMenu = menuFocusables[0];
+		const lastMenu = menuFocusables[ menuFocusables.length - 1 ];
+		const active = document.activeElement;
+
+		if ( event.shiftKey ) {
+			if ( active === closeButton ) {
+				event.preventDefault();
+				lastMenu.focus();
+			} else if ( active === firstMenu ) {
+				event.preventDefault();
+				closeButton.focus();
+			}
+			return;
+		}
+
+		if ( active === lastMenu ) {
+			event.preventDefault();
+			closeButton.focus();
+		} else if ( active === closeButton ) {
+			event.preventDefault();
+			firstMenu.focus();
+		}
+	}
+
 	function setNavOpen( isOpen ) {
 		siteNavigation.classList.toggle( 'toggled', isOpen );
 		button.setAttribute( 'aria-expanded', isOpen ? 'true' : 'false' );
+		if ( isOpen && mq.matches ) {
+			button.setAttribute( 'tabindex', '-1' );
+		} else {
+			button.removeAttribute( 'tabindex' );
+		}
 		document.body.classList.toggle( 'sa-nav-open', isOpen );
 
 		if ( overlay ) {
@@ -99,7 +165,9 @@
 	document.addEventListener( 'keydown', function( event ) {
 		if ( event.key === 'Escape' && siteNavigation.classList.contains( 'toggled' ) ) {
 			closeNav();
+			return;
 		}
+		handleMobileMenuTab( event );
 	} );
 
 	function ensureSubmenuToggles() {

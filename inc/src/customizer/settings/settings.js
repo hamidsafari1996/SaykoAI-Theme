@@ -212,32 +212,13 @@
 		var i18n = opts.i18n || {};
 
 		var selectedFile = null;
-		var siteSettingsHint = i18n.site_settings_required || 'Enable the site settings checkbox before exporting or importing.';
 
-		function isSiteSettingsEnabled() {
-			return $('#saykoai-manage-options-site-settings').prop('checked');
-		}
-
-		function syncManageOptionsButtons() {
-			var allowed = isSiteSettingsEnabled();
-			$('#saykoai-export-options').prop('disabled', !allowed);
-			$('#saykoai-import-options').prop('disabled', !allowed || !selectedFile);
-		}
-
-		syncManageOptionsButtons();
-		$(document).on('change', '#saykoai-manage-options-site-settings', syncManageOptionsButtons);
-
-		// Export
+		// Export — theme customizer mods only
 		$(document).on('click', '#saykoai-export-options', function() {
-			if (!isSiteSettingsEnabled()) {
-				alert(siteSettingsHint);
-				return;
-			}
 			var $btn = $(this).prop('disabled', true);
 			$.post(ajaxUrl, {
 				action: 'saykoai_export_options',
 				nonce: nonce,
-				include_site_settings: '1',
 			}, function(resp) {
 				if (resp && resp.success && resp.data) {
 					triggerDownload(resp.data.filename || 'saykoai-options.json', resp.data.payload);
@@ -245,7 +226,7 @@
 					alert((resp && resp.data && resp.data.message) || (i18n.export_failed || 'Export failed'));
 				}
 			}).always(function() {
-				syncManageOptionsButtons();
+				$btn.prop('disabled', false);
 			});
 		});
 
@@ -267,7 +248,7 @@
 			var dt = e.originalEvent && e.originalEvent.dataTransfer;
 			if (dt && dt.files && dt.files[0]) {
 				selectedFile = dt.files[0];
-				syncManageOptionsButtons();
+				$('#saykoai-import-options').prop('disabled', false);
 				$(this).text(selectedFile.name);
 			}
 		});
@@ -275,19 +256,12 @@
 			var f = this.files && this.files[0];
 			if (f) {
 				selectedFile = f;
-				syncManageOptionsButtons();
+				$('#saykoai-import-options').prop('disabled', false);
 				$('#saykoai-import-drop').text(f.name);
 			}
 		});
 		$(document).on('click', '#saykoai-import-options', function() {
 			if (!selectedFile) return;
-			if (!isSiteSettingsEnabled()) {
-				alert(siteSettingsHint);
-				return;
-			}
-			if (!confirm(i18n.import_core_confirm || 'This will overwrite WordPress site settings from the file. Continue?')) {
-				return;
-			}
 			var btn = $(this);
 			btn.prop('disabled', true);
 			var reader = new FileReader();
@@ -297,7 +271,6 @@
 					action: 'saykoai_import_options',
 					nonce: nonce,
 					data: text,
-					import_site_settings: '1',
 				}, function(resp) {
 					if (resp && resp.success) {
 						location.reload();
@@ -305,7 +278,7 @@
 						alert((resp && resp.data && resp.data.message) || (i18n.import_failed || 'Import failed'));
 					}
 				}).always(function() {
-					syncManageOptionsButtons();
+					btn.prop('disabled', false);
 				});
 			};
 			reader.readAsText(selectedFile);

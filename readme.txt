@@ -3,7 +3,7 @@ Contributors: hamidsafari
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, block-patterns, wide-blocks, block-styles, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, right-sidebar, footer-widgets, custom-colors, custom-logo, custom-menu, featured-images, theme-options, threaded-comments
@@ -36,6 +36,11 @@ Full documentation: https://saykoai.site/document/
 
 == Changelog ==
 
+= 1.0.5 - December 17, 2026 =
+* Manage Options export/import/reset apply theme Customizer settings only (no core site options).
+* Remove unused font-debug query parameter from live CSS output.
+* Keep keyboard focus inside the mobile menu (Tab wraps to the close control).
+
 = 1.0.4 - December 12, 2026 =
 * Manage Options: require explicit consent before export or import includes site-wide WordPress settings.
 * Sanitize Customizer font debug query parameter for Theme Check.
@@ -48,6 +53,9 @@ Full documentation: https://saykoai.site/document/
 * Initial public release
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Theme review: theme-only options import/export, remove debug GET usage, mobile menu focus wrap.
 
 = 1.0.4 =
 Theme review fixes: Manage Options consent, security hardening, and editor pre block scrolling.
