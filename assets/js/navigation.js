@@ -3,6 +3,10 @@
  *
  * Handles off-canvas navigation below 1280px, nested submenu expansion,
  * and keyboard focus support for dropdown menus.
+ *
+ * Mobile a11y (WordPress.org / WCAG): the closed off-canvas panel and any
+ * collapsed submenus stay out of the tab order. Tab/Shift+Tab wrap only among
+ * painted controls while the panel is open.
  */
 ( function() {
 	const siteNavigation = document.getElementById( 'site-navigation' );
@@ -29,6 +33,143 @@
 		menu.classList.add( 'nav-menu' );
 	}
 
+	const FOCUSABLE_SELECTOR =
+		'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+
+	/**
+	 * Include nodes that already have tabindex="-1" so a lock/unlock pass can
+	 * restore them. The hamburger lives outside the panel and is never locked.
+	 */
+	const LOCKABLE_SELECTOR =
+		'a[href], button:not([disabled]), textarea, input, select, [tabindex]';
+
+	/**
+	 * Whether the node is painted and can reasonably receive keyboard focus.
+	 *
+	 * offsetParent is not enough: the off-canvas panel uses transform (not
+	 * display:none) and collapsed submenus use visibility/max-height, so they
+	 * still have an offsetParent and remain in the browser tab order.
+	 *
+	 * @param {Element} el Element to test.
+	 * @return {boolean} True when the element should participate in Tab.
+	 */
+	function isVisibleForKeyboard( el ) {
+		if ( ! el || el.nodeType !== 1 ) {
+			return false;
+		}
+
+		if ( el.hasAttribute( 'hidden' ) || el.closest( '[hidden]' ) ) {
+			return false;
+		}
+
+		if ( el.closest( '[inert]' ) ) {
+			return false;
+		}
+
+		if ( el.closest( '[aria-hidden="true"]' ) ) {
+			return false;
+		}
+
+		let node = el;
+		while ( node && node.nodeType === 1 ) {
+			const style = window.getComputedStyle( node );
+			if ( 'none' === style.display || 'hidden' === style.visibility || 'collapse' === style.visibility ) {
+				return false;
+			}
+			if ( parseFloat( style.opacity ) === 0 ) {
+				return false;
+			}
+			node = node.parentElement;
+		}
+
+		return el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0;
+	}
+
+	/**
+	 * inert + aria-hidden on a container (modern browsers honor inert; older
+	 * ones ignore it and still need tabindex="-1" on descendants).
+	 *
+	 * @param {Element|null} el   Container.
+	 * @param {boolean}      lock Whether to take the subtree out of the a11y tree.
+	 */
+	function setContainerInert( el, lock ) {
+		if ( ! el ) {
+			return;
+		}
+
+		if ( lock ) {
+			el.setAttribute( 'aria-hidden', 'true' );
+			el.setAttribute( 'inert', '' );
+		} else {
+			el.removeAttribute( 'aria-hidden' );
+			el.removeAttribute( 'inert' );
+		}
+	}
+
+	/**
+	 * @param {Element|null} container Root to scan.
+	 * @param {boolean}      lock      True to force tabindex="-1".
+	 */
+	function setDescendantTabIndex( container, lock ) {
+		if ( ! container ) {
+			return;
+		}
+
+		container.querySelectorAll( LOCKABLE_SELECTOR ).forEach( function( el ) {
+			if ( lock ) {
+				el.setAttribute( 'tabindex', '-1' );
+			} else if ( '-1' === el.getAttribute( 'tabindex' ) ) {
+				el.removeAttribute( 'tabindex' );
+			}
+		} );
+	}
+
+	/**
+	 * Keep collapsed mobile submenus out of sequential focus while the panel
+	 * is open. Desktop flyouts are left alone so hover/focus-within still works.
+	 */
+	function syncCollapsedSubmenuFocus() {
+		const mobile = mq.matches;
+		const submenus = menu.querySelectorAll( '.menu-item-has-children > ul, .page_item_has_children > ul' );
+
+		submenus.forEach( function( submenu ) {
+			const parent = submenu.parentElement;
+			const collapse = mobile && parent && ! parent.classList.contains( 'submenu-open' );
+
+			setContainerInert( submenu, collapse );
+			setDescendantTabIndex( submenu, collapse );
+		} );
+	}
+
+	/**
+	 * When the off-canvas drawer is closed it is only translated off-screen,
+	 * so every link inside it is still in the document tab order (logo →
+	 * hamburger → hidden panel links). Lock the whole panel on mobile until
+	 * it is opened; then unlock it and re-apply submenu locks only.
+	 */
+	function syncMobileMenuFocus() {
+		const panel = menuPanel || menu;
+		const mobile = mq.matches;
+		const open = siteNavigation.classList.contains( 'toggled' );
+
+		if ( ! mobile ) {
+			setContainerInert( panel, false );
+			setDescendantTabIndex( panel, false );
+			syncCollapsedSubmenuFocus();
+			return;
+		}
+
+		if ( ! open ) {
+			setContainerInert( panel, true );
+			setDescendantTabIndex( panel, true );
+			return;
+		}
+
+		setContainerInert( panel, false );
+		setDescendantTabIndex( panel, false );
+		syncCollapsedSubmenuFocus();
+	}
+
 	function closeAllSubmenus() {
 		menu.querySelectorAll( '.submenu-open' ).forEach( function( item ) {
 			item.classList.remove( 'submenu-open' );
@@ -38,64 +179,58 @@
 		} );
 	}
 
-	const FOCUSABLE_SELECTOR =
-		'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
-
 	/**
-	 * Focusable menu links/toggles in the panel (close button handled separately).
+	 * Visible tab stops inside the off-canvas panel, in DOM order.
+	 * Close is first in markup, then only painted menu links/toggles.
+	 *
+	 * @return {Element[]}
 	 */
-	function getMenuPanelMenuFocusables() {
+	function getMobileMenuTabStops() {
 		const panel = menuPanel || menu;
 		if ( ! panel ) {
 			return [];
 		}
 
-		return Array.from( panel.querySelectorAll( FOCUSABLE_SELECTOR ) ).filter( function( el ) {
-			if ( closeButton && el === closeButton ) {
-				return false;
-			}
-			return el.offsetParent !== null && ! el.hasAttribute( 'hidden' ) && ! el.closest( '[hidden]' );
-		} );
+		return Array.from( panel.querySelectorAll( FOCUSABLE_SELECTOR ) ).filter( isVisibleForKeyboard );
 	}
 
 	/**
-	 * Keep keyboard focus inside the mobile menu panel (Theme Review / a11y).
+	 * Trap Tab inside the open off-canvas panel.
+	 *
+	 * If focus is already on a hidden control (or has left the visible set),
+	 * wrap to the first/last *visible* stop instead of following native order
+	 * into collapsed submenus.
 	 */
 	function handleMobileMenuTab( event ) {
 		if ( event.key !== 'Tab' || ! siteNavigation.classList.contains( 'toggled' ) || ! mq.matches ) {
 			return;
 		}
 
-		if ( ! closeButton ) {
+		const tabStops = getMobileMenuTabStops();
+		if ( ! tabStops.length ) {
 			return;
 		}
 
-		const menuFocusables = getMenuPanelMenuFocusables();
-		if ( ! menuFocusables.length ) {
-			return;
-		}
-
-		const firstMenu = menuFocusables[0];
-		const lastMenu = menuFocusables[ menuFocusables.length - 1 ];
+		const first = tabStops[ 0 ];
+		const last = tabStops[ tabStops.length - 1 ];
 		const active = document.activeElement;
+		const index = tabStops.indexOf( active );
 
 		if ( event.shiftKey ) {
-			if ( active === closeButton ) {
+			if ( index <= 0 ) {
 				event.preventDefault();
-				lastMenu.focus();
-			} else if ( active === firstMenu ) {
-				event.preventDefault();
-				closeButton.focus();
+				last.focus();
 			}
 			return;
 		}
 
-		if ( active === lastMenu ) {
+		// Forward Tab: last visible → close (first in DOM); close → first visible item.
+		if ( -1 === index || index === tabStops.length - 1 ) {
 			event.preventDefault();
-			closeButton.focus();
-		} else if ( active === closeButton ) {
+			first.focus();
+		} else if ( 0 === index && tabStops[ 1 ] ) {
 			event.preventDefault();
-			firstMenu.focus();
+			tabStops[ 1 ].focus();
 		}
 	}
 
@@ -119,7 +254,11 @@
 
 		if ( ! isOpen ) {
 			closeAllSubmenus();
-		} else if ( closeButton ) {
+		}
+
+		syncMobileMenuFocus();
+
+		if ( isOpen && closeButton ) {
 			closeButton.focus();
 		}
 	}
@@ -205,6 +344,11 @@
 
 				const isOpen = parent.classList.toggle( 'submenu-open' );
 				toggle.setAttribute( 'aria-expanded', isOpen ? 'true' : 'false' );
+				syncMobileMenuFocus();
+
+				if ( ! isOpen && submenu.contains( document.activeElement ) ) {
+					toggle.focus();
+				}
 			} );
 
 			link.after( toggle );
@@ -212,11 +356,13 @@
 	}
 
 	ensureSubmenuToggles();
+	syncMobileMenuFocus();
 
 	function onViewportChange() {
 		if ( ! mq.matches ) {
 			setNavOpen( false );
 		}
+		syncMobileMenuFocus();
 	}
 
 	if ( typeof mq.addEventListener === 'function' ) {
