@@ -22,17 +22,6 @@ add_action( 'after_setup_theme', function() {
     // Load editor styles
     add_editor_style( 'inc/build/css/customizer-styles.css' );
     add_editor_style( 'inc/build/css/editor-template-settings-styles.css' );
-
-    // Register block styles (example for core/paragraph)
-    if ( function_exists( 'register_block_style' ) ) {
-        register_block_style(
-            'core/paragraph',
-            [
-                'name'  => 'highlight',
-                'label' => __( 'Highlight', 'saykoai' ),
-            ]
-        );
-    }
 });
 
 // Template Settings sidebar (post/page)

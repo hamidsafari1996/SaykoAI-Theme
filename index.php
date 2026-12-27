@@ -15,31 +15,31 @@
 get_header();
 
 if ( is_home() ) {
-	$layout_classes = saykoai_get_blog_classes();
-	$show_title     = saykoai_blog_show_title();
-	$layout         = saykoai_get_blog_layout();
+	$saykoai_layout_classes = saykoai_get_blog_classes();
+	$saykoai_show_title     = saykoai_blog_show_title();
+	$saykoai_layout         = saykoai_get_blog_layout();
 	?>
 	<main id="sa-main-content" class="site-main sa-site-main content-area archive-page" tabindex="-1">
 	<div class="sa-container">
 		<?php
-		$blog_gutenberg_done = false;
+		$saykoai_blog_gutenberg_done = false;
 		if ( function_exists( 'saykoai_render_categories_gutenberg_archive' ) ) {
-			$blog_gutenberg_done = saykoai_render_categories_gutenberg_archive( $show_title );
+			$saykoai_blog_gutenberg_done = saykoai_render_categories_gutenberg_archive( $saykoai_show_title );
 		}
 		?>
-		<?php if ( $blog_gutenberg_done ) : ?>
+		<?php if ( $saykoai_blog_gutenberg_done ) : ?>
 
 		<?php elseif ( have_posts() ) : ?>
 
-			<?php if ( $show_title ) : ?>
+			<?php if ( $saykoai_show_title ) : ?>
 				<?php saykoai_render_blog_archive_header(); ?>
 			<?php endif; ?>
 
-			<div class="<?php echo esc_attr( implode( ' ', $layout_classes ) ); ?>" data-layout="<?php echo esc_attr( $layout ); ?>">
+			<div class="<?php echo esc_attr( implode( ' ', $saykoai_layout_classes ) ); ?>" data-layout="<?php echo esc_attr( $saykoai_layout ); ?>">
 				<?php
 				while ( have_posts() ) :
 					the_post();
-					saykoai_render_archive_post_card( $layout );
+					saykoai_render_archive_post_card( $saykoai_layout );
 				endwhile;
 				?>
 			</div>

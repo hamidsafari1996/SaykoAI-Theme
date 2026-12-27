@@ -16,23 +16,23 @@ get_header(); ?>
 		<?php if ( have_posts() ) : ?>
 
 				<?php
-				$layout_classes = saykoai_get_search_classes();
-				$show_title = get_theme_mod('search_show_title', true);
-				$layout = saykoai_get_search_layout();
-				$search_gutenberg_done = function_exists( 'saykoai_render_categories_gutenberg_archive' ) ? saykoai_render_categories_gutenberg_archive( $show_title ) : false;
-				if ( ! $search_gutenberg_done ) :
-				if ( $show_title ) : ?>
+				$saykoai_layout_classes = saykoai_get_search_classes();
+				$saykoai_show_title = get_theme_mod('search_show_title', true);
+				$saykoai_layout = saykoai_get_search_layout();
+				$saykoai_search_gutenberg_done = function_exists( 'saykoai_render_categories_gutenberg_archive' ) ? saykoai_render_categories_gutenberg_archive( $saykoai_show_title ) : false;
+				if ( ! $saykoai_search_gutenberg_done ) :
+				if ( $saykoai_show_title ) : ?>
 					<h1 class="page-title search-title"><?php echo esc_html( get_search_query() ); ?></h1>
 				<?php endif; ?>
 
-			<div class="<?php echo esc_attr(implode(' ', $layout_classes)); ?>" data-layout="<?php echo esc_attr($layout); ?>">
+			<div class="<?php echo esc_attr(implode(' ', $saykoai_layout_classes)); ?>" data-layout="<?php echo esc_attr($saykoai_layout); ?>">
 			<?php
 			/* Start the Loop */
 			while ( have_posts() ) :
 				the_post();
 
 				// Reuse archive card renderer based on layout
-				saykoai_render_archive_post_card( $layout );
+				saykoai_render_archive_post_card( $saykoai_layout );
 
 			endwhile;
 			?>

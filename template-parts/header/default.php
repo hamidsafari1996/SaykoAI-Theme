@@ -15,9 +15,13 @@ $header_sticky = get_theme_mod( 'header_sticky_enabled', false );
     <div class="sa-container">
         <div class="sa-header-inner">
             <div class="sa-header-brand">
-                <a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" class="site-logo">
-                    <?php bloginfo( 'name' ); ?>
-                </a>
+                <?php if ( has_custom_logo() ) : ?>
+                    <?php the_custom_logo(); ?>
+                <?php else : ?>
+                    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" class="site-logo">
+                        <?php bloginfo( 'name' ); ?>
+                    </a>
+                <?php endif; ?>
             </div>
             <nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'saykoai' ); ?>">
                 <button class="menu-toggle" aria-controls="primary-menu-panel" aria-expanded="false" aria-label="<?php esc_attr_e( 'Open menu', 'saykoai' ); ?>">

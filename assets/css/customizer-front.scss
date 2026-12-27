@@ -140,8 +140,9 @@ body,
 #sa-main-content:focus {
     outline: 0;
 }
-/* Utility */
-.screen-reader-text {
+/* Hide from view unless the control has keyboard focus (do not use :focus
+ * with !important here — it would keep Skip to content at 1×1px). */
+.screen-reader-text:not(:focus) {
     position: absolute !important;
     width: 1px !important;
     height: 1px !important;
@@ -689,6 +690,19 @@ input[type="reset"].sa-btn:hover,
     color: inherit;
     font-weight: 600;
     font-size: 1.25rem;
+}
+
+.sa-header-default .sa-header-brand .custom-logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.sa-header-default .sa-header-brand .custom-logo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: 2.75rem;
 }
 
 .sa-header-default .main-navigation {

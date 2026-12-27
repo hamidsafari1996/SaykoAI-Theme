@@ -1,24 +1,24 @@
 === SaykoAI ===
-Contributors: hamidsafari
+Contributors: hamidsafari1996
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Tags: blog, block-patterns, wide-blocks, block-styles, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, right-sidebar, footer-widgets, custom-colors, custom-logo, custom-menu, featured-images, theme-options, threaded-comments
+Tags: blog, wide-blocks, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, right-sidebar, footer-widgets, custom-colors, custom-logo, custom-menu, featured-images, theme-options, threaded-comments
 
 SaykoAI is a modern, powerful and highly customizable WordPress theme built for AI Chat, LLM Platforms, and SaaS websites.
 
 == Description ==
 
-SaykoAI allows you to create professional AI-powered websites with ease. It comes with a live Customizer, advanced layout options, and membership-ready styling.
+SaykoAI allows you to create professional AI-powered websites with ease. It comes with a live Customizer and advanced layout options.
 
 **Main Features**
 • Live Customizer with real-time changes
 • Header, footer, sidebar, and single post appearance options in the Customizer
 • Light / Dark Mode Support
-• Side Panel, Mobile Menu, and advanced navigation
+• Mobile menu and keyboard-accessible navigation
 • Optimized for performance and SEO
 
 == Installation ==
@@ -35,6 +35,12 @@ Full documentation: https://saykoai.site/document/
 1. Default front-end appearance of the SaykoAI theme.
 
 == Changelog ==
+
+= 1.0.7 - December 27, 2026 =
+* Make the skip link visible on keyboard focus and move focus to the main content.
+* Prefix global variables in root templates.
+* Use Author URI instead of Theme URI; print the custom logo in the header.
+* Align tags and readme with theme-only features; remove the unused highlight block style.
 
 = 1.0.6 - December 23, 2026 =
 * Keep closed off-canvas mobile menu and collapsed submenus out of the keyboard tab order.
@@ -56,6 +62,9 @@ Full documentation: https://saykoai.site/document/
 * Initial public release
 
 == Upgrade Notice ==
+
+= 1.0.7 =
+Theme review: skip link, prefixed template variables, Author URI, custom logo, and accurate feature tags.
 
 = 1.0.6 =
 Theme review: mobile menu keyboard focus no longer reaches hidden off-canvas links.

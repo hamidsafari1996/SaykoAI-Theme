@@ -136,14 +136,27 @@
                 if (href === '#') return;
                 
                 const target = document.querySelector(href);
-                
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
+                if (!target) {
+                    return;
                 }
+
+                // Skip link: do not smooth-scroll with preventDefault-only.
+                // Keyboard users must land on #sa-main-content (tabindex="-1").
+                if (link.classList.contains('skip-link')) {
+                    e.preventDefault();
+                    if (!target.hasAttribute('tabindex')) {
+                        target.setAttribute('tabindex', '-1');
+                    }
+                    target.focus({ preventScroll: true });
+                    target.scrollIntoView({ behavior: 'auto', block: 'start' });
+                    return;
+                }
+                
+                e.preventDefault();
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
             });
         });
     }
