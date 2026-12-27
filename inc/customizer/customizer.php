@@ -86,7 +86,7 @@ add_action('customize_register', function($wp_customize) {
 
 	if (isset($wp_customize->selective_refresh)) {
 		$wp_customize->selective_refresh->add_partial('blogname', [
-			'selector'        => '.site-title a',
+			'selector'        => '.sa-header-brand .site-logo',
 			'render_callback' => function() { bloginfo('name'); },
 		]);
 		$wp_customize->selective_refresh->add_partial('blogdescription', [
@@ -198,6 +198,28 @@ add_action('customize_register', function($wp_customize) {
 	new SaykoAI_Manage_Options_Customizer($wp_customize);
 
 });
+
+/**
+ * Refresh the whole header brand when the custom logo is added or removed.
+ *
+ * Core's default partial only targets .custom-logo-link, so removing the logo
+ * leaves an empty brand until a full reload.
+ */
+add_action( 'customize_register', function( $wp_customize ) {
+	if ( ! isset( $wp_customize->selective_refresh ) ) {
+		return;
+	}
+
+	$wp_customize->selective_refresh->add_partial(
+		'custom_logo',
+		array(
+			'selector'            => '.sa-header-brand',
+			'settings'            => array( 'custom_logo' ),
+			'render_callback'     => 'saykoai_render_header_brand',
+			'container_inclusive' => false,
+		)
+	);
+}, 20 );
 
 /**
  * Binds JS handlers to make Theme Customizer preview reload changes asynchronously.

@@ -237,6 +237,22 @@ function saykoai_get_active_header_layout_id() {
 }
 
 /**
+ * Print the header brand: custom logo, or the site name if none is set.
+ */
+function saykoai_render_header_brand() {
+	if ( has_custom_logo() ) {
+		the_custom_logo();
+		return;
+	}
+
+	printf(
+		'<a href="%1$s" rel="home" class="site-logo">%2$s</a>',
+		esc_url( home_url( '/' ) ),
+		esc_html( get_bloginfo( 'name' ) )
+	);
+}
+
+/**
  * Include the header template
  */
 function saykoai_header() {
